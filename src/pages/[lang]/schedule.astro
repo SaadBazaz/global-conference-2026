@@ -38,7 +38,9 @@ const translatePath = useTranslatedPath(lang);
  * collapses to a single list in time order.
  *
  * Days are split on the UTC date, the conference timezone. The times shown are
- * converted to the visitor's timezone by components/program/when.astro.
+ * converted to the visitor's timezone by components/program/when.astro, where
+ * a session can fall on the day before or after its UTC date. Every card
+ * therefore prints its own date next to its time.
  */
 
 const SPRINTS = "\u0000sprints"; // column key no real room name can equal
@@ -184,7 +186,7 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
 
               <div
                 class="mt-6 flex flex-col gap-3 md:grid md:gap-x-4"
-                style={`grid-template-columns:auto repeat(${day.columns.length}, minmax(0, 1fr))`}>
+                style={`grid-template-columns:auto repeat(${Math.max(1, day.columns.length)}, minmax(0, 1fr))`}>
                 {day.columns.map((column, index) => (
                   <div
                     class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
@@ -205,7 +207,7 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
                   cell.column === SPRINTS ? (
                     <article class="rounded-xl border-2 border-hairline bg-surface p-5" style={cell.style}>
                       <p class="text-sm text-ink-muted">
-                        <When start={cell.start} end={cell.end} lang={lang} show="time" />
+                        <When start={cell.start} end={cell.end} lang={lang} show="datetime" />
                       </p>
                       <h3 class="mt-1 text-xl font-bold text-ink-strong">{sprintTitle}</h3>
                       <div class="mt-4 space-y-6">
@@ -219,7 +221,7 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
                             <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
                               {session.presenters.map((presenter) => (
                                 <li class="flex items-center gap-2 text-sm text-ink">
-                                  <Avatar name={presenter.name} src={presenter.headshot_url} class="h-8 w-8 text-xs" />
+                                  <Avatar name={presenter.name} src={presenter.headshot_url} size={32} class="text-xs" />
                                   {presenter.slug ? (
                                     <a href={translatePath(`/speaker/${presenter.slug}`)} class="hover:underline">
                                       {presenter.name}
@@ -252,7 +254,7 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
                               : "border-2 border-dashed border-hairline/60 bg-accent/10",
                           ]}>
                           <p class="text-sm text-ink-muted">
-                            <When start={session.slot.start} end={session.slot.end} lang={lang} show="time" />
+                            <When start={session.slot.start} end={session.slot.end} lang={lang} show="datetime" />
                             <span> · {session.kind.name}</span>
                             {session.slot.room && <span class="md:hidden"> · {session.slot.room.name}</span>}
                           </p>
@@ -265,7 +267,7 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
                             <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                               {session.presenters.map((presenter) => (
                                 <li class="flex items-center gap-2 text-sm text-ink">
-                                  <Avatar name={presenter.name} src={presenter.headshot_url} class="h-8 w-8 text-xs" />
+                                  <Avatar name={presenter.name} src={presenter.headshot_url} size={32} class="text-xs" />
                                   {presenter.slug ? (
                                     <a href={translatePath(`/speaker/${presenter.slug}`)} class="hover:underline">
                                       {presenter.name}

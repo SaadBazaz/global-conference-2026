@@ -50,7 +50,7 @@ const details = [presenter.pronouns, presenter.location].filter(Boolean).join(" 
       </p>
 
       <div class="mt-8 flex flex-col items-center gap-8 sm:flex-row sm:items-start">
-        <Avatar name={presenter.name} src={presenter.headshot_url} class="h-48 w-48 text-5xl" />
+        <Avatar name={presenter.name} src={presenter.headshot_url} size={192} class="text-5xl" />
         <div class="text-center sm:text-left">
           <h1 class="text-3xl font-bold text-ink-strong lg:text-4xl">{presenter.name}</h1>
           {details && <p class="mt-2 text-ink-muted">{details}</p>}

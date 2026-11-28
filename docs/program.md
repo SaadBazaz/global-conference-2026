@@ -21,12 +21,11 @@ So a change made on the portal normally shows on the website within about 20
 minutes, with nothing to do on this side. That is up to 15 minutes for the next
 scheduled build, plus a few minutes for the build and deploy.
 
-Two things can make it take longer:
+GitHub sometimes starts scheduled workflows late when it is busy, so allow a
+little longer at peak times.
 
-- The portal API caches its answers for 5 minutes. A build that starts right
-  after an edit on the portal can still receive the old program, and the edit
-  then arrives with the build after that.
-- GitHub sometimes starts scheduled workflows late when it is busy.
+Each build asks the portal for the program afresh, and the portal answers with
+its current data as soon as a change is saved there.
 
 The schedule is set in `.github/workflows/deploy.yml`, under `schedule`. Only
 the copy of that file on `main` counts. GitHub also pauses scheduled workflows
@@ -38,10 +37,8 @@ workflow from the Actions tab.
 When a change on the portal cannot wait for the next scheduled build, start a
 deploy by hand. You need write access to this repository.
 
-1. Make the change on the portal.
-2. Wait 5 minutes, so the portal API is no longer serving its cached copy.
-   Skip the wait only if you are willing to run the deploy a second time.
-3. Start the deploy, in either of these ways:
+1. Make the change on the portal and save it.
+2. Start the deploy, in either of these ways:
 
    - **On GitHub:** open the
      [Deploy to GitHub Pages](https://github.com/pyladies/global-conference-2026/actions/workflows/deploy.yml)
@@ -53,20 +50,21 @@ deploy by hand. You need write access to this repository.
      gh workflow run deploy.yml --repo pyladies/global-conference-2026 --ref main
      ```
 
-4. Wait for the run to finish. It takes a few minutes. You can watch it on the
+3. Wait for the run to finish. It takes a few minutes. You can watch it on the
    Actions tab, or with:
 
    ```bash
    gh run watch --repo pyladies/global-conference-2026
    ```
 
-5. Reload the page on the website. If the old content still shows, do a hard
+4. Reload the page on the website. If the old content still shows, do a hard
    reload to bypass your browser's cache.
 
-If the change is still missing after a successful run, the build most likely
-received the portal's cached copy. Check that the change is visible in the API
-(for example https://portal.pyladies.com/api/v1/2026/sessions/), then run the
-deploy again.
+If the change is still missing after a successful run, check that it is
+visible in the API (for example
+https://portal.pyladies.com/api/v1/2026/sessions/). If it is missing there too,
+the change has not been saved or published on the portal. Your browser may show
+an API answer up to 5 minutes old, so reload that page as well.
 
 ## When a build fails
 
@@ -134,5 +132,9 @@ The buttons are one component, `src/components/program/addtocalendar.astro`.
   `session/[...session].astro` and `speaker/[...slug].astro` render them.
 - Times are built in UTC and rewritten in the visitor's timezone by
   `src/components/program/when.astro`.
+- Speaker photos are downloaded from the portal during the build and resized
+  by `src/components/program/avatar.astro`. The portal's image host is allowed
+  under `image.domains` in `astro.config.mjs`; if the portal moves its media to
+  another host, add that host there.
 - `pnpm dev` fetches the program when the dev server first needs it and keeps
   that copy. Restart the dev server to pick up a change made on the portal.

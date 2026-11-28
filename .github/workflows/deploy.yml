@@ -14,6 +14,13 @@ on:
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
+# One deployment at a time. With a build every 15 minutes plus pushes, two runs
+# can overlap, and without this an older run could finish last and put an older
+# copy of the site back. A run already in progress is left to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 # Allow this job to clone the repo and create a page deployment
 permissions:
   contents: read

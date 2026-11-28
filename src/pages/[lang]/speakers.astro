@@ -46,7 +46,7 @@ const kindOf = new Map(sessions.map((session) => [session.slug, session.kind.nam
           {presenters.map((presenter) => (
             <li class="rounded-xl border-2 border-hairline bg-surface p-5">
               <a href={translatePath(`/speaker/${presenter.slug}`)} class="group flex items-center gap-4">
-                <Avatar name={presenter.name} src={presenter.headshot_url} class="h-20 w-20 text-xl" />
+                <Avatar name={presenter.name} src={presenter.headshot_url} size={80} class="text-xl" />
                 <span>
                   <strong class="block text-lg text-ink-strong group-hover:underline">{presenter.name}</strong>
                   {presenter.pronouns && <span class="text-sm text-ink-muted">{presenter.pronouns}</span>}

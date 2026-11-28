@@ -71,16 +71,6 @@ const sections = [
           )
         }
         {
-          session.duration_minutes && (
-            <div>
-              <dt class="inline font-bold">{t("Duration")}:</dt>
-              <dd class="ml-1 inline">
-                {session.duration_minutes} {t("minutes")}
-              </dd>
-            </div>
-          )
-        }
-        {
           level && (
             <div>
               <dt class="inline font-bold">{t("Level")}:</dt>
@@ -95,7 +85,7 @@ const sections = [
           <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-4">
             {session.presenters.map((presenter) => (
               <li class="flex items-center gap-3">
-                <Avatar name={presenter.name} src={presenter.headshot_url} class="h-14 w-14" />
+                <Avatar name={presenter.name} src={presenter.headshot_url} size={56} />
                 <span>
                   {presenter.slug ? (
                     <a

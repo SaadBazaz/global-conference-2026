@@ -50,7 +50,6 @@ export interface Session {
   kind: { code: string; name: string };
   is_content: boolean;
   level: string | null;
-  duration_minutes: number | null;
   summary_html: string;
   outline_html: string;
   prerequisites_html: string;

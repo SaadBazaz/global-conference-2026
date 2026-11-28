@@ -18,6 +18,12 @@ export default defineConfig({
 			__DATE__: `'${new Date().toISOString()}'`,
 		},
 	},
+	image: {
+		// Speaker headshots are stored by the PyLadiesCon portal. Allowing the
+		// host lets the build download each one and make a small copy
+		// (components/program/avatar.astro) instead of linking to the original.
+		domains: ["pyladiescon-portal.nyc3.digitaloceanspaces.com"],
+	},
 	integrations: [
 		sitemap({
 			// Only the /<lang>/ pages carry content. The root and the locale-less

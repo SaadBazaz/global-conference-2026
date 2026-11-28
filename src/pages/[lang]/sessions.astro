@@ -99,7 +99,7 @@ const filterButton =
                 <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
                   {session.presenters.map((presenter) => (
                     <li class="flex items-center gap-2 text-sm text-ink">
-                      <Avatar name={presenter.name} src={presenter.headshot_url} class="h-8 w-8 text-xs" />
+                      <Avatar name={presenter.name} src={presenter.headshot_url} size={32} class="text-xs" />
                       {presenter.slug ? (
                         <a href={translatePath(`/speaker/${presenter.slug}`)} class="hover:underline">
                           {presenter.name}
