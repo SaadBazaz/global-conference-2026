@@ -1,0 +1,125 @@
+---
+import ComingSoon from "@components/brand/comingsoon.astro";
+import Container from "@components/container.astro";
+import Ornament from "@components/brand/ornament.astro";
+import Avatar from "@components/program/avatar.astro";
+import When from "@components/program/when.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import Layout from "@layouts/Layout.astro";
+import { getProgram } from "../../data/program";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../../i18n/utils";
+import { getLocaleStaticPaths } from "../../i18n/locales";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+/*
+ * Every content session, built from the portal API (data/program.ts) so each
+ * card can link to the session's own page. Openings, breaks and the like only
+ * appear on the schedule.
+ *
+ * Sessions are listed in the order they happen. The buttons above the list
+ * narrow it to one type; the choice lives in the page (Alpine) and is not kept
+ * in the URL.
+ */
+const { sessions } = await getProgram();
+const contentSessions = sessions.filter((session) => session.is_content);
+
+// The types to filter by, in the order they first appear in the program.
+const kinds = [...new Map(contentSessions.map((s) => [s.kind.code, s.kind.name])).entries()].map(
+  ([code, name]) => ({
+    code,
+    name,
+    count: contentSessions.filter((s) => s.kind.code === code).length,
+  }),
+);
+const filterButton =
+  "rounded-full border-2 border-hairline px-4 py-1.5 text-sm font-semibold transition";
+---
+
+<Layout title={t("Sessions")}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{t("List of Sessions")}</Fragment>
+      <Fragment slot="subtitle"> </Fragment>
+      <Fragment slot="description"> </Fragment>
+    </Sectionhead>
+
+    {
+      contentSessions.length === 0 ? (
+        <ComingSoon
+          class="mt-10"
+          title={t("Programme coming soon")}
+          message={t("No sessions available yet. Please check back later!")}
+        />
+      ) : (
+        <div x-data="{ kind: 'all' }">
+        <div class="mt-10 flex flex-wrap justify-center gap-2" role="group" aria-label={t("Type")}>
+          <button
+            type="button"
+            class={filterButton}
+            x-on:click="kind = 'all'"
+            x-bind:aria-pressed="kind === 'all'"
+            x-bind:class="kind === 'all' ? 'bg-accent text-on-accent' : 'text-ink hover:bg-accent/10'">
+            {t("All")} ({contentSessions.length})
+          </button>
+          {kinds.map((kind) => (
+            <button
+              type="button"
+              class={filterButton}
+              x-on:click={`kind = '${kind.code}'`}
+              x-bind:aria-pressed={`kind === '${kind.code}'`}
+              x-bind:class={`kind === '${kind.code}' ? 'bg-accent text-on-accent' : 'text-ink hover:bg-accent/10'`}>
+              {kind.name} ({kind.count})
+            </button>
+          ))}
+        </div>
+
+        <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {contentSessions.map((session) => (
+            <li
+              class="flex flex-col rounded-xl border-2 border-hairline bg-surface p-5"
+              x-show={`kind === 'all' || kind === '${session.kind.code}'`}>
+              <p class="text-sm font-semibold text-eyebrow">{session.kind.name}</p>
+              <h2 class="mt-1 text-xl font-bold text-ink-strong">
+                <a href={translatePath(`/session/${session.slug}`)} class="hover:underline">
+                  {session.title}
+                </a>
+              </h2>
+              <p class="mt-2 text-sm text-ink-muted">
+                <When start={session.slot.start} end={session.slot.end} lang={lang} />
+                {session.slot.room && <span> · {session.slot.room.name}</span>}
+              </p>
+              {session.presenters.length > 0 && (
+                <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                  {session.presenters.map((presenter) => (
+                    <li class="flex items-center gap-2 text-sm text-ink">
+                      <Avatar name={presenter.name} src={presenter.headshot_url} class="h-8 w-8 text-xs" />
+                      {presenter.slug ? (
+                        <a href={translatePath(`/speaker/${presenter.slug}`)} class="hover:underline">
+                          {presenter.name}
+                        </a>
+                      ) : (
+                        <span>{presenter.name}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        </div>
+      )
+    }
+
+    <div class="flex justify-center py-16">
+      <Ornament name="moon-phases" class="h-8 w-auto" />
+    </div>
+  </Container>
+</Layout>

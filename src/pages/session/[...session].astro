@@ -1,11 +1,11 @@
 ---
 import LocaleRedirect from "../../components/ui/localeredirect.astro";
-import Submissions from "../../data/sessions.json";
+import { getProgram } from "../../data/program";
 
+/* /session/<slug> sends the visitor to /<lang>/session/<slug>. */
 export async function getStaticPaths() {
-  return Object.values(Submissions).map(s => ({
-    params: { session: s.slug },
-  }));
+  const { sessions } = await getProgram();
+  return sessions.map((s) => ({ params: { session: s.slug } }));
 }
 
 const { session } = Astro.params;

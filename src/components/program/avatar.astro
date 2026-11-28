@@ -1,0 +1,36 @@
+---
+/* A presenter's headshot, or their initials when the portal has no photo. */
+interface Props {
+	name: string;
+	src?: string | null;
+	class?: string;
+}
+
+const { name, src, class: className = "h-10 w-10" } = Astro.props;
+const initials = name
+	.split(/\s+/)
+	.map((part) => part.charAt(0))
+	.join("")
+	.slice(0, 2)
+	.toUpperCase();
+---
+
+{
+	src ? (
+		<img
+			src={src}
+			alt=""
+			loading="lazy"
+			class:list={["shrink-0 rounded-full border-2 border-hairline object-cover", className]}
+		/>
+	) : (
+		<span
+			aria-hidden="true"
+			class:list={[
+				"inline-flex shrink-0 items-center justify-center rounded-full border-2 border-hairline bg-accent/15 font-semibold text-accent",
+				className,
+			]}>
+			{initials}
+		</span>
+	)
+}

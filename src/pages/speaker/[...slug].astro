@@ -1,11 +1,11 @@
 ---
 import LocaleRedirect from "../../components/ui/localeredirect.astro";
-import SpeakerData from "../../data/speakers.json";
+import { getProgram } from "../../data/program";
 
+/* /speaker/<slug> sends the visitor to /<lang>/speaker/<slug>. */
 export async function getStaticPaths() {
-  return Object.values(SpeakerData).map(s => ({
-    params: { slug: s.slug },
-  }));
+  const { presenters } = await getProgram();
+  return presenters.map((p) => ({ params: { slug: p.slug } }));
 }
 
 const { slug } = Astro.params;
