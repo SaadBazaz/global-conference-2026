@@ -16,7 +16,9 @@ on:
 
 # One deployment at a time. With a build every 15 minutes plus pushes, two runs
 # can overlap, and without this an older run could finish last and put an older
-# copy of the site back. A run already in progress is left to finish.
+# copy of the site back. A run already in progress is left to finish. A run
+# that is waiting can show as cancelled when a newer one queues behind it; the
+# newer run publishes the same changes.
 concurrency:
   group: pages
   cancel-in-progress: false

@@ -97,7 +97,33 @@ async function load(): Promise<Program> {
   const sessions: Session[] = [...sessionsData.sessions].sort((a, b) =>
     a.slot.start.localeCompare(b.slot.start),
   );
-  return { sessions, presenters: presentersData.presenters ?? [] };
+  const presenters: Presenter[] = presentersData.presenters ?? [];
+
+  // The build downloads every headshot to resize it (components/program/
+  // avatar.astro), and one photo it cannot download would fail the whole
+  // build. Drop those here, so that speaker shows initials instead.
+  const people = [...presenters, ...sessions.flatMap((session) => session.presenters)];
+  const urls = [...new Set(people.map((person) => person.headshot_url).filter(Boolean))] as string[];
+  const missing = new Set(
+    (await Promise.all(urls.map(async (url) => ((await isReachable(url)) ? null : url)))).filter(Boolean),
+  );
+  for (const person of people) {
+    if (person.headshot_url && missing.has(person.headshot_url)) {
+      console.warn(`Program: headshot for ${person.name} cannot be loaded, showing initials: ${person.headshot_url}`);
+      person.headshot_url = null;
+    }
+  }
+
+  return { sessions, presenters };
+}
+
+async function isReachable(url: string): Promise<boolean> {
+  try {
+    const response = await fetch(url, { method: "HEAD" });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 let program: Promise<Program> | undefined;
