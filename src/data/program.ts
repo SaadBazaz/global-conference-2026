@@ -1,3 +1,5 @@
+import sharp from "sharp";
+
 /*
  * The conference program, read from the PyLadiesCon portal API while the site
  * is being built.
@@ -100,29 +102,44 @@ async function load(): Promise<Program> {
   const presenters: Presenter[] = presentersData.presenters ?? [];
 
   // The build downloads every headshot to resize it (components/program/
-  // avatar.astro), and one photo it cannot download would fail the whole
-  // build. Drop those here, so that speaker shows initials instead.
+  // avatar.astro), and one photo it cannot download or read would fail the
+  // whole build. Drop those here, so that speaker shows initials instead.
+  //
+  // This cannot catch a photo that changes or a storage error between this
+  // check and the download a few seconds later. That build fails and the next
+  // scheduled one recovers.
   const people = [...presenters, ...sessions.flatMap((session) => session.presenters)];
   const urls = [...new Set(people.map((person) => person.headshot_url).filter(Boolean))] as string[];
-  const missing = new Set(
-    (await Promise.all(urls.map(async (url) => ((await isReachable(url)) ? null : url)))).filter(Boolean),
+  const unusable = new Set<string>();
+  await Promise.all(
+    urls.map(async (url) => {
+      const problem = await photoProblem(url);
+      if (problem) {
+        unusable.add(url);
+        console.warn(`Program: showing initials instead of ${url} (${problem})`);
+      }
+    }),
   );
   for (const person of people) {
-    if (person.headshot_url && missing.has(person.headshot_url)) {
-      console.warn(`Program: headshot for ${person.name} cannot be loaded, showing initials: ${person.headshot_url}`);
-      person.headshot_url = null;
-    }
+    if (person.headshot_url && unusable.has(person.headshot_url)) person.headshot_url = null;
   }
 
   return { sessions, presenters };
 }
 
-async function isReachable(url: string): Promise<boolean> {
+/**
+ * Why a photo cannot be used, or null when it downloads and reads as an image.
+ * It fetches the whole file, not only its headers, because a file can be
+ * present and still not be an image the build can resize.
+ */
+async function photoProblem(url: string): Promise<string | null> {
   try {
-    const response = await fetch(url, { method: "HEAD" });
-    return response.ok;
-  } catch {
-    return false;
+    const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+    if (!response.ok) return `HTTP ${response.status}`;
+    const { width, height } = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    return width && height ? null : "not a readable image";
+  } catch (error) {
+    return error instanceof Error ? error.message : "could not be loaded";
   }
 }
 
