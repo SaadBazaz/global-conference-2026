@@ -901,8 +901,8 @@ msgid "Note"
 msgstr "Nota"
 
 #: src/pages/[lang]/attending.astro:81
-msgid "The Discord server is still not open."
-msgstr "El servidor de Discord todavía no está abierto."
+msgid "The Discord server is open for registration."
+msgstr "El servidor de Discord está abierto para el registro."
 
 #: src/pages/[lang]/attending.astro:118
 msgid ""

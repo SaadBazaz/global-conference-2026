@@ -878,8 +878,8 @@ msgid "Note"
 msgstr "Poznámka"
 
 #: src/pages/[lang]/attending.astro:81
-msgid "The Discord server is still not open."
-msgstr "Discord server zatím není otevřený."
+msgid "The Discord server is open for registration."
+msgstr "Discord server je otevřený pro registraci."
 
 #: src/pages/[lang]/attending.astro:118
 msgid ""

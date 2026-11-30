@@ -904,8 +904,8 @@ msgid "Note"
 msgstr "Σημείωση"
 
 #: src/pages/[lang]/attending.astro:81
-msgid "The Discord server is still not open."
-msgstr "Ο Discord server δεν έχει ανοίξει ακόμα."
+msgid "The Discord server is open for registration."
+msgstr "Ο Discord server είναι ανοιχτός για εγγραφή."
 
 #: src/pages/[lang]/attending.astro:118
 msgid ""

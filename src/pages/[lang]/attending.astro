@@ -1,5 +1,4 @@
 ---
-import ComingSoon from "@components/brand/comingsoon.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
 import Layout from "@layouts/Layout.astro";
@@ -10,22 +9,6 @@ export function getStaticPaths() {
   return getLocaleStaticPaths();
 }
 
-/*
- * The Discord invite button is hidden for now and replaced by a ComingSoon
- * panel further down. To restore it, put this back in place of that panel:
- *
- *   <p class="py-2" set:html={t("You will receive an invite link before the conference, but in case you want to join before, use this one:")} />
- *   <div class="flex items-center justify-center mt-2">
- *     <a href="INVITE_URL">
- *       <button class="flex items-center bg-surface border border-hairline rounded-lg shadow-md px-6 py-2 text-sm font-medium text-ink hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent">
- *         <span class="pr-2" set:html={discordSvg}/>
- *         <span class="text-xl">{t("Join Discord")}</span>
- *       </button>
- *     </a>
- *   </div>
- *
- * The previous invite URL is in git history for this file.
- */
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
@@ -72,13 +55,13 @@ const steps = [
     </Sectionhead>
 
     <div class="mx-auto max-w-5xl mt-10 text-ink-strong">
-      <div class="flex items-center p-4 mb-4 text-base rounded-lg border-2 border-red-600/50 border-l-8 border-l-red-600 bg-red-50 text-red-900 dark:border-red-400/50 dark:border-l-red-400 dark:bg-red-400/10 dark:text-red-200" role="alert">
+      <div class="flex items-center p-4 mb-4 text-base rounded-lg border-2 border-emerald-600/50 border-l-8 border-l-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-400/50 dark:border-l-emerald-400 dark:bg-emerald-400/10 dark:text-emerald-200" role="alert">
         <svg class="shrink-0 inline w-6 h-6 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M10.29 3.86 1.82 18a1 1 0 0 0 .86 1.5h16.64a1 1 0 0 0 .86-1.5L11.71 3.86a1 1 0 0 0-1.72 0ZM10 8a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V9a1 1 0 0 1 1-1Zm0 8a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 10 16Z"/>
+          <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
         </svg>
-        <span class="sr-only">Warning</span>
+        <span class="sr-only">Info</span>
         <div>
-          <span class="font-bold">{t("Note")}:</span> {t("The Discord server is still not open.")}
+          <span class="font-bold">{t("Note")}:</span> {t("The Discord server is open for registration.")}
         </div>
       </div>
     </div>
@@ -130,11 +113,16 @@ const steps = [
           <span class="sr-only">Info</span>
           <div set:html={t("<span class=\"font-medium\"><b>Note:</b></span> In case you already have a Discord account, you don't need to create a new one.")} />
         </div>
-        <ComingSoon
-          class="mt-4"
-          title={t("More information soon")}
-          message={t("We will share the invite link closer to the conference. Every participant also receives it by email before the event.")}
-        />
+        <div class="flex items-center justify-center mt-6">
+          <a
+            href="https://discord.gg/auk78jFd5u"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center bg-surface border border-hairline rounded-lg shadow-md px-10 py-4 text-ink hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent">
+            <span class="pr-3" set:html={discordSvg}/>
+            <span class="text-3xl font-semibold">{t("Join Discord")}</span>
+          </a>
+        </div>
       </div>
       <h2 class="text-3xl mt-4 py-10" id="register-discord">
         {t("Register in Discord")}
