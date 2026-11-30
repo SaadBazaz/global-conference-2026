@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyLadiesCon 2026\n"
 "Report-Msgid-Bugs-To: Open a PR 🤗\n"
-"POT-Creation-Date: 2026-11-20T06:39:42.549Z\n"
+"POT-Creation-Date: 2026-11-30T01:05:16.645Z\n"
 "PO-Revision-Date: 2025-11-18 00:33-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -495,35 +495,35 @@ msgstr "Popüler"
 msgid "Get Started"
 msgstr "Başlayın"
 
-#: src/components/sponsors_gallery.astro:38
+#: src/components/sponsors_gallery.astro:43
 msgid "Champion"
 msgstr "Champion"
 
-#: src/components/sponsors_gallery.astro:40
-msgid "Partner"
-msgstr "Partner"
-
-#: src/components/sponsors_gallery.astro:46
+#: src/components/sponsors_gallery.astro:50
 msgid "Supporters"
 msgstr "Supporters"
 
-#: src/components/sponsors_gallery.astro:48
+#: src/components/sponsors_gallery.astro:57
 msgid "Connectors"
 msgstr "Connectors"
 
-#: src/components/sponsors_gallery.astro:63
+#: src/components/sponsors_gallery.astro:64
+msgid "Partner"
+msgstr "Partner"
+
+#: src/components/sponsors_gallery.astro:80
 msgid "Meet the sponsors of our conference."
 msgstr "Konferansımızın sponsorlarıyla tanışın."
 
-#: src/components/sponsors_gallery.astro:64 src/data/menuItems.ts:11
+#: src/components/sponsors_gallery.astro:81 src/data/menuItems.ts:11
 msgid "Our Sponsors"
 msgstr "Sponsorlarımız"
 
-#: src/components/sponsors_gallery.astro:93
+#: src/components/sponsors_gallery.astro:110
 msgid "Our sponsors coming soon"
 msgstr "Sponsorlarımız yakında"
 
-#: src/components/sponsors_gallery.astro:94
+#: src/components/sponsors_gallery.astro:111
 msgid ""
 "Sponsorship for this edition is still open, so there is nobody to thank here "
 "just yet. Take a look at the sponsorship page to find out how your "
@@ -533,17 +533,17 @@ msgstr ""
 "edeceğimiz kimse yok. Kuruluşunuzun konferansı nasıl destekleyebileceğini "
 "görmek için sponsorluk sayfasına göz atın."
 
-#: src/components/sponsors_gallery.astro:102
-#: src/components/sponsors_gallery.astro:124
+#: src/components/sponsors_gallery.astro:119
+#: src/components/sponsors_gallery.astro:141
 msgid "See sponsorship options"
 msgstr "Sponsorluk seçeneklerine bakın"
 
-#: src/components/sponsors_gallery.astro:114
+#: src/components/sponsors_gallery.astro:131
 msgid "Want to see your logo here?"
 msgstr "Logonuzu burada görmek ister misiniz?"
 
 #
-#: src/components/sponsors_gallery.astro:117
+#: src/components/sponsors_gallery.astro:134
 msgid ""
 "Sponsorship for this edition is still open. Take a look at the sponsorship "
 "page to find out how your organization can support the conference."
@@ -831,70 +831,71 @@ msgstr "Ana Konuşmacılarımızla Tanışın"
 msgid "Meet our Speakers"
 msgstr "Konuşmacılarımızla Tanışın"
 
-#: src/pages/[lang]/attending.astro:39 src/pages/[lang]/attending.astro:110
+#: src/pages/[lang]/attending.astro:22 src/pages/[lang]/attending.astro:93
 msgid "Get your ticket"
 msgstr "Biletini al"
 
-#: src/pages/[lang]/attending.astro:40
+#: src/pages/[lang]/attending.astro:23
 msgid "Visit pretix to get one."
 msgstr "Bir tane almak için pretix'i ziyaret edin."
 
-#: src/pages/[lang]/attending.astro:45 src/pages/[lang]/attending.astro:123
+#: src/pages/[lang]/attending.astro:28 src/pages/[lang]/attending.astro:106
+#: src/pages/[lang]/attending.astro:123
 msgid "Join Discord"
 msgstr "Discord'a Katıl"
 
-#: src/pages/[lang]/attending.astro:46
+#: src/pages/[lang]/attending.astro:29
 msgid "Using the invite link"
 msgstr "Davet bağlantısını kullanarak"
 
-#: src/pages/[lang]/attending.astro:51 src/pages/[lang]/attending.astro:140
+#: src/pages/[lang]/attending.astro:34 src/pages/[lang]/attending.astro:128
 msgid "Register in Discord"
 msgstr "Discord'da Kaydol"
 
-#: src/pages/[lang]/attending.astro:52
+#: src/pages/[lang]/attending.astro:35
 msgid "With your <b>Name</b> and <b>Order number</b>"
 msgstr "<b>Adınız</b> ve <b>Sipariş numaranız</b> ile"
 
-#: src/pages/[lang]/attending.astro:57
+#: src/pages/[lang]/attending.astro:40
 msgid "Enjoy the conference!"
 msgstr "Konferansın tadını çıkarın!"
 
-#: src/pages/[lang]/attending.astro:58
+#: src/pages/[lang]/attending.astro:41
 msgid "Check the server structure"
 msgstr "Sunucu yapısını kontrol et"
 
-#: src/pages/[lang]/attending.astro:66
+#: src/pages/[lang]/attending.astro:49
 msgid "The online venue of the conference"
 msgstr "Konferansın çevrimiçi mekanı"
 
-#: src/pages/[lang]/attending.astro:67
+#: src/pages/[lang]/attending.astro:50
 msgid "Attending PyLadiesCon"
 msgstr "PyLadiesCon'a Katılmak"
 
-#: src/pages/[lang]/attending.astro:69
+#: src/pages/[lang]/attending.astro:52
 msgid ""
 "Join the conference Discord server to meet every participant, including "
-"presenters, volunteers and organizers. Enjoy workshops, sprints, open "
-"spaces, get stream links, and many more activities!"
+"speakers, volunteers and organizers. Enjoy workshops, sprints, open spaces, "
+"get stream links, and many more activities!"
 msgstr ""
-"Sunucular, gönüllüler ve düzenleyiciler dâhil tüm katılımcılarla tanışmak "
+"Konuşmacılar, gönüllüler ve düzenleyiciler dâhil tüm katılımcılarla tanışmak "
 "için konferansın Discord sunucusuna katılın. Atölyelerin, sprintlerin ve "
 "açık alanların tadını çıkarın, yayın bağlantılarını alın ve daha birçok "
 "etkinliğe katılın!"
 
-#: src/pages/[lang]/attending.astro:70
+#: src/pages/[lang]/attending.astro:53
 msgid "Follow the next steps to enjoy the conference:"
 msgstr "Konferansın tadını çıkarmak için aşağıdaki adımları izleyin:"
 
-#: src/pages/[lang]/attending.astro:81
+#: src/pages/[lang]/attending.astro:64
 msgid "Note"
 msgstr "Not"
 
-#: src/pages/[lang]/attending.astro:81
+#: src/pages/[lang]/attending.astro:64
 msgid "The Discord server is open for registration."
 msgstr "Discord sunucusu kayıt için açık."
 
-#: src/pages/[lang]/attending.astro:118
+#: src/pages/[lang]/attending.astro:101
 msgid ""
 "<span class=\"font-bold\">Important:</span> every participant needs a <a "
 "class=\"underline\" href=\"https://pretix.eu/pyladiescon/2026\">conference "
@@ -906,7 +907,7 @@ msgstr ""
 "href=\"https://pretix.eu/pyladiescon/2026\">konferans bileti</a> olması "
 "gerekir; buna Katılımcılar, Gönüllüler ve Sponsorlar dahildir."
 
-#: src/pages/[lang]/attending.astro:120
+#: src/pages/[lang]/attending.astro:103
 msgid ""
 "You can get a conference ticket on <a href=\"https://pretix.eu/pyladiescon/"
 "2026\">our pretix page</a>."
@@ -914,7 +915,7 @@ msgstr ""
 "Bilet almak için <a href=\"https://pretix.eu/pyladiescon/2026\">pretix "
 "sayfamızı</a> ziyaret edebilirsiniz."
 
-#: src/pages/[lang]/attending.astro:131
+#: src/pages/[lang]/attending.astro:114
 msgid ""
 "<span class=\"font-medium\"><b>Note:</b></span> In case you already have a "
 "Discord account, you don't need to create a new one."
@@ -922,19 +923,7 @@ msgstr ""
 "<span class=\"font-medium\"><b>Not:</b></span> Eğer zaten bir Discord "
 "hesabınız varsa, yeni bir tane oluşturmanıza gerek yoktur."
 
-#: src/pages/[lang]/attending.astro:135
-msgid "More information soon"
-msgstr "Daha fazla bilgi yakında"
-
-#: src/pages/[lang]/attending.astro:136
-msgid ""
-"We will share the invite link closer to the conference. Every participant "
-"also receives it by email before the event."
-msgstr ""
-"Davet bağlantısını konferans yaklaştığında paylaşacağız. Her katılımcı "
-"bağlantıyı etkinlikten önce e-posta ile de alır."
-
-#: src/pages/[lang]/attending.astro:143
+#: src/pages/[lang]/attending.astro:131
 msgid ""
 "Once inside the server, head to the <code class=\"text-"
 "accent\">#registration-form</code> channel, click on the <button "
@@ -952,7 +941,7 @@ msgstr ""
 "button> butonuna tıklayın ve açılan pencerede, <b>İsminizi</b> ve <b>Bilet "
 "numaranızı</b> girin."
 
-#: src/pages/[lang]/attending.astro:144
+#: src/pages/[lang]/attending.astro:132
 msgid ""
 "You need to enter <b>the exact</b> information from your conference ticket, "
 "that you received via email with a subject:<br><code class=\"text-ink-"
@@ -964,11 +953,11 @@ msgstr ""
 "olmalısınız:<br><code class=\"text-ink-muted\">[PyLadiesCon 2026] Your "
 "order: XXXXX</code>."
 
-#: src/pages/[lang]/attending.astro:146
+#: src/pages/[lang]/attending.astro:134
 msgid "Joining as an Participant"
 msgstr "Katılımcı olarak katılmak"
 
-#: src/pages/[lang]/attending.astro:148
+#: src/pages/[lang]/attending.astro:136
 msgid ""
 "If this is your first PyLadiesCon, you should join Discord with the link "
 "that it will be sent to you a week before the conference."
@@ -976,7 +965,7 @@ msgstr ""
 "Eğer bu sizin ilk PyLadiesCon deneyiminiz ise, konferanstan bir hafta önce "
 "size gönderilecek bağlantı ile Discord'a katılmalısınız."
 
-#: src/pages/[lang]/attending.astro:149
+#: src/pages/[lang]/attending.astro:137
 msgid ""
 "Once you register successfully, you will get assigned the <code class=\"text-"
 "yellow-400\">Participant</code> role."
@@ -984,11 +973,11 @@ msgstr ""
 "Başarıyla kaydolduktan sonra, <code class=\"text-yellow-400\">Participant</"
 "code> rolü atanacaktır."
 
-#: src/pages/[lang]/attending.astro:151
+#: src/pages/[lang]/attending.astro:139
 msgid "Joining as a Sponsor"
 msgstr "Sponsor olarak katılmak"
 
-#: src/pages/[lang]/attending.astro:153
+#: src/pages/[lang]/attending.astro:141
 msgid ""
 "If you are from a company that is <b>sponsoring the conference</b>, and you "
 "will participate in the many activities like Panel Discussion, Speed "
@@ -1001,7 +990,7 @@ msgstr ""
 "birçok etkinliğe katılacaksanız, şirketinizdeki iletişim kişisi aracılığıyla "
 "size gönderilecek <b>Voucher</b> ile bir bilet almanız gerekir."
 
-#: src/pages/[lang]/attending.astro:154
+#: src/pages/[lang]/attending.astro:142
 msgid ""
 "This is very important for you to get the <code class=\"text-"
 "yellow-400\">Sponsor</code> role."
@@ -1009,25 +998,25 @@ msgstr ""
 "Bu, <code class=\"text-yellow-400\">Sponsor</code> rolünü alabilmeniz için "
 "çok önemlidir."
 
-#: src/pages/[lang]/attending.astro:156
-msgid "Joining as a Presenter"
-msgstr "Sunucu olarak katılmak"
+#: src/pages/[lang]/attending.astro:144
+msgid "Joining as a Speaker"
+msgstr "Konuşmacı olarak katılmak"
 
-#: src/pages/[lang]/attending.astro:158
+#: src/pages/[lang]/attending.astro:146
 msgid ""
 "If you have a session, you will get a ticket using the Voucher that we will "
 "send you via email. The reason behind this is to automatically assign you "
-"the <code class=\"text-yellow-400\">Presenter</code> role."
+"the <code class=\"text-yellow-400\">Speaker</code> role."
 msgstr ""
 "Bir oturumunuz varsa biletinizi e-posta ile göndereceğimiz kuponla "
 "alacaksınız. Bunun nedeni size otomatik olarak <code class=\"text-"
-"yellow-400\">Presenter</code> rolünü atamaktır."
+"yellow-400\">Speaker</code> rolünü atamaktır."
 
-#: src/pages/[lang]/attending.astro:160
+#: src/pages/[lang]/attending.astro:148
 msgid "Joining as a Volunteer"
 msgstr "Gönüllü olarak katılmak"
 
-#: src/pages/[lang]/attending.astro:162
+#: src/pages/[lang]/attending.astro:150
 msgid ""
 "If you are a conference Volunteer, it's highly probable you are already "
 "inside the server, but you <span class=\"text-red-500\">will not</span> have "
@@ -1039,7 +1028,7 @@ msgstr ""
 "kanallarına <span class=\"text-red-500\">erişiminiz olmayacaktır</span> ve "
 "bu sayfanın en üstünde açıklanan kayıt sürecini tamamlamanız gerekecektir."
 
-#: src/pages/[lang]/attending.astro:163
+#: src/pages/[lang]/attending.astro:151
 msgid ""
 "If by some reason you haven't been assigned the <code class=\"text-"
 "yellow-400\">Volunteer</code> contact the organization in the <code "
@@ -1049,11 +1038,11 @@ msgstr ""
 "atanmadıysanız, lütfen <code class=\"text-accent\">#volunteers-general</"
 "code> kanalında organizasyon ile iletişime geçin."
 
-#: src/pages/[lang]/attending.astro:166
+#: src/pages/[lang]/attending.astro:154
 msgid "The server structure"
 msgstr "Sunucu yapısı"
 
-#: src/pages/[lang]/attending.astro:169
+#: src/pages/[lang]/attending.astro:157
 msgid ""
 "Once you join the server, you will see two categories, one called "
 "<b>Conference Information</b> with two channels:"
@@ -1061,7 +1050,7 @@ msgstr ""
 "Sunucuya katıldığınızda, iki kategori göreceksiniz, bunlardan biri "
 "<b>Conference Information</b> ve iki kanal içerir:"
 
-#: src/pages/[lang]/attending.astro:171
+#: src/pages/[lang]/attending.astro:159
 msgid ""
 "a text channel called <code class=\"text-accent\">#rules</code>, with the "
 "rules of the server, and"
@@ -1069,7 +1058,7 @@ msgstr ""
 "<code class=\"text-accent\">#rules</code>, sunucunun kurallarını içeren bir "
 "metin kanalı ve"
 
-#: src/pages/[lang]/attending.astro:172
+#: src/pages/[lang]/attending.astro:160
 msgid ""
 "a text channel called <code class=\"text-accent\">#code-of-conduct</code>, "
 "with the guidelines to participate in the event"
@@ -1077,11 +1066,11 @@ msgstr ""
 "<code class=\"text-accent\">#code-of-conduct</code>, etkinliğe katılmak için "
 "kuralları içeren bir metin kanalı"
 
-#: src/pages/[lang]/attending.astro:174
+#: src/pages/[lang]/attending.astro:162
 msgid "Another category called <b>Registration</b> with two channels:"
 msgstr "Başka bir kategori olan <b>Registration</b> iki kanal içerir:"
 
-#: src/pages/[lang]/attending.astro:176
+#: src/pages/[lang]/attending.astro:164
 msgid ""
 "a text channel called <code class=\"text-accent\">#registration-form</code> "
 "where you can see the button to register, and"
@@ -1089,7 +1078,7 @@ msgstr ""
 "<code class=\"text-accent\">#registration-form</code>, kaydolmak için butonu "
 "görebileceğiniz bir metin kanalı."
 
-#: src/pages/[lang]/attending.astro:177
+#: src/pages/[lang]/attending.astro:165
 msgid ""
 "a forum channel called <code class=\"text-accent\">💬registration-help</"
 "code>, where you can ask any question regarding the registration process."
@@ -1097,7 +1086,7 @@ msgstr ""
 "<code class=\"text-accent\">💬registration-help</code>, kayıt süreciyle "
 "ilgili her türlü soruyu sorabileceğiniz bir forum kanalı."
 
-#: src/pages/[lang]/attending.astro:179
+#: src/pages/[lang]/attending.astro:167
 msgid ""
 "If you have any question after you registered, you can leave your question "
 "in the <code class=\"text-accent\">💬help</code> forum."
@@ -1105,11 +1094,11 @@ msgstr ""
 "Kaydolduktan sonra herhangi bir sorunuz olursa, sorularınızı <code "
 "class=\"text-accent\">💬help</code> forumunda sorabilirsiniz."
 
-#: src/pages/[lang]/attending.astro:181
+#: src/pages/[lang]/attending.astro:169
 msgid "Get the latest updates"
 msgstr "Son gelişmeleri alın"
 
-#: src/pages/[lang]/attending.astro:183
+#: src/pages/[lang]/attending.astro:171
 msgid ""
 "Once registered, the <b>Conference Information</b> will contains more "
 "channels:"
@@ -1117,7 +1106,7 @@ msgstr ""
 "Kaydolduktan sonra, <b>Conference Information</b> daha fazla kanal "
 "içerecektir:"
 
-#: src/pages/[lang]/attending.astro:185
+#: src/pages/[lang]/attending.astro:173
 msgid ""
 "<code class=\"text-accent\">#announcements</code>, to get the general "
 "conference announcements,"
@@ -1125,25 +1114,7 @@ msgstr ""
 "<code class=\"text-accent\">#announcements</code>, genel konferans "
 "duyurularını almak için,"
 
-#: src/pages/[lang]/attending.astro:186
-msgid ""
-"<code class=\"text-accent\">#outreach-social-media</code>, to get the "
-"conference posts on social media, so you can share them,"
-msgstr ""
-"<code class=\"text-accent\">#outreach-social-media</code>, konferans "
-"paylaşımlarını alarak onları sosyal medyada paylaşabilmeniz için,"
-
-#: src/pages/[lang]/attending.astro:187
-msgid ""
-"<code class=\"text-accent\">#donations</code>, to track the donations "
-"through <a href=\"https://pretix.eu/pyladiescon/2026\">Pretix</a> during the "
-"conference,"
-msgstr ""
-"<code class=\"text-accent\">#donations</code>, konferans sırasında <a "
-"href=\"https://pretix.eu/pyladiescon/2026\">Pretix</a> üzerinden bağışları "
-"takip etmek için,"
-
-#: src/pages/[lang]/attending.astro:188
+#: src/pages/[lang]/attending.astro:174
 msgid ""
 "<code class=\"text-accent\">#session-notifications</code>, to know the "
 "upcoming talks and events,"
@@ -1151,7 +1122,7 @@ msgstr ""
 "<code class=\"text-accent\">#session-notifications</code>, yaklaşan "
 "konuşmaları ve etkinlikleri öğrenmek için,"
 
-#: src/pages/[lang]/attending.astro:189
+#: src/pages/[lang]/attending.astro:175
 msgid ""
 "<code class=\"text-accent\">#global-events</code>, to discover events "
 "happening in the rest of the world."
@@ -1159,11 +1130,11 @@ msgstr ""
 "<code class=\"text-accent\">#global-events</code>, dünyanın geri kalanında "
 "gerçekleşen etkinlikleri keşfetmek için."
 
-#: src/pages/[lang]/attending.astro:192
+#: src/pages/[lang]/attending.astro:178
 msgid "Interact with others"
 msgstr "Başkalarıyla etkileşimde bulunun"
 
-#: src/pages/[lang]/attending.astro:194
+#: src/pages/[lang]/attending.astro:180
 msgid ""
 "The <b>Conference</b> category will be visible once you register, and will "
 "contain the following channels:"
@@ -1171,7 +1142,7 @@ msgstr ""
 "<b>Conference</b> kategorisi, kaydolduğunuzda görünür olacak ve aşağıdaki "
 "kanalları içerecektir:"
 
-#: src/pages/[lang]/attending.astro:196
+#: src/pages/[lang]/attending.astro:182
 msgid ""
 "<code class=\"text-accent\">#introductions</code>, for you to introduce "
 "yourself and say hi to others,"
@@ -1179,7 +1150,7 @@ msgstr ""
 "<code class=\"text-accent\">#introductions</code>, kendinizi tanıtmanız ve "
 "diğer katılımcılara merhaba demeniz için,"
 
-#: src/pages/[lang]/attending.astro:197
+#: src/pages/[lang]/attending.astro:183
 msgid ""
 "<code class=\"text-accent\">#general</code>, for a general conference "
 "discussion,"
@@ -1187,7 +1158,7 @@ msgstr ""
 "<code class=\"text-accent\">#general</code>, genel konferans tartışmaları "
 "için,"
 
-#: src/pages/[lang]/attending.astro:198
+#: src/pages/[lang]/attending.astro:184
 msgid ""
 "<code class=\"text-accent\">#networking</code>, so you can share your social "
 "media to connect with others,"
@@ -1195,7 +1166,7 @@ msgstr ""
 "<code class=\"text-accent\">#networking</code>, başkalarıyla sosyal "
 "medyanızı paylaşabilmeniz için,"
 
-#: src/pages/[lang]/attending.astro:199
+#: src/pages/[lang]/attending.astro:185
 msgid ""
 "<code class=\"text-accent\">#random</code>, for any discussion not related "
 "to the conference,"
@@ -1203,14 +1174,14 @@ msgstr ""
 "<code class=\"text-accent\">#random</code>, konferansla ilgili olmayan "
 "herhangi bir tartışma için,"
 
-#: src/pages/[lang]/attending.astro:200
+#: src/pages/[lang]/attending.astro:186
 msgid ""
 "<code class=\"text-accent\">#job-board</code>, in case you are looking for "
 "job offers,"
 msgstr ""
 "<code class=\"text-accent\">#job-board</code>, iş ilanları arıyorsanız,"
 
-#: src/pages/[lang]/attending.astro:201
+#: src/pages/[lang]/attending.astro:187
 msgid ""
 "<code class=\"text-accent\">#resources</code>, for sharing python-related "
 "resources,"
@@ -1218,7 +1189,7 @@ msgstr ""
 "<code class=\"text-accent\">#resources</code>, Python ile ilgili kaynakları "
 "paylaşmak için,"
 
-#: src/pages/[lang]/attending.astro:202
+#: src/pages/[lang]/attending.astro:188
 msgid ""
 "<code class=\"text-accent\">#news-discussion</code>, to interact with the "
 "latest Python/PyLadies blog posts,"
@@ -1226,7 +1197,7 @@ msgstr ""
 "<code class=\"text-accent\">#news-discussion</code>, en son Python/PyLadies "
 "blog paylaşımlarıyla etkileşimde bulunmak için,"
 
-#: src/pages/[lang]/attending.astro:203
+#: src/pages/[lang]/attending.astro:189
 msgid ""
 "<code class=\"text-accent\">#help</code>, in case you need help with "
 "something,"
@@ -1234,7 +1205,7 @@ msgstr ""
 "<code class=\"text-accent\">#help</code>, bir şeye ihtiyacınız olursa yardım "
 "almak için,"
 
-#: src/pages/[lang]/attending.astro:204
+#: src/pages/[lang]/attending.astro:190
 msgid ""
 "<code class=\"text-accent\">#ask-core-devs</code>, for you to meet and ask "
 "the many Python Core developers that will be around,"
@@ -1242,43 +1213,56 @@ msgstr ""
 "<code class=\"text-accent\">#ask-core-devs</code>, etrafta olacak birçok "
 "Python Core geliştiricisiyle tanışmanız ve onlara soru sormanız için,"
 
-#: src/pages/[lang]/attending.astro:205
+#: src/pages/[lang]/attending.astro:191
 msgid ""
-"<code class=\"text-accent\">#game</code>, for a little game we have prepared "
-"for you,"
+"(soon) <code class=\"text-accent\">#game</code>, for a little game we have "
+"prepared for you,"
 msgstr ""
-"<code class=\"text-accent\">#game</code>, sizin için hazırladığımız küçük "
-"bir oyun için,"
+"(yakında) <code class=\"text-accent\">#game</code>, sizin için "
+"hazırladığımız küçük bir oyun için,"
 
-#: src/pages/[lang]/attending.astro:206
+#: src/pages/[lang]/attending.astro:192
 msgid ""
-"<code class=\"text-accent\">#game-ranking</code>, to see the ranking of the "
-"game!,"
+"(soon) <code class=\"text-accent\">#game-ranking</code>, to see the ranking "
+"of the game!,"
 msgstr ""
-"<code class=\"text-accent\">#game-ranking</code>, oyunun sıralamasını görmek "
-"için!,"
+"(yakında) <code class=\"text-accent\">#game-ranking</code>, oyunun "
+"sıralamasını görmek için!,"
 
-#: src/pages/[lang]/attending.astro:208
+#: src/pages/[lang]/attending.astro:194
 msgid ""
 "And more importantly, you also will have channels related to the tracks of "
 "the conference:"
 msgstr ""
 "Ve daha önemlisi, konferansdaki farklı konularla ilgili kanallar da olacak:"
 
-#: src/pages/[lang]/attending.astro:210
+#: src/pages/[lang]/attending.astro:196
 msgid ""
-"<code class=\"text-accent\">#main-stream</code>, for the main conference "
+"<code class=\"text-accent\">#main-stage</code>, for the main conference "
 "track,"
 msgstr ""
-"<code class=\"text-accent\">#main-stream</code>, ana konferans yayını için,"
+"<code class=\"text-accent\">#main-stage</code>, ana konferans yayını için,"
 
-#: src/pages/[lang]/attending.astro:211
-msgid ""
-"<code class=\"text-accent\">#activities-open-spaces</code>, for the track "
-"for Activities, Workshops, and Open Spaces,"
+#: src/pages/[lang]/attending.astro:197
+msgid "<code class=\"text-accent\">#workshops</code>, for the Workshop track,"
 msgstr ""
-"<code class=\"text-accent\">#activities-open-spaces</code>, Etkinlikler, "
-"Atölye Çalışmaları ve Açık Alanlar yayını için,"
+"<code class=\"text-accent\">#workshops</code>, Atölye Çalışmaları yayını "
+"için,"
+
+#: src/pages/[lang]/attending.astro:198
+msgid ""
+"<code class=\"text-accent\">#sprints-general</code>, for the Sprints that "
+"will be running,"
+msgstr ""
+"<code class=\"text-accent\">#sprints-general</code>, yapılacak Sprint'ler "
+"için,"
+
+#: src/pages/[lang]/attending.astro:199
+msgid ""
+"<code class=\"text-accent\">#open-spaces</code>, for the track for Open "
+"Spaces,"
+msgstr ""
+"<code class=\"text-accent\">#open-spaces</code>, Açık Alanlar yayını için,"
 
 #: src/pages/[lang]/coc-enforcing.astro:25
 msgid "General Enforcing Procedure"
@@ -1934,6 +1918,16 @@ msgstr "Tümünü gör"
 #: src/pages/[lang]/volunteers.astro:119
 msgid "Group by Team"
 msgstr "Ekibe göre grupla"
+
+#~ msgid "More information soon"
+#~ msgstr "Daha fazla bilgi yakında"
+
+#~ msgid ""
+#~ "We will share the invite link closer to the conference. Every participant "
+#~ "also receives it by email before the event."
+#~ msgstr ""
+#~ "Davet bağlantısını konferans yaklaştığında paylaşacağız. Her katılımcı "
+#~ "bağlantıyı etkinlikten önce e-posta ile de alır."
 
 #~ msgid "Other Sponsorship Options"
 #~ msgstr "Diğer sponsorluk seçenekleri"

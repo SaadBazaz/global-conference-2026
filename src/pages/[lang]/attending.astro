@@ -49,7 +49,7 @@ const steps = [
       <Fragment slot="subtitle">{t("The online venue of the conference")}</Fragment>
           <Fragment slot="title">{t("Attending PyLadiesCon")} <span class="pl-2" set:html={discordSvg}/></Fragment>
       <Fragment slot="description">
-        {t("Join the conference Discord server to meet every participant, including presenters, volunteers and organizers. Enjoy workshops, sprints, open spaces, get stream links, and many more activities!")}<br>
+        {t("Join the conference Discord server to meet every participant, including speakers, volunteers and organizers. Enjoy workshops, sprints, open spaces, get stream links, and many more activities!")}<br>
         {t("Follow the next steps to enjoy the conference:")}
       </Fragment>
     </Sectionhead>
@@ -141,9 +141,9 @@ const steps = [
         <p class="py-2" set:html={t("If you are from a company that is <b>sponsoring the conference</b>, and you will participate in the many activities like Panel Discussion, Speed Interview, sharing information in your company's channel, you need to get a ticket with the <b>Voucher</b> that it will be sent to you, through the contact person at your company.")} />
         <p set:html={t("This is very important for you to get the <code class=\"text-yellow-400\">Sponsor</code> role.")} />
         <h3 class="pt-5 pb-2 text-xl font-semibold leading-8">
-          {t("Joining as a Presenter")}
+          {t("Joining as a Speaker")}
         </h3>
-        <p set:html={t("If you have a session, you will get a ticket using the Voucher that we will send you via email. The reason behind this is to automatically assign you the <code class=\"text-yellow-400\">Presenter</code> role.")} />
+        <p set:html={t("If you have a session, you will get a ticket using the Voucher that we will send you via email. The reason behind this is to automatically assign you the <code class=\"text-yellow-400\">Speaker</code> role.")} />
         <h3 class="pt-5 pb-2 text-xl font-semibold leading-8">
           {t("Joining as a Volunteer")}
         </h3>
@@ -171,8 +171,6 @@ const steps = [
         <p set:html={t("Once registered, the <b>Conference Information</b> will contains more channels:")} />
         <ul class="list-disc pl-10 py-1">
             <li set:html={t("<code class=\"text-accent\">#announcements</code>, to get the general conference announcements,")} />
-            <li set:html={t("<code class=\"text-accent\">#outreach-social-media</code>, to get the conference posts on social media, so you can share them,")} />
-            <li set:html={t("<code class=\"text-accent\">#donations</code>, to track the donations through <a href=\"https://pretix.eu/pyladiescon/2026\">Pretix</a> during the conference,")} />
             <li set:html={t("<code class=\"text-accent\">#session-notifications</code>, to know the upcoming talks and events,")} />
             <li set:html={t("<code class=\"text-accent\">#global-events</code>, to discover events happening in the rest of the world.")} />
         </ul>
@@ -190,13 +188,15 @@ const steps = [
             <li set:html={t("<code class=\"text-accent\">#news-discussion</code>, to interact with the latest Python/PyLadies blog posts,")} />
             <li set:html={t("<code class=\"text-accent\">#help</code>, in case you need help with something,")} />
             <li set:html={t("<code class=\"text-accent\">#ask-core-devs</code>, for you to meet and ask the many Python Core developers that will be around,")} />
-            <li set:html={t("<code class=\"text-accent\">#game</code>, for a little game we have prepared for you,")} />
-            <li set:html={t("<code class=\"text-accent\">#game-ranking</code>, to see the ranking of the game!,")} />
+            <li set:html={t("(soon) <code class=\"text-accent\">#game</code>, for a little game we have prepared for you,")} />
+            <li set:html={t("(soon) <code class=\"text-accent\">#game-ranking</code>, to see the ranking of the game!,")} />
         </ul>
         <p set:html={t("And more importantly, you also will have channels related to the tracks of the conference:")} />
         <ul class="list-disc pl-10 py-1">
-            <li set:html={t("<code class=\"text-accent\">#main-stream</code>, for the main conference track,")} />
-            <li set:html={t("<code class=\"text-accent\">#activities-open-spaces</code>, for the track for Activities, Workshops, and Open Spaces,")} />
+            <li set:html={t("<code class=\"text-accent\">#main-stage</code>, for the main conference track,")} />
+            <li set:html={t("<code class=\"text-accent\">#workshops</code>, for the Workshop track,")} />
+            <li set:html={t("<code class=\"text-accent\">#sprints-general</code>, for the Sprints that will be running,")} />
+            <li set:html={t("<code class=\"text-accent\">#open-spaces</code>, for the track for Open Spaces,")} />
         </ul>
       </div>
     </div>

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyLadiesCon 2026\n"
 "Report-Msgid-Bugs-To: Open a PR 🤗\n"
-"POT-Creation-Date: 2026-11-20T06:39:42.549Z\n"
+"POT-Creation-Date: 2026-11-30T01:05:16.645Z\n"
 "PO-Revision-Date: 2025-12-07 20:31+0100\n"
 "Last-Translator: Cristián Maureira-Fredes <cmaureirafredes@gmail.com>\n"
 "Language-Team: none\n"
@@ -505,35 +505,35 @@ msgstr "Popular"
 msgid "Get Started"
 msgstr "Comienza"
 
-#: src/components/sponsors_gallery.astro:38
+#: src/components/sponsors_gallery.astro:43
 msgid "Champion"
 msgstr "Champion"
 
-#: src/components/sponsors_gallery.astro:40
-msgid "Partner"
-msgstr "Colaborador"
-
-#: src/components/sponsors_gallery.astro:46
+#: src/components/sponsors_gallery.astro:50
 msgid "Supporters"
 msgstr "Supporters"
 
-#: src/components/sponsors_gallery.astro:48
+#: src/components/sponsors_gallery.astro:57
 msgid "Connectors"
 msgstr "Connectors"
 
-#: src/components/sponsors_gallery.astro:63
+#: src/components/sponsors_gallery.astro:64
+msgid "Partner"
+msgstr "Colaborador"
+
+#: src/components/sponsors_gallery.astro:80
 msgid "Meet the sponsors of our conference."
 msgstr "Conoce a los patrocinadores de nuestra conferencia."
 
-#: src/components/sponsors_gallery.astro:64 src/data/menuItems.ts:11
+#: src/components/sponsors_gallery.astro:81 src/data/menuItems.ts:11
 msgid "Our Sponsors"
 msgstr "Nuestros Patrocinadores"
 
-#: src/components/sponsors_gallery.astro:93
+#: src/components/sponsors_gallery.astro:110
 msgid "Our sponsors coming soon"
 msgstr "Nuestros patrocinadores, muy pronto"
 
-#: src/components/sponsors_gallery.astro:94
+#: src/components/sponsors_gallery.astro:111
 msgid ""
 "Sponsorship for this edition is still open, so there is nobody to thank here "
 "just yet. Take a look at the sponsorship page to find out how your "
@@ -543,17 +543,17 @@ msgstr ""
 "agradecer aquí. Echa un vistazo a la página de patrocinio para descubrir "
 "cómo tu organización puede apoyar la conferencia."
 
-#: src/components/sponsors_gallery.astro:102
-#: src/components/sponsors_gallery.astro:124
+#: src/components/sponsors_gallery.astro:119
+#: src/components/sponsors_gallery.astro:141
 msgid "See sponsorship options"
 msgstr "Ver opciones de patrocinio"
 
-#: src/components/sponsors_gallery.astro:114
+#: src/components/sponsors_gallery.astro:131
 msgid "Want to see your logo here?"
 msgstr "¿Quieres ver tu logo aquí?"
 
 #
-#: src/components/sponsors_gallery.astro:117
+#: src/components/sponsors_gallery.astro:134
 msgid ""
 "Sponsorship for this edition is still open. Take a look at the sponsorship "
 "page to find out how your organization can support the conference."
@@ -841,70 +841,71 @@ msgstr "Conoce nuestras ponentes principales"
 msgid "Meet our Speakers"
 msgstr "Conopce nuestras speakers"
 
-#: src/pages/[lang]/attending.astro:39 src/pages/[lang]/attending.astro:110
+#: src/pages/[lang]/attending.astro:22 src/pages/[lang]/attending.astro:93
 msgid "Get your ticket"
 msgstr "Obtén tu entrada"
 
-#: src/pages/[lang]/attending.astro:40
+#: src/pages/[lang]/attending.astro:23
 msgid "Visit pretix to get one."
 msgstr "Visita pretix para obtener una."
 
-#: src/pages/[lang]/attending.astro:45 src/pages/[lang]/attending.astro:123
+#: src/pages/[lang]/attending.astro:28 src/pages/[lang]/attending.astro:106
+#: src/pages/[lang]/attending.astro:123
 msgid "Join Discord"
 msgstr "Únete a Discord"
 
-#: src/pages/[lang]/attending.astro:46
+#: src/pages/[lang]/attending.astro:29
 msgid "Using the invite link"
 msgstr "Usando el enlace de invitación"
 
-#: src/pages/[lang]/attending.astro:51 src/pages/[lang]/attending.astro:140
+#: src/pages/[lang]/attending.astro:34 src/pages/[lang]/attending.astro:128
 msgid "Register in Discord"
 msgstr "Regístrate en Discord"
 
-#: src/pages/[lang]/attending.astro:52
+#: src/pages/[lang]/attending.astro:35
 msgid "With your <b>Name</b> and <b>Order number</b>"
 msgstr "Con tu <b>Nombre</b> y <b>Número de entrada</b>"
 
-#: src/pages/[lang]/attending.astro:57
+#: src/pages/[lang]/attending.astro:40
 msgid "Enjoy the conference!"
 msgstr "¡Disfruta la conferencia!"
 
-#: src/pages/[lang]/attending.astro:58
+#: src/pages/[lang]/attending.astro:41
 msgid "Check the server structure"
 msgstr "Mira la estructura del server"
 
-#: src/pages/[lang]/attending.astro:66
+#: src/pages/[lang]/attending.astro:49
 msgid "The online venue of the conference"
 msgstr "El lugar online de la conferencia"
 
-#: src/pages/[lang]/attending.astro:67
+#: src/pages/[lang]/attending.astro:50
 msgid "Attending PyLadiesCon"
 msgstr "Asistir a PyLadiesCon"
 
-#: src/pages/[lang]/attending.astro:69
+#: src/pages/[lang]/attending.astro:52
 msgid ""
 "Join the conference Discord server to meet every participant, including "
-"presenters, volunteers and organizers. Enjoy workshops, sprints, open "
-"spaces, get stream links, and many more activities!"
+"speakers, volunteers and organizers. Enjoy workshops, sprints, open spaces, "
+"get stream links, and many more activities!"
 msgstr ""
 "Únete al servidor de Discord de la conferencia para conocer a todas las "
-"participantes, incluidas presentadoras, voluntarias y organizadoras. "
-"Disfruta de talleres, sprints y espacios abiertos, consigue los enlaces de "
-"transmisión y muchas más actividades."
+"participantes, incluidas ponentes, voluntarias y organizadoras. Disfruta de "
+"talleres, sprints y espacios abiertos, consigue los enlaces de transmisión y "
+"muchas más actividades."
 
-#: src/pages/[lang]/attending.astro:70
+#: src/pages/[lang]/attending.astro:53
 msgid "Follow the next steps to enjoy the conference:"
 msgstr "Sigue los siguientes pasos para disfrutar de la conferencia:"
 
-#: src/pages/[lang]/attending.astro:81
+#: src/pages/[lang]/attending.astro:64
 msgid "Note"
 msgstr "Nota"
 
-#: src/pages/[lang]/attending.astro:81
+#: src/pages/[lang]/attending.astro:64
 msgid "The Discord server is open for registration."
 msgstr "El servidor de Discord está abierto para el registro."
 
-#: src/pages/[lang]/attending.astro:118
+#: src/pages/[lang]/attending.astro:101
 msgid ""
 "<span class=\"font-bold\">Important:</span> every participant needs a <a "
 "class=\"underline\" href=\"https://pretix.eu/pyladiescon/2026\">conference "
@@ -917,7 +918,7 @@ msgstr ""
 "a los canales correctos en el servidor de Discord; incluyendo Participantes, "
 "Voluntarios, y Patrocinantes."
 
-#: src/pages/[lang]/attending.astro:120
+#: src/pages/[lang]/attending.astro:103
 msgid ""
 "You can get a conference ticket on <a href=\"https://pretix.eu/pyladiescon/"
 "2026\">our pretix page</a>."
@@ -925,7 +926,7 @@ msgstr ""
 "Puedes obtener un ticket de la conferencia en <a href=\"https://pretix.eu/"
 "pyladiescon/2026\">nuestra página en pretix</a>."
 
-#: src/pages/[lang]/attending.astro:131
+#: src/pages/[lang]/attending.astro:114
 msgid ""
 "<span class=\"font-medium\"><b>Note:</b></span> In case you already have a "
 "Discord account, you don't need to create a new one."
@@ -933,19 +934,7 @@ msgstr ""
 "<span class=\"font-medium\"><b>Nota:</b></span> En caso que ya tengas una "
 "cuenta en Discord, no necesitas crear una nueva."
 
-#: src/pages/[lang]/attending.astro:135
-msgid "More information soon"
-msgstr "Más información pronto"
-
-#: src/pages/[lang]/attending.astro:136
-msgid ""
-"We will share the invite link closer to the conference. Every participant "
-"also receives it by email before the event."
-msgstr ""
-"Compartiremos el enlace de invitación más cerca de la conferencia. Cada "
-"participante también lo recibe por correo electrónico antes del evento."
-
-#: src/pages/[lang]/attending.astro:143
+#: src/pages/[lang]/attending.astro:131
 msgid ""
 "Once inside the server, head to the <code class=\"text-"
 "accent\">#registration-form</code> channel, click on the <button "
@@ -963,7 +952,7 @@ msgstr ""
 "green-800\">Register here 👈</button> y se abrirá una ventana modal donde "
 "deberás ingresar tu <b>Nombre</b> y <b>Número de entrada</b>."
 
-#: src/pages/[lang]/attending.astro:144
+#: src/pages/[lang]/attending.astro:132
 msgid ""
 "You need to enter <b>the exact</b> information from your conference ticket, "
 "that you received via email with a subject:<br><code class=\"text-ink-"
@@ -975,11 +964,11 @@ msgstr ""
 "<br><code class=\"text-ink-muted\">[PyLadiesCon 2026] Your order: XXXXX</"
 "code>, cuando adquiriste la entrada."
 
-#: src/pages/[lang]/attending.astro:146
+#: src/pages/[lang]/attending.astro:134
 msgid "Joining as an Participant"
 msgstr "Únete como Participante"
 
-#: src/pages/[lang]/attending.astro:148
+#: src/pages/[lang]/attending.astro:136
 msgid ""
 "If this is your first PyLadiesCon, you should join Discord with the link "
 "that it will be sent to you a week before the conference."
@@ -987,7 +976,7 @@ msgstr ""
 "Si esta es tu primera PyLadiesCon, debes unirte a Discord con el enlace que "
 "se te enviará una semana antes de la conferencia."
 
-#: src/pages/[lang]/attending.astro:149
+#: src/pages/[lang]/attending.astro:137
 msgid ""
 "Once you register successfully, you will get assigned the <code class=\"text-"
 "yellow-400\">Participant</code> role."
@@ -995,11 +984,11 @@ msgstr ""
 "Una vez que te registres correctamente, se te asignará el rol de <code "
 "class=\"text-yellow-400\">Participante</code>."
 
-#: src/pages/[lang]/attending.astro:151
+#: src/pages/[lang]/attending.astro:139
 msgid "Joining as a Sponsor"
 msgstr "Únete como Patrocinante"
 
-#: src/pages/[lang]/attending.astro:153
+#: src/pages/[lang]/attending.astro:141
 msgid ""
 "If you are from a company that is <b>sponsoring the conference</b>, and you "
 "will participate in the many activities like Panel Discussion, Speed "
@@ -1013,7 +1002,7 @@ msgstr ""
 "<b>código de descuento</b> que se le enviará a través de la persona de "
 "contacto de su empresa."
 
-#: src/pages/[lang]/attending.astro:154
+#: src/pages/[lang]/attending.astro:142
 msgid ""
 "This is very important for you to get the <code class=\"text-"
 "yellow-400\">Sponsor</code> role."
@@ -1021,25 +1010,25 @@ msgstr ""
 "Esto es muy importante para que obtenga el rol de <code class=\"text-"
 "yellow-400\">Patrocinador</code>."
 
-#: src/pages/[lang]/attending.astro:156
-msgid "Joining as a Presenter"
-msgstr "Unirse como presentadora"
+#: src/pages/[lang]/attending.astro:144
+msgid "Joining as a Speaker"
+msgstr "Unirse como ponente"
 
-#: src/pages/[lang]/attending.astro:158
+#: src/pages/[lang]/attending.astro:146
 msgid ""
 "If you have a session, you will get a ticket using the Voucher that we will "
 "send you via email. The reason behind this is to automatically assign you "
-"the <code class=\"text-yellow-400\">Presenter</code> role."
+"the <code class=\"text-yellow-400\">Speaker</code> role."
 msgstr ""
 "Si tienes una sesión, obtendrás tu entrada con el cupón que te enviaremos "
 "por correo electrónico. El motivo es asignarte automáticamente el rol de "
-"<code class=\"text-yellow-400\">Presenter</code>."
+"<code class=\"text-yellow-400\">Speaker</code>."
 
-#: src/pages/[lang]/attending.astro:160
+#: src/pages/[lang]/attending.astro:148
 msgid "Joining as a Volunteer"
 msgstr "Únete al Voluntariado"
 
-#: src/pages/[lang]/attending.astro:162
+#: src/pages/[lang]/attending.astro:150
 msgid ""
 "If you are a conference Volunteer, it's highly probable you are already "
 "inside the server, but you <span class=\"text-red-500\">will not</span> have "
@@ -1052,7 +1041,7 @@ msgstr ""
 "conferencia y completes el proceso de registro descrito al principio de esta "
 "página."
 
-#: src/pages/[lang]/attending.astro:163
+#: src/pages/[lang]/attending.astro:151
 msgid ""
 "If by some reason you haven't been assigned the <code class=\"text-"
 "yellow-400\">Volunteer</code> contact the organization in the <code "
@@ -1062,11 +1051,11 @@ msgstr ""
 "yellow-400\">Voluntario</code>, contacta con la organización en el canal "
 "<code class=\"text-accent\">#volunteers-general</code>."
 
-#: src/pages/[lang]/attending.astro:166
+#: src/pages/[lang]/attending.astro:154
 msgid "The server structure"
 msgstr "La estructura del servidor"
 
-#: src/pages/[lang]/attending.astro:169
+#: src/pages/[lang]/attending.astro:157
 msgid ""
 "Once you join the server, you will see two categories, one called "
 "<b>Conference Information</b> with two channels:"
@@ -1074,7 +1063,7 @@ msgstr ""
 "Una vez que te unas al servidor, verás dos categorías, una llamada "
 "<b>Información de la Conferencia</b> con dos canales:"
 
-#: src/pages/[lang]/attending.astro:171
+#: src/pages/[lang]/attending.astro:159
 msgid ""
 "a text channel called <code class=\"text-accent\">#rules</code>, with the "
 "rules of the server, and"
@@ -1082,7 +1071,7 @@ msgstr ""
 "un canal de texto llamado <code class=\"text-accent\">#rules</code>, con las "
 "reglas del servidor, y"
 
-#: src/pages/[lang]/attending.astro:172
+#: src/pages/[lang]/attending.astro:160
 msgid ""
 "a text channel called <code class=\"text-accent\">#code-of-conduct</code>, "
 "with the guidelines to participate in the event"
@@ -1090,11 +1079,11 @@ msgstr ""
 "un canal de texto llamado <code class=\"text-accent\">#code-of-conduct</"
 "code>, con las directrices para participar en el evento"
 
-#: src/pages/[lang]/attending.astro:174
+#: src/pages/[lang]/attending.astro:162
 msgid "Another category called <b>Registration</b> with two channels:"
 msgstr "Otra categoría llamada <b>Registro</b> con dos canales:"
 
-#: src/pages/[lang]/attending.astro:176
+#: src/pages/[lang]/attending.astro:164
 msgid ""
 "a text channel called <code class=\"text-accent\">#registration-form</code> "
 "where you can see the button to register, and"
@@ -1102,7 +1091,7 @@ msgstr ""
 "un canal de texto llamado <code class=\"text-accent\">#registration-form</"
 "code> donde puedes ver el botón para registrarte, y"
 
-#: src/pages/[lang]/attending.astro:177
+#: src/pages/[lang]/attending.astro:165
 msgid ""
 "a forum channel called <code class=\"text-accent\">💬registration-help</"
 "code>, where you can ask any question regarding the registration process."
@@ -1110,7 +1099,7 @@ msgstr ""
 "un canal de foro llamado <code class=\"text-accent\">💬registration-help</"
 "code>, donde puedes hacer cualquier pregunta sobre el proceso de registro."
 
-#: src/pages/[lang]/attending.astro:179
+#: src/pages/[lang]/attending.astro:167
 msgid ""
 "If you have any question after you registered, you can leave your question "
 "in the <code class=\"text-accent\">💬help</code> forum."
@@ -1118,11 +1107,11 @@ msgstr ""
 "Si tiene alguna pregunta después de registrarse, puede dejarla en el foro de "
 "<code class=\"text-accent\">💬ayuda</code>."
 
-#: src/pages/[lang]/attending.astro:181
+#: src/pages/[lang]/attending.astro:169
 msgid "Get the latest updates"
 msgstr "Obtén las últimas actualizaciones"
 
-#: src/pages/[lang]/attending.astro:183
+#: src/pages/[lang]/attending.astro:171
 msgid ""
 "Once registered, the <b>Conference Information</b> will contains more "
 "channels:"
@@ -1130,7 +1119,7 @@ msgstr ""
 "Una vez registrado, la sección de <b>Información de la Conferencia</b> "
 "contendrá más canales:"
 
-#: src/pages/[lang]/attending.astro:185
+#: src/pages/[lang]/attending.astro:173
 msgid ""
 "<code class=\"text-accent\">#announcements</code>, to get the general "
 "conference announcements,"
@@ -1138,25 +1127,7 @@ msgstr ""
 "<code class=\"text-accent\">#announcements</code>, para recibir los anuncios "
 "generales de la conferencia,"
 
-#: src/pages/[lang]/attending.astro:186
-msgid ""
-"<code class=\"text-accent\">#outreach-social-media</code>, to get the "
-"conference posts on social media, so you can share them,"
-msgstr ""
-"<code class=\"text-accent\">#outreach-social-media</code>, para obtener las "
-"publicaciones de la conferencia en las redes sociales y poder compartirlas,"
-
-#: src/pages/[lang]/attending.astro:187
-msgid ""
-"<code class=\"text-accent\">#donations</code>, to track the donations "
-"through <a href=\"https://pretix.eu/pyladiescon/2026\">Pretix</a> during the "
-"conference,"
-msgstr ""
-"<code class=\"text-accent\">#donations</code>, para realizar un seguimiento "
-"de las donaciones a través de <a href=\"https://pretix.eu/pyladiescon/"
-"2026\">Pretix</a> durante la conferencia,"
-
-#: src/pages/[lang]/attending.astro:188
+#: src/pages/[lang]/attending.astro:174
 msgid ""
 "<code class=\"text-accent\">#session-notifications</code>, to know the "
 "upcoming talks and events,"
@@ -1164,7 +1135,7 @@ msgstr ""
 "<code class=\"text-accent\">#session-notifications</code>, para conocer las "
 "próximas charlas y eventos,"
 
-#: src/pages/[lang]/attending.astro:189
+#: src/pages/[lang]/attending.astro:175
 msgid ""
 "<code class=\"text-accent\">#global-events</code>, to discover events "
 "happening in the rest of the world."
@@ -1172,11 +1143,11 @@ msgstr ""
 "<code class=\"text-accent\">#global-events</code>, para descubrir eventos "
 "que se celebran en el resto del mundo."
 
-#: src/pages/[lang]/attending.astro:192
+#: src/pages/[lang]/attending.astro:178
 msgid "Interact with others"
 msgstr "Interactuar con otras personas"
 
-#: src/pages/[lang]/attending.astro:194
+#: src/pages/[lang]/attending.astro:180
 msgid ""
 "The <b>Conference</b> category will be visible once you register, and will "
 "contain the following channels:"
@@ -1184,7 +1155,7 @@ msgstr ""
 "La categoría <b>Conferencia</b> será visible una vez que te registres y "
 "contendrá los siguientes canales:"
 
-#: src/pages/[lang]/attending.astro:196
+#: src/pages/[lang]/attending.astro:182
 msgid ""
 "<code class=\"text-accent\">#introductions</code>, for you to introduce "
 "yourself and say hi to others,"
@@ -1192,7 +1163,7 @@ msgstr ""
 "<code class=\"text-accent\">#introductions</code>, para presentarte y "
 "saludar a los demás,"
 
-#: src/pages/[lang]/attending.astro:197
+#: src/pages/[lang]/attending.astro:183
 msgid ""
 "<code class=\"text-accent\">#general</code>, for a general conference "
 "discussion,"
@@ -1200,7 +1171,7 @@ msgstr ""
 "<code class=\"text-accent\">#general</code>, para una discusión general "
 "sobre la conferencia,"
 
-#: src/pages/[lang]/attending.astro:198
+#: src/pages/[lang]/attending.astro:184
 msgid ""
 "<code class=\"text-accent\">#networking</code>, so you can share your social "
 "media to connect with others,"
@@ -1208,7 +1179,7 @@ msgstr ""
 "<code class=\"text-accent\">#networking</code>, para que puedas compartir "
 "tus redes sociales y conectar con otros,"
 
-#: src/pages/[lang]/attending.astro:199
+#: src/pages/[lang]/attending.astro:185
 msgid ""
 "<code class=\"text-accent\">#random</code>, for any discussion not related "
 "to the conference,"
@@ -1216,7 +1187,7 @@ msgstr ""
 "<code class=\"text-accent\">#random</code>, para cualquier discusión no "
 "relacionada con la conferencia,"
 
-#: src/pages/[lang]/attending.astro:200
+#: src/pages/[lang]/attending.astro:186
 msgid ""
 "<code class=\"text-accent\">#job-board</code>, in case you are looking for "
 "job offers,"
@@ -1224,7 +1195,7 @@ msgstr ""
 "<code class=\"text-accent\">#job-board</code>, por si buscas ofertas de "
 "trabajo,"
 
-#: src/pages/[lang]/attending.astro:201
+#: src/pages/[lang]/attending.astro:187
 msgid ""
 "<code class=\"text-accent\">#resources</code>, for sharing python-related "
 "resources,"
@@ -1232,7 +1203,7 @@ msgstr ""
 "<code class=\"text-accent\">#resources</code>, para compartir recursos "
 "relacionados con Python,"
 
-#: src/pages/[lang]/attending.astro:202
+#: src/pages/[lang]/attending.astro:188
 msgid ""
 "<code class=\"text-accent\">#news-discussion</code>, to interact with the "
 "latest Python/PyLadies blog posts,"
@@ -1240,14 +1211,14 @@ msgstr ""
 "<code class=\"text-accent\">#news-discussion</code>, para interactuar con "
 "las últimas publicaciones del blog de Python/PyLadies,"
 
-#: src/pages/[lang]/attending.astro:203
+#: src/pages/[lang]/attending.astro:189
 msgid ""
 "<code class=\"text-accent\">#help</code>, in case you need help with "
 "something,"
 msgstr ""
 "<code class=\"text-accent\">#help</code>, por si necesitas ayuda con algo,"
 
-#: src/pages/[lang]/attending.astro:204
+#: src/pages/[lang]/attending.astro:190
 msgid ""
 "<code class=\"text-accent\">#ask-core-devs</code>, for you to meet and ask "
 "the many Python Core developers that will be around,"
@@ -1255,23 +1226,23 @@ msgstr ""
 "<code class=\"text-accent\">#ask-core-devs</code>, para que conozcas y "
 "preguntes a los desarrolladores principales de Python que estarán presentes,"
 
-#: src/pages/[lang]/attending.astro:205
+#: src/pages/[lang]/attending.astro:191
 msgid ""
-"<code class=\"text-accent\">#game</code>, for a little game we have prepared "
-"for you,"
+"(soon) <code class=\"text-accent\">#game</code>, for a little game we have "
+"prepared for you,"
 msgstr ""
-"<code class=\"text-accent\">#game</code>, para un pequeño juego que hemos "
-"preparado para ti,"
+"(próximamente) <code class=\"text-accent\">#game</code>, para un pequeño "
+"juego que hemos preparado para ti,"
 
-#: src/pages/[lang]/attending.astro:206
+#: src/pages/[lang]/attending.astro:192
 msgid ""
-"<code class=\"text-accent\">#game-ranking</code>, to see the ranking of the "
-"game!,"
+"(soon) <code class=\"text-accent\">#game-ranking</code>, to see the ranking "
+"of the game!,"
 msgstr ""
-"<code class=\"text-accent\">#game-ranking</code>, ¡para ver la clasificación "
-"del juego!,"
+"(próximamente) <code class=\"text-accent\">#game-ranking</code>, ¡para ver "
+"la clasificación del juego!,"
 
-#: src/pages/[lang]/attending.astro:208
+#: src/pages/[lang]/attending.astro:194
 msgid ""
 "And more importantly, you also will have channels related to the tracks of "
 "the conference:"
@@ -1279,21 +1250,34 @@ msgstr ""
 "Y lo que es más importante, también dispondrás de canales relacionados con "
 "los temas de la conferencia:"
 
-#: src/pages/[lang]/attending.astro:210
+#: src/pages/[lang]/attending.astro:196
 msgid ""
-"<code class=\"text-accent\">#main-stream</code>, for the main conference "
+"<code class=\"text-accent\">#main-stage</code>, for the main conference "
 "track,"
 msgstr ""
-"<code class=\"text-accent\">#main-stream</code>, para la sección principal "
-"de la conferencia,"
+"<code class=\"text-accent\">#main-stage</code>, para la sección principal de "
+"la conferencia,"
 
-#: src/pages/[lang]/attending.astro:211
-msgid ""
-"<code class=\"text-accent\">#activities-open-spaces</code>, for the track "
-"for Activities, Workshops, and Open Spaces,"
+#: src/pages/[lang]/attending.astro:197
+msgid "<code class=\"text-accent\">#workshops</code>, for the Workshop track,"
 msgstr ""
-"<code class=\"text-accent\">#activities-open-spaces</code>, para la sección "
-"de actividades, talleres y espacios abiertos,"
+"<code class=\"text-accent\">#workshops</code>, para la sección de talleres,"
+
+#: src/pages/[lang]/attending.astro:198
+msgid ""
+"<code class=\"text-accent\">#sprints-general</code>, for the Sprints that "
+"will be running,"
+msgstr ""
+"<code class=\"text-accent\">#sprints-general</code>, para los sprints que se "
+"realizarán,"
+
+#: src/pages/[lang]/attending.astro:199
+msgid ""
+"<code class=\"text-accent\">#open-spaces</code>, for the track for Open "
+"Spaces,"
+msgstr ""
+"<code class=\"text-accent\">#open-spaces</code>, para la sección de espacios "
+"abiertos,"
 
 #: src/pages/[lang]/coc-enforcing.astro:25
 msgid "General Enforcing Procedure"
@@ -1959,6 +1943,16 @@ msgstr "Ver todo"
 #: src/pages/[lang]/volunteers.astro:119
 msgid "Group by Team"
 msgstr "Agrupar por equipo"
+
+#~ msgid "More information soon"
+#~ msgstr "Más información pronto"
+
+#~ msgid ""
+#~ "We will share the invite link closer to the conference. Every participant "
+#~ "also receives it by email before the event."
+#~ msgstr ""
+#~ "Compartiremos el enlace de invitación más cerca de la conferencia. Cada "
+#~ "participante también lo recibe por correo electrónico antes del evento."
 
 #~ msgid "Other Sponsorship Options"
 #~ msgstr "Otras opciones de patrocinio"
