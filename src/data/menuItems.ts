@@ -19,12 +19,9 @@ export const getMenuItems = (t: (key: string) => string) => [
   {
     title: t("Conference"),
     children: [
-      // Schedule / Sessions / Speakers are hidden until there is a 2026
-      // programme. The pages still exist — uncomment these and the page bodies
-      // in src/pages/[lang]/{schedule,sessions,speakers}.astro to bring back.
-      // { title: t("Schedule"), path: "/schedule" },
-      // { title: t("Sessions"), path: "/sessions" },
-      // { title: t("Speakers"), path: "/speakers" },
+      { title: t("Schedule"), path: "/schedule" },
+      { title: t("Sessions"), path: "/sessions" },
+      { title: t("Speakers"), path: "/speakers" },
       //{ title: t("Sprints"), path: "/sprints" },
       { title: t("How to Join"), path: "/attending" },
     ],

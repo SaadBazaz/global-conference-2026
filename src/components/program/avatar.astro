@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+
+/*
+ * A presenter's headshot, or their initials when the portal has no photo.
+ *
+ * The portal serves the photo as it was uploaded, often several megabytes, so
+ * the build makes a small square copy instead of linking to the original. The
+ * copy is twice the displayed size, for sharp rendering on dense screens. The
+ * portal's image host is allowed in astro.config.mjs (image.domains).
+ *
+ * `size` is the displayed width and height in pixels. `class` adds to the
+ * wrapper, mainly the text size for the initials.
+ */
+interface Props {
+	name: string;
+	src?: string | null;
+	size?: number;
+	class?: string;
+}
+
+const { name, src, size = 40, class: className } = Astro.props;
+const initials = name
+	.split(/\s+/)
+	.map((part) => part.charAt(0))
+	.join("")
+	.slice(0, 2)
+	.toUpperCase();
+const box = `width:${size}px;height:${size}px`;
+---
+
+{
+	src ? (
+		<Image
+			src={src}
+			alt=""
+			width={size * 2}
+			height={size * 2}
+			fit="cover"
+			loading="lazy"
+			style={box}
+			class:list={["shrink-0 rounded-full border-2 border-hairline object-cover", className]}
+		/>
+	) : (
+		<span
+			aria-hidden="true"
+			style={box}
+			class:list={[
+				"inline-flex shrink-0 items-center justify-center rounded-full border-2 border-hairline bg-accent/15 font-semibold text-accent",
+				className,
+			]}>
+			{initials}
+		</span>
+	)
+}

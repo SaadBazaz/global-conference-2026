@@ -1,0 +1,49 @@
+---
+import { formatTimeRange, type TimeShow } from "../../data/programtime";
+
+/*
+ * When a session happens. The page is built with the time in UTC; the script
+ * rewrites it in the visitor's own timezone once the page loads.
+ *
+ * `show` picks the parts to print (see data/programtime.ts). Only "full" names
+ * the timezone next to the time. A page that uses the other forms can say it
+ * once with an element carrying `data-program-timezone`, which the script
+ * fills with the visitor's timezone.
+ */
+interface Props {
+	start: string;
+	end?: string;
+	lang: string;
+	show?: TimeShow;
+	class?: string;
+}
+
+const { start, end, lang, show = "full", class: className } = Astro.props;
+const text = formatTimeRange(start, end, { locale: lang, timeZone: "UTC", show });
+---
+
+<time class={className} datetime={start} data-program-time data-end={end} data-show={show}
+	>{show === "full" ? `${text} UTC` : text}</time
+>
+
+<script>
+	import { formatTimeRange, type TimeShow } from "../../data/programtime";
+
+	function localize() {
+		const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+		const locale = document.documentElement.lang || "en";
+		for (const el of document.querySelectorAll<HTMLElement>("time[data-program-time]")) {
+			const start = el.getAttribute("datetime");
+			if (!start) continue;
+			const show = (el.dataset.show || "full") as TimeShow;
+			const text = formatTimeRange(start, el.dataset.end, { locale, timeZone, show });
+			el.textContent = show === "full" ? `${text} (${timeZone})` : text;
+		}
+		for (const el of document.querySelectorAll<HTMLElement>("[data-program-timezone]")) {
+			el.textContent = timeZone;
+		}
+	}
+
+	// Fires on the first load and after every client-side navigation.
+	document.addEventListener("astro:page-load", localize);
+</script>

@@ -5,8 +5,23 @@ on:
   # Using a different branch name? Replace `main` with your branch’s name
   push:
     branches: [ main ]
+  # Rebuild every 15 minutes: the schedule, session and speaker pages are
+  # generated from the PyLadiesCon portal API at build time
+  # (src/data/program.ts), so a change made on the portal only reaches the site
+  # with the next build. Offset from the hour, when GitHub's scheduler is busiest.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
+
+# One deployment at a time. With a build every 15 minutes plus pushes, two runs
+# can overlap, and without this an older run could finish last and put an older
+# copy of the site back. A run already in progress is left to finish. A run
+# that is waiting can show as cancelled when a newer one queues behind it; the
+# newer run publishes the same changes.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 # Allow this job to clone the repo and create a page deployment
 permissions:

@@ -1,0 +1,42 @@
+---
+import Link from "@components/ui/link.astro";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../../i18n/utils";
+
+/*
+ * Invitation to register, shown at the end of every session and speaker page.
+ * Those pages are where shared links land, so a visitor who arrives on one may
+ * know nothing else about the conference.
+ *
+ * The ticket address is the same one the How to Join page (attending.astro)
+ * sends people to.
+ */
+interface Props {
+	class?: string;
+}
+
+const TICKETS_URL = "https://pretix.eu/pyladiescon/2026";
+
+const { class: className } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<aside
+	class:list={[
+		"rounded-xl border-2 border-hairline bg-surface p-6 text-center sm:p-8",
+		className,
+	]}>
+	<h2 class="text-2xl font-bold text-title">{t("Join us at PyLadiesCon 2026")}</h2>
+	<p class="mx-auto mt-2 max-w-2xl text-ink">
+		{t("PyLadiesCon is online, on 5–7 December 2026. Register to attend this and every other session.")}
+	</p>
+	<div class="mt-5 flex flex-wrap justify-center gap-3">
+		<Link href={TICKETS_URL} style="primary" size="lg" target="_blank" rel="noopener noreferrer">
+			{t("Get your ticket")}
+		</Link>
+		<Link href={translatePath("/attending")} style="outline" size="lg">
+			{t("How to Join")}
+		</Link>
+	</div>
+</aside>

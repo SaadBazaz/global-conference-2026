@@ -1,134 +1,116 @@
 ---
 import Container from "@components/container.astro";
-import Sectionhead from "@components/sectionhead.astro";
-import SpeakerData from "../../../data/speakers.json";
-import Submissions from "../../../data/sessions.json";
+import Prose from "@components/Prose.astro";
+import Avatar from "@components/program/avatar.astro";
+import RegisterCallout from "@components/program/registercallout.astro";
+import When from "@components/program/when.astro";
 import Layout from "@layouts/Layout.astro";
-
-import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import { getProgram, presenterLinks, type Presenter } from "../../../data/program";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../../../i18n/utils";
 import { getSupportedLocales } from "../../../i18n/locales";
 
-const { slug } = Astro.params;
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const speakers = Object.entries(SpeakerData);
-const submissions = Object.entries(Submissions);
-
-
+/* One page per speaker and locale, built from the portal API. */
 export async function getStaticPaths() {
-  const locales = getSupportedLocales();
-  const paths = [];
-  
-  for (const locale of locales) {
-    for (const speaker of Object.values(SpeakerData)) {
-      paths.push({
-        params: { lang: locale, slug: speaker.slug },
-      });
-    }
-  }
-  
-  return paths;
+  const { presenters, sessions } = await getProgram();
+  // The presenters endpoint lists each session without its type, so look the
+  // type up in the full session list.
+  const kindOf = new Map(sessions.map((session) => [session.slug, session.kind.name]));
+  return getSupportedLocales().flatMap((lang) =>
+    presenters.map((presenter) => ({
+      params: { lang, slug: presenter.slug },
+      props: {
+        presenter,
+        kinds: Object.fromEntries(presenter.sessions.map((s) => [s.slug, kindOf.get(s.slug) ?? null])),
+      },
+    })),
+  );
 }
 
+interface Props {
+  presenter: Presenter;
+  kinds: Record<string, string | null>;
+}
+
+const { presenter, kinds } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const links = presenterLinks(presenter);
+const details = [presenter.pronouns, presenter.location].filter(Boolean).join(" · ");
 ---
 
-<Layout title="Speakers">
+<Layout title={presenter.name}>
   <Container>
-    {
-      speakers
-        .filter(([key, value]) => value.slug === slug)
-        .map(([key, value]) => (
-          <div class="flex flex-col md:flex-row items-center md:items-start gap-10 my-12">
-            
-            <div class="shrink-0 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-lg">
-              <img
-                class="w-full h-full object-cover"
-                src={value.avatar || "/logo.svg"}
-                alt={value.name}
-              />
-            </div>
+    <article class="mx-auto my-12 max-w-4xl">
+      <p>
+        <a href={translatePath("/speakers")} class="text-sm font-semibold text-accent hover:underline">
+          ← {t("Speakers")}
+        </a>
+      </p>
 
-            <div class="text-center md:text-left max-w-2xl">
-              <h1 class="text-4xl font-bold mb-4 text-accent">{value.name}</h1>
-              {value.affiliation && (
-                <h2 class="text-xl font-thin italic text-ink-strong mb-4">{value.affiliation}</h2>
-              )}
-              <p class="text-lg leading-relaxed">
-                {value.biography}
-              </p>
-            </div>
+      <div class="mt-8 flex flex-col items-center gap-8 sm:flex-row sm:items-start">
+        <Avatar name={presenter.name} src={presenter.headshot_url} size={192} class="text-5xl" />
+        <div class="text-center sm:text-left">
+          <h1 class="text-3xl font-bold text-ink-strong lg:text-4xl">{presenter.name}</h1>
+          {details && <p class="mt-2 text-ink-muted">{details}</p>}
+          {
+            links.length > 0 && (
+              <ul class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-start">
+                {links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer me"
+                      class="font-semibold text-accent underline">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        presenter.bio_html && (
+          <div class="mt-10">
+            <Prose>
+              <Fragment set:html={presenter.bio_html} />
+            </Prose>
           </div>
-          
-            <div class="mt-16">
-              <h2 class="text-3xl font-bold text-ink-strong">{t("More About The Speaker")}</h2>
-              <div class="max-w-md">
-                <div class="grid grid-cols-1 md:grid-cols-2 mt-6">
-                { value.homepage &&
-                ( 
-                <p class="text-ink-strong font-bold">Homepage</p>
-                <a class="text-ink-strong underline break-all whitespace-pre-wrap" href={value.homepage.startsWith('http') ? value.homepage : `https://${value.homepage}`}>{value.homepage}</a>)
+        )
+      }
 
-              }
-              { value.linkedin_url &&
-                ( 
-                <p class="text-ink-strong font-bold">LinkedIn</p>
-                <a class="text-ink-strong underline break-all whitespace-pre-wrap" href={value.linkedin_url}>{value.linkedin_url}</a>)
-              
-              }
-              { value.mastodon_url &&
-                ( 
-                <p class="text-ink-strong font-bold">Mastodon</p>
-                <a class="text-ink-strong underline break-all whitespace-pre-wrap" href={value.mastodon_url}>{value.mastodon_url}</a>)
-              
-              }
-                { value.bluesky_url &&
-                ( 
-                <p class="text-ink-strong font-bold">Bluesky</p>
-                <a class="text-ink-strong underline break-all whitespace-pre-wrap" href={value.bluesky_url}>{value.bluesky_url}</a>)
-              
-              }
-              
-                { value.instagram_url &&
-                ( 
-                <p class="text-ink-strong font-bold">Instagram</p>
-                <a class="text-ink-strong underline break-all whitespace-pre-wrap" href={value.instagram_url}>{value.instagram_url}</a>)
-              
-              }
-              
-                { value.gitx_url &&
-                ( 
-                <p class="text-ink-strong font-bold">Git</p>
-                <a class="text-ink-strong underline break-all whitespace-pre-wrap" href={value.gitx_url}>{value.gitx_url}</a>)
-              
-              }
-                { value.twitter_url &&
-                ( 
-                <p class="text-ink-strong font-bold">X (Twitter)</p>
-                <a class="text-ink-strong underline break-all whitespace-pre-wrap" href={value.twitter_url}>{value.twitter_url}</a>)
-              
-              }
-              </div>
-              
-              </div>
-              
-            </div>
-            
-            <div class="mt-16">
-              <h2 class="text-3xl font-bold text-ink-strong">{t("Sessions by {name}").replace("{name}", value.name)}</h2>
-              <ol class="list-decimal list-inside">
-                {
-                  value.submissions.map((submissionId) => (
-                    submissions.filter(([subKey, subValue]) => subKey === submissionId).map(([subKey, subValue]) => (
-                      <li class="mt-4 text-ink-strong">
-                        <a class="text-xl font-semibold" href={`/session/${subValue.slug}`}>{subValue.title}</a>
-                      </li>)
-                  )))
-                }
-              </ol>
+      {
+        presenter.sessions.length > 0 && (
+          <section class="mt-12">
+            <h2 class="text-2xl font-bold text-ink-strong">{t("Sessions")}</h2>
+            <ul class="mt-4 space-y-4">
+              {presenter.sessions.map((session) => (
+                <li class="rounded-xl border-2 border-hairline bg-surface p-5">
+                  {kinds[session.slug] && (
+                    <p class="text-sm font-semibold text-eyebrow">{kinds[session.slug]}</p>
+                  )}
+                  <a
+                    href={translatePath(`/session/${session.slug}`)}
+                    class="text-xl font-bold text-ink-strong hover:underline">
+                    {session.title}
+                  </a>
+                  <p class="mt-1 text-sm text-ink-muted">
+                    <When start={session.start} end={session.end} lang={lang} />
+                    {session.room && <span> · {session.room.name}</span>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
-            </div>
-
-        ))
-    }
+      <RegisterCallout class="mt-14" />
+    </article>
   </Container>
 </Layout>

@@ -1,154 +1,154 @@
 ---
 import Container from "@components/container.astro";
-import SpeakerData from "../../../data/speakers.json";
-import Submissions from "../../../data/sessions.json";
+import Prose from "@components/Prose.astro";
+import AddToCalendar from "@components/program/addtocalendar.astro";
+import Avatar from "@components/program/avatar.astro";
+import RegisterCallout from "@components/program/registercallout.astro";
+import When from "@components/program/when.astro";
 import Layout from "@layouts/Layout.astro";
-import SpeakersComponent from "@components/speakers.astro";
-import ISO6391 from 'iso-639-1';
-
-
-import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import { getProgram, type Session } from "../../../data/program";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../../../i18n/utils";
 import { getSupportedLocales } from "../../../i18n/locales";
 
-const { session } = Astro.params;
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const speakers = Object.entries(SpeakerData);
-const submissions = Object.entries(Submissions);
-
-const getLanguageName = (code: string): string => {
-  const name = ISO6391.getName(code);
-  return name || code;
-};
-
+/* One page per session and locale, built from the portal API. */
 export async function getStaticPaths() {
-  const locales = getSupportedLocales();
-  const paths = [];
-  
-  for (const locale of locales) {
-    for (const submission of Object.values(Submissions)) {
-      paths.push({
-        params: { lang: locale, session: submission.slug },
-      });
-    }
-  }
-  
-  return paths;
+  const { sessions } = await getProgram();
+  return getSupportedLocales().flatMap((lang) =>
+    sessions.map((session) => ({
+      params: { lang, session: session.slug },
+      props: { session },
+    })),
+  );
 }
 
+interface Props {
+  session: Session;
+}
+
+const { session } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const levels: Record<string, string> = {
+  ALL: t("All levels"),
+  BEGINNER: t("Beginner"),
+  INTERMEDIATE: t("Intermediate"),
+  ADVANCED: t("Advanced"),
+};
+const level = session.level ? (levels[session.level] ?? session.level) : null;
+
+const sections = [
+  { title: t("Outline"), html: session.outline_html },
+  { title: t("Before you come"), html: session.prerequisites_html },
+  { title: t("Who it is for"), html: session.audience_html },
+].filter((section) => section.html);
 ---
 
-<Layout title="Sessions">
+<Layout title={session.title}>
   <Container>
-    {
-      submissions
-        .filter(([key, value]) => value.slug === session)
-        .map(([key, value]) => (
-          <div class="my-12">
-            <h1 class="text-4xl font-bold mb-4 text-ink-strong text-left">{value.title}</h1>
-            
-            <!-- Session details section -->
-            <div class="mt-16">
-              <div class="max-w-md xs:text-center">
-                <div class="grid grid-cols-1 md:grid-cols-2 mt-6 gap-2 text-center md:text-left lg:text-left">
-                { value.track &&
-                ( 
-                <p class="text-ink-strong font-bold">{t("Track")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{value.track}</p>)
+    <article class="mx-auto my-12 max-w-4xl">
+      <p>
+        <a href={translatePath("/sessions")} class="text-sm font-semibold text-accent hover:underline">
+          ← {t("Sessions")}
+        </a>
+      </p>
 
-              }
-              { value.session_type &&
-                ( <p class="text-ink-strong font-bold">{t("Type")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{value.session_type}</p>)
-              
-              }
-              { value.level &&
-                ( 
-                <p class="text-ink-strong font-bold">{t("Level")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{value.level}</p>)
-              
-              }
-              { value.language &&
-                ( 
-                <p class="text-ink-strong font-bold">{t("Language")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{getLanguageName(value.language)}</p>)
-              
-              }
-                { value.room &&
-                ( 
-                <p class="text-ink-strong font-bold">{t("Room")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{value.room}</p>)
-              
-              }
-              
-                { value.start &&
-                ( 
-                <p class="text-ink-strong font-bold">{t("Start")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{value.start}</p>)
-              
-              }
-              
-                { value.end &&
-                ( 
-                <p class="text-ink-strong font-bold">{t("End")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{value.end}</p>)
-              
-              }
-                { value.duration &&
-                ( 
-                <p class="text-ink-strong font-bold">{t("Duration")}</p>
-                <p class="text-ink-strong break-normal whitespace-pre-wrap">{value.duration} {t("minutes")}</p>)
-              
-              }
-              </div>
-              
-              </div>
-              
+      <p class="mt-6 text-sm font-semibold text-eyebrow">{session.kind.name}</p>
+      <h1 class="mt-1 text-3xl font-bold text-ink-strong lg:text-4xl">{session.title}</h1>
+
+      <p class="mt-4 text-lg text-ink">
+        <When start={session.slot.start} end={session.slot.end} lang={lang} />
+      </p>
+
+      <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-ink">
+        {
+          session.slot.room && (
+            <div>
+              <dt class="inline font-bold">{t("Room")}:</dt>
+              <dd class="ml-1 inline">{session.slot.room.name}</dd>
             </div>
-
-
-            <!--Abstract section -->
-            <div class="mt-20">
-              <h2 class="text-3xl font-bold text-ink-strong">{t("Abstract")}</h2>
-            <p class="mt-4 text-lg leading-relaxed mb-6">
-              {value.abstract}
-            </p>
+          )
+        }
+        {
+          level && (
+            <div>
+              <dt class="inline font-bold">{t("Level")}:</dt>
+              <dd class="ml-1 inline">{level}</dd>
             </div>
-              
-            <!--Speakers section -->
-            <div class="mt-16">
-              <h2 class="text-3xl font-bold mb-4 text-ink-strong">{t("Speakers")}</h2>
-              <div class="mx-auto mt-2 max-w-2xl sm:mt-1 lg:mt-2 lg:max-w-none justify-center">
-                  <dl class="grid ax-w-none md:grid-cols-3 gap-x-3 gap-y-1 lg:max-w-none lg:grid-cols-5">
-                    
-                     {
-                  
-                  value.speakers.map((speakerId) => (
-                    speakers.filter(([spkKey, spkValue]) => spkKey === speakerId).map(([spkKey, spkValue]) => (
-                     
-                    <div>
-                      <SpeakersComponent
-                              speakerInfo={spkValue}
-                              speakerSubmissions={spkValue.submissions.map(
-                                  (sub) => Submissions[sub],
-                              )}
-                          />
-                        
-                    </div>
-                )
-                  )))
-                }
-                  </dl>
-                </div>
-             
-            </div>
-            
+          )
+        }
+      </dl>
 
-            <!-- Other sessions -->
+      {
+        session.presenters.length > 0 && (
+          <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+            {session.presenters.map((presenter) => (
+              <li class="flex items-center gap-3">
+                <Avatar name={presenter.name} src={presenter.headshot_url} size={56} />
+                <span>
+                  {presenter.slug ? (
+                    <a
+                      href={translatePath(`/speaker/${presenter.slug}`)}
+                      class="font-semibold text-ink-strong hover:underline">
+                      {presenter.name}
+                    </a>
+                  ) : (
+                    <span class="font-semibold text-ink-strong">{presenter.name}</span>
+                  )}
+                  {presenter.role && <span class="block text-sm text-ink-muted">{presenter.role}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
 
-            
+      {
+        session.summary_html && (
+          <div class="mt-10">
+            <Prose>
+              <Fragment set:html={session.summary_html} />
+            </Prose>
           </div>
+        )
+      }
+
+      {
+        sections.map((section) => (
+          <section class="mt-10">
+            <h2 class="mb-3 text-2xl font-bold text-ink-strong">{section.title}</h2>
+            <Prose>
+              <Fragment set:html={section.html} />
+            </Prose>
+          </section>
         ))
-    }
+      }
+
+      {
+        session.youtube_url && (
+          <p class="mt-10">
+            <a
+              href={session.youtube_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="plc-btn inline-block rounded-md border-2 border-lavender bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-orchid hover:text-nearwhite">
+              {t("Watch on YouTube")}
+            </a>
+          </p>
+        )
+      }
+
+      {
+        session.urls.ics && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-bold text-ink-strong">{t("Add to calendar")}</h2>
+            <AddToCalendar url={session.urls.ics} name={session.title} class="mt-4" />
+          </section>
+        )
+      }
+
+      <RegisterCallout class="mt-14" />
+    </article>
   </Container>
 </Layout>
