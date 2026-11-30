@@ -104,6 +104,16 @@
 }
 
 @layer base {
+	/*
+	 * Tailwind v4 no longer gives buttons the hand cursor (v3, which the 2025
+	 * site used, did), so the menu toggles, FAQ questions and filters looked
+	 * unclickable. This is the compatibility rule from Tailwind's upgrade guide.
+	 */
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
 	html {
 		background-color: var(--color-page);
 	}
