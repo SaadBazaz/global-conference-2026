@@ -6,9 +6,9 @@ name: Rebuild on Netlify
 # PyLadiesCon portal API at build time (src/data/program.ts), so a change made
 # on the portal only reaches the site with the next build.
 #
-# NETLIFY_BUILD_HOOK is a repository secret holding the build hook URL from the
-# Netlify site's Site configuration > Build & deploy > Build hooks. Anyone with
-# the URL can start a build, so it is kept as a secret.
+# NETLIFY_BUILD_HOOK is a repository secret holding the URL of a build hook on
+# the Netlify project (https://docs.netlify.com/build/configure-builds/build-hooks/).
+# Anyone with the URL can start a build, so it is kept as a secret.
 on:
   # Rebuild every 15 minutes. Offset from the hour, when GitHub's scheduler is
   # busiest.
@@ -22,6 +22,7 @@ permissions: {}
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - name: Ask Netlify to rebuild the site
         env:
@@ -31,4 +32,5 @@ jobs:
             echo "::error::The NETLIFY_BUILD_HOOK secret is not set."
             exit 1
           fi
-          curl --fail --silent --show-error -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
+          curl --fail --silent --show-error --max-time 30 -X POST -d '{}' \
+            "$NETLIFY_BUILD_HOOK?trigger_title=Rebuild+from+GitHub+Actions"

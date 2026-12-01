@@ -42,7 +42,8 @@ workflow from the Actions tab.
 ## Publishing an urgent change right away
 
 When a change on the portal cannot wait for the next scheduled build, start a
-build by hand. You need write access to this repository.
+build by hand. You need write access to this repository to start it, and a
+login to the PyLadies team on Netlify to follow it or see why it failed.
 
 1. Make the change on the portal and save it.
 2. Start the build, in either of these ways:
@@ -61,8 +62,9 @@ build by hand. You need write access to this repository.
    Netlify.
 
 3. Wait for the build to finish on Netlify. The workflow run only starts the
-   build and finishes within seconds; the build itself takes a few minutes and
-   shows on the site's Deploys page on Netlify.
+   build and finishes within seconds, so a green run only means the build was
+   requested. The build itself takes a few minutes and shows on the site's
+   Deploys page on Netlify.
 
 4. Reload the page on the website. If the old content still shows, do a hard
    reload to bypass your browser's cache.
@@ -80,8 +82,8 @@ fails on purpose and the website keeps showing the last version that built
 successfully. No program page goes blank. The next scheduled build tries again,
 so a short portal outage needs no action.
 
-A failed build shows on the site's Deploys page on Netlify, with a message such
-as
+A failed build shows on the site's Deploys page on Netlify, not in the Actions
+tab, with a message such as
 `Could not load the program from https://portal.pyladies.com/api/v1/2026/sessions/`.
 
 ## What comes from the portal
