@@ -5,8 +5,8 @@ import sharp from "sharp";
  * is being built.
  *
  * The session and speaker pages are generated from this, so each one has its
- * own URL. They are as fresh as the last build: the deploy workflow rebuilds
- * on a schedule to pick up changes made on the portal.
+ * own URL. They are as fresh as the last build: Netlify rebuilds on a
+ * schedule (.github/workflows/deploy.yml) to pick up changes made on the portal.
  *
  * A failed fetch fails the build on purpose. Publishing a site with an empty
  * program would take every session and speaker page down; a failed build
