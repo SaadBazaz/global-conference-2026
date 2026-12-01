@@ -7,8 +7,9 @@ name: Rebuild on Netlify
 # on the portal only reaches the site with the next build.
 #
 # NETLIFY_BUILD_HOOK is a repository secret holding the URL of a build hook on
-# the Netlify project (https://docs.netlify.com/build/configure-builds/build-hooks/).
-# Anyone with the URL can start a build, so it is kept as a secret.
+# the Netlify site (https://docs.netlify.com/build/configure-builds/build-hooks/),
+# as Netlify gives it, with no query string: the call below adds one. Anyone
+# with the URL can start a build, so it is kept as a secret.
 on:
   # Rebuild every 15 minutes. Offset from the hour, when GitHub's scheduler is
   # busiest.

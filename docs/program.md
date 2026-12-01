@@ -43,7 +43,8 @@ workflow from the Actions tab.
 
 When a change on the portal cannot wait for the next scheduled build, start a
 build by hand. You need write access to this repository to start it, and a
-login to the PyLadies team on Netlify to follow it or see why it failed.
+login to the Netlify team that owns the site to follow it or see why it
+failed.
 
 1. Make the change on the portal and save it.
 2. Start the build, in either of these ways:
