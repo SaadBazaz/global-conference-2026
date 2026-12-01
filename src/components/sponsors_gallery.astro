@@ -8,6 +8,9 @@ import psf from "../assets/sponsors/psf.png";
 import ohf from "../assets/sponsors/OHF.png";
 import meta from "../assets/sponsors/meta.png";
 import quansight from "../assets/sponsors/quansight.png";
+import jetbrains from "../assets/sponsors/jetbrains.png";
+import pretix from "../assets/sponsors/pretix.svg";
+import disjoint from "../assets/sponsors/disjoint.png";
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -23,8 +26,6 @@ interface Sponsor {
 	name: string;
 	logo: ImageMetadata;
 	url: string;
-	/** Tile background, for logos that do not read on the default Near White. */
-	bg?: string;
 }
 
 const { showLink = true } = Astro.props;
@@ -34,16 +35,25 @@ const { showLink = true } = Astro.props;
  * tier. Tiers without sponsors are not rendered at all (not even their title).
  * While no tier has any sponsor, a ComingSoon panel is shown instead.
  *
- * Tile widths follow the comp, except Champion, which is enlarged from the
+ * The Champion tier is a full-width Midnight band (outside the page container)
+ * with the logo centred. Other tile widths follow the comp, except Champion, which is enlarged from the
  * comp's 364px to 520px: Champion 520px, Supporters 360px, Connectors 283px,
- * Partner 178px, all at a 2:1 ratio on a Near White tile.
+ * Partner 240px, Non-Financial Contributors 192px, all at a 2:1 ratio on a
+ * Near White tile. Partner stays below Connectors so the tiers keep shrinking.
  */
-const tiers = [
+const tiers: {
+  name: string;
+  width: string;
+  /** Rendered as a full-width band with the logo centred, instead of a tile. */
+  featured?: boolean;
+  sponsors: Sponsor[];
+}[] = [
   {
     name: t("Champion"),
+    featured: true,
     width: "max-w-[520px]",
     sponsors: [
-      { name: "Open Home Foundation", logo: ohf, url: "https://www.openhomefoundation.org", bg: "bg-midnight" },
+      { name: "Open Home Foundation", logo: ohf, url: "https://www.openhomefoundation.org" },
     ] as Sponsor[],
   },
   {
@@ -57,20 +67,32 @@ const tiers = [
     name: t("Connectors"),
     width: "max-w-[283px]",
     sponsors: [
-      { name: "Python Software Foundation (PSF)", logo: psf, url: "https://www.python.org/psf-landing/", bg: "bg-midnight" },
+      { name: "Python Software Foundation (PSF)", logo: psf, url: "https://www.python.org/psf-landing/" },
     ] as Sponsor[],
   },
   {
     name: t("Partner"),
-    width: "max-w-[178px]",
+    width: "max-w-[240px]",
     sponsors: [
       { name: "Six Feet Up", logo: sixFeetUp, url: "https://sixfeetup.com" },
       { name: "Quansight, PBC", logo: quansight, url: "https://www.quansight.com/" },
     ] as Sponsor[],
   },
+  {
+    name: t("Non-Financial Contributors"),
+    width: "max-w-[192px]",
+    sponsors: [
+      { name: "JetBrains", logo: jetbrains, url: "https://www.jetbrains.com" },
+      { name: "pretix", logo: pretix, url: "https://pretix.eu" },
+      { name: "Disjoint", logo: disjoint, url: "https://grayhat.studio/disjoint/" },
+    ] as Sponsor[],
+  },
 ];
 
 const activeTiers = tiers.filter((tier) => tier.sponsors.length > 0);
+const featuredTiers = activeTiers.filter((tier) => tier.featured);
+const regularTiers = activeTiers.filter((tier) => !tier.featured);
+const tierId = (tier: { name: string }) => `${tier.name.toLowerCase().replace(/\s+/g, "-")}-sponsors`;
 ---
 
 <section class="py-24 sm:py-32" id="sponsors">
@@ -82,29 +104,7 @@ const activeTiers = tiers.filter((tier) => tier.sponsors.length > 0);
     />
 
     {
-      activeTiers.length > 0 ? (
-        <div class="mt-16 space-y-16 sm:mt-20">
-          {activeTiers.map((tier) => (
-            <div>
-              <h3 class="text-xl font-bold text-title sm:text-2xl" id={`${tier.name.toLowerCase()}-sponsors`}>
-                {tier.name}
-              </h3>
-              <div class="mt-6 flex flex-wrap items-center justify-start gap-6">
-                {tier.sponsors.map((s) => (
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.name}
-                    class:list={["flex aspect-[2/1] w-full items-center justify-center rounded-lg border-2 border-orchid p-6 transition-opacity hover:opacity-80", s.bg ?? "bg-nearwhite", tier.width]}>
-                    <Image src={s.logo} alt={s.name} width={400} class="max-h-full max-w-full object-contain" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : (
+      activeTiers.length === 0 && (
       <ComingSoon
         class="mt-16 sm:mt-20"
         title={t("Our sponsors coming soon")}
@@ -121,6 +121,54 @@ const activeTiers = tiers.filter((tier) => tier.sponsors.length > 0);
           )
         }
       </ComingSoon>
+      )
+    }
+  </div>
+
+  {
+    featuredTiers.map((tier) => (
+      <div class="mt-16 bg-midnight px-6 py-12 text-center sm:mt-20 sm:py-16" id={tierId(tier)}>
+        <h3 class="text-xl font-bold text-lavender sm:text-2xl">{tier.name}</h3>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-10">
+          {tier.sponsors.map((s) => (
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.name}
+              class:list={["flex aspect-[2/1] w-full items-center justify-center rounded-lg border-2 border-orchid bg-nearwhite p-6 transition-opacity hover:opacity-80", tier.width]}>
+              <Image src={s.logo} alt={s.name} width={800} class="max-h-full max-w-full object-contain" />
+            </a>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    {
+      regularTiers.length > 0 && (
+        <div class="mt-16 space-y-16 sm:mt-20">
+          {regularTiers.map((tier) => (
+            <div>
+              <h3 class="text-center text-xl font-bold text-title sm:text-2xl" id={tierId(tier)}>
+                {tier.name}
+              </h3>
+              <div class="mt-6 flex flex-wrap items-center justify-center gap-6">
+                {tier.sponsors.map((s) => (
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    class:list={["flex aspect-[2/1] w-full items-center justify-center rounded-lg border-2 border-orchid p-6 transition-opacity hover:opacity-80", "bg-nearwhite", tier.width]}>
+                    <Image src={s.logo} alt={s.name} width={400} class="max-h-full max-w-full object-contain" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       )
     }
 

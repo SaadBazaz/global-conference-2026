@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyLadiesCon 2026\n"
 "Report-Msgid-Bugs-To: Open a PR 🤗\n"
-"POT-Creation-Date: 2026-12-01T21:21:02.262Z\n"
+"POT-Creation-Date: 2026-12-01T21:25:31.486Z\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -461,52 +461,56 @@ msgstr ""
 msgid "Get Started"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:43
+#: src/components/sponsors_gallery.astro:47
 msgid "Champion"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:50
+#: src/components/sponsors_gallery.astro:54
 msgid "Supporters"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:57
+#: src/components/sponsors_gallery.astro:61
 msgid "Connectors"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:64
+#: src/components/sponsors_gallery.astro:68
 msgid "Partner"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:80
+#: src/components/sponsors_gallery.astro:76
+msgid "Non-Financial Contributors"
+msgstr ""
+
+#: src/components/sponsors_gallery.astro:93
 msgid "Meet the sponsors of our conference."
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:81
+#: src/components/sponsors_gallery.astro:94
 #: src/data/menuItems.ts:11
 msgid "Our Sponsors"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:110
+#: src/components/sponsors_gallery.astro:123
 msgid "Our sponsors coming soon"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:111
+#: src/components/sponsors_gallery.astro:124
 msgid ""
 "Sponsorship for this edition is still open, so there is nobody to thank "
 "here just yet. Take a look at the sponsorship page to find out how your "
 "organization can support the conference."
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:119
-#: src/components/sponsors_gallery.astro:141
+#: src/components/sponsors_gallery.astro:132
+#: src/components/sponsors_gallery.astro:154
 msgid "See sponsorship options"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:131
+#: src/components/sponsors_gallery.astro:144
 msgid "Want to see your logo here?"
 msgstr ""
 
-#: src/components/sponsors_gallery.astro:134
+#: src/components/sponsors_gallery.astro:147
 msgid ""
 "Sponsorship for this edition is still open. Take a look at the sponsorship "
 "page to find out how your organization can support the conference."
