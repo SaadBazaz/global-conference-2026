@@ -20,8 +20,9 @@ The website copies it from the portal each time it is built, and it is rebuilt
 every 15 minutes, so a change on the portal shows up on its own within about 20
 minutes.
 
-To publish an urgent change right away, run the
-[Deploy to GitHub Pages](https://github.com/pyladies/global-conference-2026/actions/workflows/deploy.yml)
+The site is hosted and built on Netlify. To publish an urgent change right
+away, run the
+[Rebuild on Netlify](https://github.com/pyladies/global-conference-2026/actions/workflows/deploy.yml)
 workflow by hand.
 
 See [docs/program.md](docs/program.md) for the full instructions.

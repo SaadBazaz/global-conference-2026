@@ -11,11 +11,18 @@ The website is static. It does not ask the portal for the program when a
 visitor opens a page. Instead, the program is copied from the portal each time
 the website is built, and it stays as it was until the next build.
 
-A build happens:
+The website is hosted and built on [Netlify](https://www.netlify.com). A build
+happens:
 
 - every 15 minutes, on a schedule (at 7, 22, 37 and 52 minutes past each hour)
 - on every push to `main`
-- when someone starts the deploy workflow by hand (see below)
+- when someone starts the rebuild workflow by hand (see below)
+
+Netlify builds on a push by itself. For the scheduled and manual builds, the
+[Rebuild on Netlify](https://github.com/pyladies/global-conference-2026/actions/workflows/deploy.yml)
+workflow calls a Netlify build hook. The hook's URL is stored in the repository
+secret `NETLIFY_BUILD_HOOK`; if the hook is replaced on Netlify, update the
+secret too.
 
 So a change made on the portal normally shows on the website within about 20
 minutes, with nothing to do on this side. That is up to 15 minutes for the next
@@ -35,13 +42,13 @@ workflow from the Actions tab.
 ## Publishing an urgent change right away
 
 When a change on the portal cannot wait for the next scheduled build, start a
-deploy by hand. You need write access to this repository.
+build by hand. You need write access to this repository.
 
 1. Make the change on the portal and save it.
-2. Start the deploy, in either of these ways:
+2. Start the build, in either of these ways:
 
    - **On GitHub:** open the
-     [Deploy to GitHub Pages](https://github.com/pyladies/global-conference-2026/actions/workflows/deploy.yml)
+     [Rebuild on Netlify](https://github.com/pyladies/global-conference-2026/actions/workflows/deploy.yml)
      workflow, select **Run workflow**, keep the branch on `main`, and select
      **Run workflow** again.
    - **From a terminal**, with the [GitHub CLI](https://cli.github.com):
@@ -50,17 +57,17 @@ deploy by hand. You need write access to this repository.
      gh workflow run deploy.yml --repo pyladies/global-conference-2026 --ref main
      ```
 
-3. Wait for the run to finish. It takes a few minutes. You can watch it on the
-   Actions tab, or with:
+   You can also select **Trigger deploy** on the site's Deploys page on
+   Netlify.
 
-   ```bash
-   gh run watch --repo pyladies/global-conference-2026
-   ```
+3. Wait for the build to finish on Netlify. The workflow run only starts the
+   build and finishes within seconds; the build itself takes a few minutes and
+   shows on the site's Deploys page on Netlify.
 
 4. Reload the page on the website. If the old content still shows, do a hard
    reload to bypass your browser's cache.
 
-If the change is still missing after a successful run, check that it is
+If the change is still missing after a successful build, check that it is
 visible in the API (for example
 https://portal.pyladies.com/api/v1/2026/sessions/). If it is missing there too,
 the change has not been saved or published on the portal. Your browser may show
@@ -73,7 +80,8 @@ fails on purpose and the website keeps showing the last version that built
 successfully. No program page goes blank. The next scheduled build tries again,
 so a short portal outage needs no action.
 
-A failed run shows in the Actions tab with a message such as
+A failed build shows on the site's Deploys page on Netlify, with a message such
+as
 `Could not load the program from https://portal.pyladies.com/api/v1/2026/sessions/`.
 
 ## What comes from the portal
