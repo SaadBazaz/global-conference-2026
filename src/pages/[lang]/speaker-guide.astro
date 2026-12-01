@@ -1,0 +1,122 @@
+---
+import ComingSoon from "@components/brand/comingsoon.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import Link from "@components/ui/link.astro";
+import Layout from "@layouts/Layout.astro";
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { getLocaleStaticPaths } from "../../i18n/locales";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const sections = [
+  { id: "talks", title: t("Talks") },
+  { id: "workshops", title: t("Workshops") },
+  { id: "sprints", title: t("Sprints") },
+  { id: "open-spaces", title: t("Open Spaces") },
+  { id: "disjoint", title: t("Disjoint") },
+];
+
+const docsUrl = "https://conference.pyladies.com/docs/";
+const docs = [
+  { title: t("Speaker Guide"), url: `${docsUrl}speakers/speaker_guide/` },
+  { title: t("Workshop Guide"), url: `${docsUrl}speakers/workshop_guide/` },
+  { title: t("Sprints Guide"), url: `${docsUrl}speakers/sprints_guide/` },
+  { title: t("Open Spaces Guide"), url: `${docsUrl}speakers/open_space/` },
+  { title: t("Panels Guide"), url: `${docsUrl}speakers/panels_guide/` },
+  { title: t("Video Guide"), url: `${docsUrl}speakers/video_guide/` },
+  { title: t("Keynote Speaker Guide"), url: `${docsUrl}speakers/keynote_speaker_guide/` },
+  { title: t("PyJam Performer Guide"), url: `${docsUrl}speakers/pyjam_guide/` },
+];
+
+const card = "rounded-xl border-2 border-hairline bg-surface-raised p-6";
+const explainer = "rounded-lg border border-hairline/40 bg-accent/10 p-4 text-ink";
+---
+<Layout title={t("Speaker Guide")}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="subtitle">{t("How to run your session on Discord")}</Fragment>
+      <Fragment slot="title">{t("Speaker Guide")}</Fragment>
+      <Fragment slot="description">
+        {t("What you need to do depends on the format of your session. Find yours below.")}
+      </Fragment>
+    </Sectionhead>
+
+    <div class="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-3">
+      {sections.map((s) => <Link href={`#${s.id}`} style="outline" size="sm">{s.title}</Link>)}
+    </div>
+
+    <div class="mx-auto max-w-5xl mt-10 text-ink-strong">
+      <h2 class="text-3xl mt-4 py-10" id="documentation">{t("Start with the documentation")}</h2>
+      <div class={card}>
+        <p>{t("Our documentation has a complete guide for each type of session, with the dates, requirements and recommendations you need. Please read the guide for your session first. The rest of this page covers how to run it on Discord.")}</p>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+          {docs.map((d) => (
+            <li>
+              <a class="underline" href={d.url} target="_blank" rel="noopener noreferrer">{d.title}</a>
+            </li>
+          ))}
+        </ul>
+        <Link href={docsUrl} target="_blank" rel="noopener noreferrer" style="primary" class="mt-5">
+          {t("Open the documentation")}
+        </Link>
+      </div>
+
+      <h2 class="text-3xl mt-4 py-10" id="talks">{t("Talks")}</h2>
+      <div class={card}>
+        <p>{t("Your talk is streamed from the main stage. Attendees can ask you questions in a few places, so keep an eye on them while you are on and after you finish:")}</p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li set:html={t("The <code class=\"text-accent\">#main-stage</code> channel on Discord, where most questions will appear.")} />
+          <li>{t("Optional: the comments of the video on YouTube.")}</li>
+          <li set:html={t("Optional: the text chat of the <code class=\"text-accent\">#main-stage-voice</code> channel, where the watch party happens.")} />
+        </ul>
+        <p class="mt-4"><a class="underline" href={docs[0].url} target="_blank" rel="noopener noreferrer">{t("Read the Speaker Guide")}</a></p>
+      </div>
+
+      <h2 class="text-3xl mt-4 py-10" id="workshops">{t("Workshops")}</h2>
+      <div class={card}>
+        <p>{t("Workshops happen in a Stage channel on Discord. You are a moderator of your workshop's Stage channel, and volunteers will help you run it.")}</p>
+        <h3 class="mt-6 text-xl font-semibold">{t("How a Stage channel works")}</h3>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>{t("People who join are in the audience. They cannot speak automatically.")}</li>
+          <li>{t("To speak, attendees raise their hand with the Request to Speak button. You, or a volunteer moderator, decide whether to let them in.")}</li>
+          <li>{t("Once they are on the virtual stage, attendees can speak and show their video. When they are done, move them back to the audience.")}</li>
+          <li>{t("Encourage attendees to use the text chat of the Stage channel for their questions. It is the easiest way to follow what everybody needs.")}</li>
+        </ul>
+        <h3 class="mt-6 text-xl font-semibold">{t("Adding people to the stage and removing them")}</h3>
+        <p class="mt-3">{t("Right-click on a person's avatar to invite them to the virtual stage, or to move them back to the audience. The exact wording of the options can change slightly between Discord versions.")}</p>
+        <p class="mt-4"><a class="underline" href={docs[1].url} target="_blank" rel="noopener noreferrer">{t("Read the Workshop Guide")}</a></p>
+      </div>
+      <div class:list={[explainer, "mt-6"]}>
+        <p>{t("Not sure how it looks? Discord explains Stage channels, including what moderators can do, in its help center.")}</p>
+        <p class="mt-2">
+          <a class="underline" href="https://support.discord.com/hc/en-us/articles/1500005513722-Stage-Channels-FAQ" target="_blank" rel="noopener noreferrer">{t("Stage Channels FAQ (Discord)")}</a>
+        </p>
+      </div>
+
+      <h2 class="text-3xl mt-4 py-10" id="sprints">{t("Sprints")}</h2>
+      <div class={card}>
+        <p>{t("Every sprint has its own channels on Discord:")}</p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>{t("A text channel, to share anything that works as text, like links, instructions and questions.")}</li>
+          <li>{t("A voice channel, to have calls with the people interested in your project.")}</li>
+        </ul>
+        <p class="mt-4"><a class="underline" href={docs[2].url} target="_blank" rel="noopener noreferrer">{t("Read the Sprints Guide")}</a></p>
+      </div>
+
+      <h2 class="text-3xl mt-4 py-10" id="open-spaces">{t("Open Spaces")}</h2>
+      <div class={card}>
+        <p set:html={t("Once you have organized an Open Space, ping <code class=\"text-accent\">@Volunteer</code> on Discord and tell them what you need. They will create a text channel or a voice channel for it, depending on your needs.")} />
+        <p class="mt-4"><a class="underline" href={docs[3].url} target="_blank" rel="noopener noreferrer">{t("Read the Open Spaces Guide")}</a></p>
+      </div>
+
+      <h2 class="text-3xl mt-4 py-10" id="disjoint">{t("Disjoint")}</h2>
+      <ComingSoon title={t("More information soon")} />
+    </div>
+  </Container>
+</Layout>

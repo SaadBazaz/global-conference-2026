@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyLadiesCon 2026\n"
 "Report-Msgid-Bugs-To: Open a PR 🤗\n"
-"POT-Creation-Date: 2026-11-30T01:05:16.645Z\n"
+"POT-Creation-Date: 2026-12-01T21:20:59.565Z\n"
 "PO-Revision-Date: 2025-11-27T16:06:35.403Z\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -76,7 +76,10 @@ msgstr ""
 "Φέρτε τον φορητό υπολογιστή σας και φύγετε με μια νέα δεξιότητα που "
 "πραγματικά εξασκήσατε."
 
-#: src/components/event.astro:38 src/data/menuItems.ts:28
+#: src/components/event.astro:38 src/data/menuItems.ts:25
+#: src/pages/[lang]/schedule.astro:133 src/pages/[lang]/schedule.astro:134
+#: src/pages/[lang]/speaker-guide.astro:20
+#: src/pages/[lang]/speaker-guide.astro:102
 msgid "Sprints"
 msgstr "Sprints"
 
@@ -90,7 +93,8 @@ msgstr ""
 "συντηρούν. Όσες συνεισφέρουν για πρώτη φορά είναι ιδιαίτερα ευπρόσδεκτες, "
 "και θα υπάρχει κάποιος να σας βοηθήσει με τις ρυθμίσεις."
 
-#: src/components/event.astro:43
+#: src/components/event.astro:43 src/pages/[lang]/speaker-guide.astro:21
+#: src/pages/[lang]/speaker-guide.astro:112
 msgid "Open Spaces"
 msgstr "Open Spaces"
 
@@ -299,7 +303,11 @@ msgstr "5–7 Δεκεμβρίου 2026 · Διαδικτυακά · Πολύγ�
 msgid "Register"
 msgstr "Εγγραφή"
 
-#: src/components/hero.astro:89
+#: src/components/hero.astro:75
+msgid "View schedule"
+msgstr ""
+
+#: src/components/hero.astro:87
 msgid "The online conference of the PyLadies communities around the globe."
 msgstr "Το διαδικτυακό συνέδριο των κοινοτήτων PyLadies από όλο τον κόσμο."
 
@@ -436,6 +444,38 @@ msgstr ""
 msgid "To learn more, visit the PyLadies website"
 msgstr "Για να μάθετε περισσότερα, επισκεφθείτε την ιστοσελίδα των PyLadies"
 
+#: src/components/program/addtocalendar.astro:32
+#: src/pages/[lang]/session/[...session].astro:145
+msgid "Add to calendar"
+msgstr ""
+
+#: src/components/program/addtocalendar.astro:37
+msgid "Apple Calendar or Outlook app"
+msgstr ""
+
+#: src/components/program/addtocalendar.astro:43
+msgid "Download .ics file"
+msgstr ""
+
+#: src/components/program/registercallout.astro:30
+msgid "Join us at PyLadiesCon 2026"
+msgstr ""
+
+#: src/components/program/registercallout.astro:32
+msgid ""
+"PyLadiesCon is online, on 5–7 December 2026. Register to attend this and "
+"every other session."
+msgstr ""
+
+#: src/components/program/registercallout.astro:36
+#: src/pages/[lang]/attending.astro:22 src/pages/[lang]/attending.astro:93
+msgid "Get your ticket"
+msgstr "Αποκτήστε το εισιτήριό σας"
+
+#: src/components/program/registercallout.astro:39 src/data/menuItems.ts:26
+msgid "How to Join"
+msgstr "Πώς να συμμετάσχετε"
+
 #: src/components/sessions/filter.astro:20
 msgid "Search"
 msgstr "Αναζήτηση"
@@ -445,7 +485,6 @@ msgid "Search by title, speaker, or description..."
 msgstr "Αναζήτηση βάσει τίτλου, ομιλητή ή περιγραφής..."
 
 #: src/components/sessions/filter.astro:35
-#: src/pages/[lang]/session/[...session].astro:56
 msgid "Track"
 msgstr "Θεματική ενότητα"
 
@@ -462,7 +501,7 @@ msgid "All Types"
 msgstr "Όλοι οι τύποι"
 
 #: src/components/sessions/filter.astro:71
-#: src/pages/[lang]/session/[...session].astro:67
+#: src/pages/[lang]/session/[...session].astro:76
 msgid "Level"
 msgstr "Επίπεδο"
 
@@ -471,7 +510,6 @@ msgid "All Levels"
 msgstr "Όλα τα επίπεδα"
 
 #: src/components/sessions/filter.astro:89
-#: src/pages/[lang]/session/[...session].astro:73
 msgid "Language"
 msgstr "Γλώσσα"
 
@@ -667,57 +705,69 @@ msgstr "Blog"
 msgid "Conference"
 msgstr "Συνέδριο"
 
-#: src/data/menuItems.ts:25 src/pages/[lang]/_schedule.astro:23
-#: src/pages/[lang]/schedule.astro:34 src/pages/[lang]/schedule.astro:37
+#: src/data/menuItems.ts:22 src/pages/[lang]/_schedule.astro:23
+#: src/pages/[lang]/schedule.astro:137 src/pages/[lang]/schedule.astro:141
+#: src/pages/[lang]/schedule.astro:171
 msgid "Schedule"
 msgstr "Πρόγραμμα"
 
-#: src/data/menuItems.ts:26 src/pages/[lang]/_sessions.astro:70
+#: src/data/menuItems.ts:23 src/pages/[lang]/_sessions.astro:70
+#: src/pages/[lang]/session/[...session].astro:53
+#: src/pages/[lang]/sessions.astro:45
+#: src/pages/[lang]/speaker/[...slug].astro:90
 msgid "Sessions"
 msgstr "Συνεδρίες"
 
-#: src/data/menuItems.ts:27 src/pages/[lang]/_speakers.astro:23
-#: src/pages/[lang]/session/[...session].astro:120
+#: src/data/menuItems.ts:24 src/pages/[lang]/_speakers.astro:23
+#: src/pages/[lang]/speaker/[...slug].astro:48
+#: src/pages/[lang]/speakers.astro:31
 msgid "Speakers"
 msgstr "Ομιλητές"
 
-#: src/data/menuItems.ts:29
-msgid "How to Join"
-msgstr "Πώς να συμμετάσχετε"
+#: src/data/menuItems.ts:27 src/pages/[lang]/watch.astro:20
+#: src/pages/[lang]/watch.astro:24
+msgid "How to Watch"
+msgstr ""
 
-#: src/data/menuItems.ts:33 src/pages/[lang]/sponsors.astro:355
+#: src/data/menuItems.ts:28 src/pages/[lang]/speaker-guide.astro:27
+#: src/pages/[lang]/speaker-guide.astro:40
+#: src/pages/[lang]/speaker-guide.astro:44
+msgid "Speaker Guide"
+msgstr ""
+
+#: src/data/menuItems.ts:32 src/pages/[lang]/sponsors.astro:355
 #: src/pages/[lang]/sponsors.astro:359
 msgid "Sponsors"
 msgstr "Χορηγοί"
 
-#: src/data/menuItems.ts:35
+#: src/data/menuItems.ts:34
 msgid "Sponsorship Plans"
 msgstr "Πακέτα χορηγίας"
 
-#: src/data/menuItems.ts:36
+#: src/data/menuItems.ts:35
 msgid "Jobs Board"
 msgstr "Πίνακας αγγελιών"
 
-#: src/data/menuItems.ts:40 src/pages/[lang]/coc-enforcing.astro:24
+#: src/data/menuItems.ts:39 src/pages/[lang]/coc-enforcing.astro:24
 #: src/pages/[lang]/coc-reporting.astro:24 src/pages/[lang]/coc.astro:29
 #: src/pages/[lang]/coc.astro:32
 msgid "Code of Conduct"
 msgstr "Κώδικας δεοντολογίας"
 
-#: src/data/menuItems.ts:42
+#: src/data/menuItems.ts:41
 msgid "Read the CoC"
 msgstr "Διαβάστε τον Κώδικα Δεοντολογίας"
 
-#: src/data/menuItems.ts:43
+#: src/data/menuItems.ts:42
 msgid "Reporting process"
 msgstr "Διαδικασία αναφοράς"
 
-#: src/data/menuItems.ts:44
+#: src/data/menuItems.ts:43
 msgid "Enforcement process"
 msgstr "Διαδικασία επιβολής"
 
 #
-#: src/data/menuItems.ts:48 src/pages/[lang]/support.astro:58
+#: src/data/menuItems.ts:47 src/pages/[lang]/support.astro:58
 #: src/pages/[lang]/support.astro:149
 msgid "Support"
 msgstr "Στηρίξτε"
@@ -738,7 +788,7 @@ msgstr "Μην ανησυχείτε όμως, μπορείτε να βρείτε
 msgid "Back to homepage"
 msgstr "Επιστροφή στην αρχική σελίδα"
 
-#: src/pages/[lang]/_schedule.astro:22
+#: src/pages/[lang]/_schedule.astro:22 src/pages/[lang]/schedule.astro:140
 msgid "What Awaits You at PyLadiesCon"
 msgstr "Τι σας περιμένει στο PyLadiesCon"
 
@@ -786,18 +836,21 @@ msgid "Difficulty Levels"
 msgstr "Επίπεδα δυσκολίας"
 
 #: src/pages/[lang]/_schedule.astro:89
+#: src/pages/[lang]/session/[...session].astro:35
 msgid "Beginner"
 msgstr "Εισαγωγικό"
 
 #: src/pages/[lang]/_schedule.astro:92
+#: src/pages/[lang]/session/[...session].astro:36
 msgid "Intermediate"
 msgstr "Μεσαίο"
 
 #: src/pages/[lang]/_schedule.astro:95
+#: src/pages/[lang]/session/[...session].astro:37
 msgid "Advanced"
 msgstr "Προχωρημένο"
 
-#: src/pages/[lang]/_sessions.astro:73
+#: src/pages/[lang]/_sessions.astro:73 src/pages/[lang]/sessions.astro:48
 msgid "List of Sessions"
 msgstr "Λίστα συνεδριών"
 
@@ -817,18 +870,19 @@ msgstr "Φίλτρα"
 msgid "Search results"
 msgstr "Αποτελέσματα αναζήτησης"
 
-#: src/pages/[lang]/_sessions.astro:89
+#: src/pages/[lang]/_sessions.astro:89 src/pages/[lang]/sessions.astro:58
 msgid "No sessions available yet. Please check back later!"
 msgstr ""
 "Δεν υπάρχουν ακόμη διαθέσιμες συνεδρίες. Παρακαλώ, ελέγξτε ξανά αργότερα!"
 
-#: src/pages/[lang]/_speakers.astro:26
+#: src/pages/[lang]/_speakers.astro:26 src/pages/[lang]/speakers.astro:36
 msgid ""
 "We are excited to have an amazing lineup of speakers from around the world."
 msgstr ""
 "Είναι χαρά μας που έχουμε μια καταπληκτική ομάδα ομιλητών από όλο τον κόσμο."
 
 #: src/pages/[lang]/_speakers.astro:27 src/pages/[lang]/_speakers.astro:65
+#: src/pages/[lang]/speakers.astro:34
 msgid "Our Speakers"
 msgstr "Οι ομιλητές μας"
 
@@ -843,10 +897,6 @@ msgstr "Γνωρίστε τους κεντρικούς ομιλητές μας"
 #: src/pages/[lang]/_speakers.astro:60
 msgid "Meet our Speakers"
 msgstr "Γνωρίστε τις/τους ομιλητές μας"
-
-#: src/pages/[lang]/attending.astro:22 src/pages/[lang]/attending.astro:93
-msgid "Get your ticket"
-msgstr "Αποκτήστε το εισιτήριό σας"
 
 #: src/pages/[lang]/attending.astro:23
 msgid "Visit pretix to get one."
@@ -1537,11 +1587,12 @@ msgstr ""
 "Οι θέσεις εργασίας των χορηγών μας θα εμφανιστούν εδώ πιο κοντά στο "
 "συνέδριο. Αν θέλετε να δημοσιεύσετε μια θέση, επικοινωνήστε μαζί μας."
 
-#: src/pages/[lang]/schedule.astro:44
+#: src/pages/[lang]/schedule.astro:149 src/pages/[lang]/sessions.astro:57
+#: src/pages/[lang]/speakers.astro:43
 msgid "Programme coming soon"
 msgstr "Το πρόγραμμα έρχεται σύντομα"
 
-#: src/pages/[lang]/schedule.astro:45
+#: src/pages/[lang]/schedule.astro:150
 msgid ""
 "We are still putting the programme together. Tutorials, workshops, sprints, "
 "open spaces, PyJam and panels will be announced here — check back soon!"
@@ -1550,41 +1601,248 @@ msgstr ""
 "ανοιχτοί χώροι, το PyJam και τα πάνελ θα ανακοινωθούν εδώ — περάστε ξανά "
 "σύντομα!"
 
-#: src/pages/[lang]/session/[...session].astro:61
-msgid "Type"
-msgstr "Τύπος"
+#: src/pages/[lang]/schedule.astro:155
+msgid "Times are shown in this timezone:"
+msgstr ""
 
-#: src/pages/[lang]/session/[...session].astro:79
+#: src/pages/[lang]/schedule.astro:161
+msgid "Subscribe to the whole schedule"
+msgstr ""
+
+#: src/pages/[lang]/schedule.astro:163
+msgid ""
+"Add every session to your own calendar in one step. It is a subscription, so "
+"your calendar keeps itself up to date when the schedule changes, and shows "
+"each session in your own timezone."
+msgstr ""
+
+#: src/pages/[lang]/schedule.astro:167
+msgid ""
+"Only want one session? Open it from the schedule: its page has the same "
+"buttons for that session alone."
+msgstr ""
+
+#: src/pages/[lang]/schedule.astro:176 src/pages/[lang]/schedule.astro:184
+msgid "Day"
+msgstr ""
+
+#: src/pages/[lang]/session/[...session].astro:34
+msgid "All levels"
+msgstr ""
+
+#: src/pages/[lang]/session/[...session].astro:42
+msgid "Outline"
+msgstr ""
+
+#: src/pages/[lang]/session/[...session].astro:43
+msgid "Before you come"
+msgstr ""
+
+#: src/pages/[lang]/session/[...session].astro:44
+msgid "Who it is for"
+msgstr ""
+
+#: src/pages/[lang]/session/[...session].astro:68
 msgid "Room"
 msgstr "Αίθουσα"
 
-#: src/pages/[lang]/session/[...session].astro:86
-msgid "Start"
-msgstr "Έναρξη"
+#: src/pages/[lang]/session/[...session].astro:136
+#: src/pages/[lang]/watch.astro:92
+msgid "Watch on YouTube"
+msgstr ""
 
-#: src/pages/[lang]/session/[...session].astro:93
-msgid "End"
-msgstr "Λήξη"
+#: src/pages/[lang]/sessions.astro:62
+msgid "Type"
+msgstr "Τύπος"
 
-#: src/pages/[lang]/session/[...session].astro:99
-msgid "Duration"
-msgstr "Διάρκεια"
+#: src/pages/[lang]/sessions.astro:69
+msgid "All"
+msgstr ""
 
-#: src/pages/[lang]/session/[...session].astro:100
-msgid "minutes"
-msgstr "λεπτά"
+#: src/pages/[lang]/speaker-guide.astro:18
+#: src/pages/[lang]/speaker-guide.astro:70
+msgid "Talks"
+msgstr ""
 
-#: src/pages/[lang]/session/[...session].astro:112
-msgid "Abstract"
-msgstr "Περίληψη"
+#: src/pages/[lang]/speaker-guide.astro:19
+#: src/pages/[lang]/speaker-guide.astro:81
+msgid "Workshops"
+msgstr ""
 
-#: src/pages/[lang]/speaker/[...slug].astro:63
-msgid "More About The Speaker"
-msgstr "Περισσότερα"
+#: src/pages/[lang]/speaker-guide.astro:22
+#: src/pages/[lang]/speaker-guide.astro:118
+msgid "Disjoint"
+msgstr ""
 
-#: src/pages/[lang]/speaker/[...slug].astro:117
-msgid "Sessions by {name}"
-msgstr "Συνεδρίες από την/τον {name}"
+#: src/pages/[lang]/speaker-guide.astro:28
+msgid "Workshop Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:29
+msgid "Sprints Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:30
+msgid "Open Spaces Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:31
+msgid "Panels Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:32
+msgid "Video Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:33
+msgid "Keynote Speaker Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:34
+msgid "PyJam Performer Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:43
+msgid "How to run your session on Discord"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:46
+msgid ""
+"What you need to do depends on the format of your session. Find yours below."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:55
+msgid "Start with the documentation"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:57
+msgid ""
+"Our documentation has a complete guide for each type of session, with the "
+"dates, requirements and recommendations you need. Please read the guide for "
+"your session first. The rest of this page covers how to run it on Discord."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:66
+msgid "Open the documentation"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:72
+msgid ""
+"Your talk is streamed from the main stage. Attendees can ask you questions "
+"in a few places, so keep an eye on them while you are on and after you "
+"finish:"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:74
+msgid ""
+"The <code class=\"text-accent\">#main-stage</code> channel on Discord, where "
+"most questions will appear."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:75
+msgid "Optional: the comments of the video on YouTube."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:76
+msgid ""
+"Optional: the text chat of the <code class=\"text-accent\">#main-stage-"
+"voice</code> channel, where the watch party happens."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:78
+msgid "Read the Speaker Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:83
+msgid ""
+"Workshops happen in a Stage channel on Discord. You are a moderator of your "
+"workshop's Stage channel, and volunteers will help you run it."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:84
+msgid "How a Stage channel works"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:86
+msgid "People who join are in the audience. They cannot speak automatically."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:87
+msgid ""
+"To speak, attendees raise their hand with the Request to Speak button. You, "
+"or a volunteer moderator, decide whether to let them in."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:88
+msgid ""
+"Once they are on the virtual stage, attendees can speak and show their "
+"video. When they are done, move them back to the audience."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:89
+msgid ""
+"Encourage attendees to use the text chat of the Stage channel for their "
+"questions. It is the easiest way to follow what everybody needs."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:91
+msgid "Adding people to the stage and removing them"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:92
+msgid ""
+"Right-click on a person's avatar to invite them to the virtual stage, or to "
+"move them back to the audience. The exact wording of the options can change "
+"slightly between Discord versions."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:93
+msgid "Read the Workshop Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:96
+msgid ""
+"Not sure how it looks? Discord explains Stage channels, including what "
+"moderators can do, in its help center."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:98
+msgid "Stage Channels FAQ (Discord)"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:104
+msgid "Every sprint has its own channels on Discord:"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:106
+msgid ""
+"A text channel, to share anything that works as text, like links, "
+"instructions and questions."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:107
+msgid ""
+"A voice channel, to have calls with the people interested in your project."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:109
+msgid "Read the Sprints Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:114
+msgid ""
+"Once you have organized an Open Space, ping <code class=\"text-"
+"accent\">@Volunteer</code> on Discord and tell them what you need. They will "
+"create a text channel or a voice channel for it, depending on your needs."
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:115
+msgid "Read the Open Spaces Guide"
+msgstr ""
+
+#: src/pages/[lang]/speaker-guide.astro:119
+msgid "More information soon"
+msgstr "Περισσότερες πληροφορίες σύντομα"
 
 #: src/pages/[lang]/sponsors.astro:235
 msgid "2025 attendees"
@@ -1948,8 +2206,147 @@ msgstr "Δείτε όλα τα άτομα"
 msgid "Group by Team"
 msgstr "Ομαδοποίηση ανά ομάδα"
 
-#~ msgid "More information soon"
-#~ msgstr "Περισσότερες πληροφορίες σύντομα"
+#: src/pages/[lang]/watch.astro:23
+msgid "Follow the conference live"
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:26
+msgid ""
+"The best way to enjoy the conference is on Discord: watch the talks together "
+"in the watch party, and join the workshops, open spaces and sprints."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:32
+msgid "How to watch the event"
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:36
+msgid ""
+"Join the watch party on Discord and watch together with the other attendees, "
+"speakers and organizers, and chat while you do."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:38
+msgid "Make sure you are registered in the server."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:38
+msgid "Here is how."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:39
+msgid ""
+"Join the <code class=\"text-accent\">#main-stage-voice</code> voice channel."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:40
+msgid "Mute your microphone."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:41
+msgid "Click on the shared screen to start watching the stream."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:46
+msgid "What is a watch party?"
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:48
+msgid ""
+"A watch party is a Discord voice channel where everybody watches the same "
+"stream together. One Discord account, run by the organizers, shares its "
+"screen with the stream. You only need to join the channel, mute your "
+"microphone and click on that shared screen to watch it. Use the text chat of "
+"the voice channel to react with the other attendees."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:54
+msgid "How to join the Discord server"
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:59
+msgid "How to join workshops"
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:61
+msgid ""
+"Workshops are interactive, so they are not streamed on YouTube: they happen "
+"only on Discord."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:65
+msgid ""
+"Enroll in the workshops you want to attend in the <code class=\"text-"
+"accent\">#workshop-registration</code> channel."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:66
+msgid ""
+"Once you are enrolled, the Discord channel of each workshop (a Stage "
+"channel) shows up in your channel list."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:67
+msgid "When the workshop starts, join its Stage channel."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:72
+msgid "What is a Stage channel?"
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:74
+msgid ""
+"A Stage channel is a Discord channel made for events with a few speakers and "
+"a big audience. Think of it as a virtual stage: the speakers are on the "
+"stage and can talk, show their video and share their screen, while the "
+"audience listens and watches with their microphones off."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:77
+msgid ""
+"If you want to speak, use the Request to Speak button, which is like raising "
+"your hand. The speaker or a volunteer moderator can then bring you onto the "
+"stage so you can talk or show your video, and move you back to the audience "
+"afterwards. You can also write your questions in the text chat of the Stage "
+"channel at any time."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:82
+msgid "Prefer not to join Discord?"
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:85
+msgid ""
+"If you would rather not join our conference Discord, you can watch the talks "
+"directly on YouTube. We don't recommend it: you would miss the chance to "
+"interact with other participants and speakers, and to take part in the "
+"workshops, open spaces and sprints."
+msgstr ""
+
+#: src/pages/[lang]/watch.astro:100
+msgid "You are right, let's go to Discord"
+msgstr ""
+
+#~ msgid "Start"
+#~ msgstr "Έναρξη"
+
+#~ msgid "End"
+#~ msgstr "Λήξη"
+
+#~ msgid "Duration"
+#~ msgstr "Διάρκεια"
+
+#~ msgid "minutes"
+#~ msgstr "λεπτά"
+
+#~ msgid "Abstract"
+#~ msgstr "Περίληψη"
+
+#~ msgid "More About The Speaker"
+#~ msgstr "Περισσότερα"
+
+#~ msgid "Sessions by {name}"
+#~ msgstr "Συνεδρίες από την/τον {name}"
 
 #~ msgid ""
 #~ "We will share the invite link closer to the conference. Every participant "

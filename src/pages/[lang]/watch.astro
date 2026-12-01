@@ -1,0 +1,105 @@
+---
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import Link from "@components/ui/link.astro";
+import Layout from "@layouts/Layout.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
+import { getLocaleStaticPaths } from "../../i18n/locales";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const card = "rounded-xl border-2 border-hairline bg-surface-raised p-6";
+const explainer = "rounded-lg border border-hairline/40 bg-accent/10 p-4 text-ink";
+---
+<Layout title={t("How to Watch")}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="subtitle">{t("Follow the conference live")}</Fragment>
+      <Fragment slot="title">{t("How to Watch")}</Fragment>
+      <Fragment slot="description">
+        {t("The best way to enjoy the conference is on Discord: watch the talks together in the watch party, and join the workshops, open spaces and sprints.")}
+      </Fragment>
+    </Sectionhead>
+
+    <div class="mx-auto max-w-5xl mt-10 text-ink-strong">
+      <h2 class="text-3xl mt-4 py-10" id="watch-the-event">
+        {t("How to watch the event")}
+      </h2>
+
+      <div class={card}>
+        <p>{t("Join the watch party on Discord and watch together with the other attendees, speakers and organizers, and chat while you do.")}</p>
+        <ol class="mt-3 list-decimal space-y-2 pl-6">
+          <li>{t("Make sure you are registered in the server.")} <a class="underline" href={translatePath("/attending")}>{t("Here is how.")}</a></li>
+          <li set:html={t("Join the <code class=\"text-accent\">#main-stage-voice</code> voice channel.")} />
+          <li>{t("Mute your microphone.")}</li>
+          <li>{t("Click on the shared screen to start watching the stream.")}</li>
+        </ol>
+      </div>
+
+      <div class:list={[explainer, "mt-6"]}>
+        <h3 class="font-semibold">{t("What is a watch party?")}</h3>
+        <p class="mt-2">
+          {t("A watch party is a Discord voice channel where everybody watches the same stream together. One Discord account, run by the organizers, shares its screen with the stream. You only need to join the channel, mute your microphone and click on that shared screen to watch it. Use the text chat of the voice channel to react with the other attendees.")}
+        </p>
+      </div>
+
+      <p class="mt-10 text-center">
+        <Link href={translatePath("/attending")} style="outline" size="lg">
+          {t("How to join the Discord server")}
+        </Link>
+      </p>
+
+      <h2 class="text-3xl mt-4 py-10" id="join-workshops">
+        {t("How to join workshops")}
+      </h2>
+      <p class="mb-6">{t("Workshops are interactive, so they are not streamed on YouTube: they happen only on Discord.")}</p>
+
+      <div class={card}>
+        <ol class="list-decimal space-y-2 pl-6">
+          <li set:html={t("Enroll in the workshops you want to attend in the <code class=\"text-accent\">#workshop-registration</code> channel.")} />
+          <li>{t("Once you are enrolled, the Discord channel of each workshop (a Stage channel) shows up in your channel list.")}</li>
+          <li>{t("When the workshop starts, join its Stage channel.")}</li>
+        </ol>
+      </div>
+
+      <div class:list={[explainer, "mt-6"]}>
+        <h3 class="font-semibold">{t("What is a Stage channel?")}</h3>
+        <p class="mt-2">
+          {t("A Stage channel is a Discord channel made for events with a few speakers and a big audience. Think of it as a virtual stage: the speakers are on the stage and can talk, show their video and share their screen, while the audience listens and watches with their microphones off.")}
+        </p>
+        <p class="mt-2">
+          {t("If you want to speak, use the Request to Speak button, which is like raising your hand. The speaker or a volunteer moderator can then bring you onto the stage so you can talk or show your video, and move you back to the audience afterwards. You can also write your questions in the text chat of the Stage channel at any time.")}
+        </p>
+      </div>
+
+      <h2 class="text-3xl mt-4 py-10" id="youtube">
+        {t("Prefer not to join Discord?")} 😢
+      </h2>
+      <div class={card}>
+        <p>{t("If you would rather not join our conference Discord, you can watch the talks directly on YouTube. We don't recommend it: you would miss the chance to interact with other participants and speakers, and to take part in the workshops, open spaces and sprints.")}</p>
+        <Link
+          href="https://www.youtube.com/@PyLadiesGlobal"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="outline"
+          class="mt-5">
+          {t("Watch on YouTube")}
+        </Link>
+        <Link
+          href="https://www.youtube.com/@PyLadiesGlobal"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="primary"
+          class="mt-5 ml-5">
+          {t("You are right, let's go to Discord")}
+        </Link>
+      </div>
+    </div>
+  </Container>
+</Layout>
