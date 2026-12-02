@@ -1,0 +1,43 @@
+---
+import { type Session, scheduleKinds } from "../../data/program";
+import { useTranslatedPath, useTranslations } from "../../i18n/utils";
+
+/*
+ * Links to the full schedule and to the schedule of each session kind. They
+ * are links to pages, not buttons that hide part of the page, so a narrowed
+ * schedule has an address of its own that people can share.
+ *
+ * `current` is the code of the kind the page shows, or nothing on the full
+ * schedule.
+ */
+interface Props {
+  sessions: Session[];
+  lang: string;
+  current?: string;
+}
+
+const { sessions, lang, current } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const links = [
+  { code: undefined, name: t("Full schedule"), path: "/schedule" },
+  ...scheduleKinds(sessions),
+];
+---
+
+<nav class="mt-8 flex flex-wrap justify-center gap-2" aria-label={t("Schedule by kind of session")}>
+  {
+    links.map((link) => (
+      <a
+        href={translatePath(link.path)}
+        aria-current={link.code === current ? "page" : undefined}
+        class:list={[
+          "rounded-full border-2 border-hairline px-4 py-1.5 text-sm font-semibold",
+          link.code === current ? "bg-accent text-on-accent" : "text-ink hover:bg-accent/10",
+        ]}>
+        {link.name}
+      </a>
+    ))
+  }
+</nav>

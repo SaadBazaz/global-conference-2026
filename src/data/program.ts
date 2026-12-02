@@ -180,3 +180,28 @@ export function presenterLinks(presenter: Presenter): { label: string; href: str
     return [{ label: LINK_LABELS[key], href }];
   });
 }
+
+export interface ScheduleKind {
+  code: string;
+  name: string;
+  /** The schedule for this kind alone, without the language prefix. */
+  path: string;
+}
+
+/**
+ * The session kinds the schedule can be narrowed to: the kinds of content
+ * sessions, in the order they first appear in the program. Each has a page of
+ * its own, `/schedule/<code in lowercase>`, so it can be linked to, except the
+ * sprints, whose page is `/sprints`.
+ */
+export function scheduleKinds(sessions: Session[]): ScheduleKind[] {
+  const kinds = new Map<string, string>();
+  for (const session of sessions) {
+    if (session.is_content) kinds.set(session.kind.code, session.kind.name);
+  }
+  return [...kinds].map(([code, name]) => ({
+    code,
+    name,
+    path: code === "SPRINT" ? "/sprints" : `/schedule/${code.toLowerCase()}`,
+  }));
+}

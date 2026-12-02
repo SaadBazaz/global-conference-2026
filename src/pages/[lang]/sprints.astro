@@ -1,70 +1,76 @@
 ---
 import ComingSoon from "@components/brand/comingsoon.astro";
 import Container from "@components/container.astro";
+import Ornament from "@components/brand/ornament.astro";
+import ScheduleFilter from "@components/program/schedulefilter.astro";
+import SprintList from "@components/program/sprintlist.astro";
 import Sectionhead from "@components/sectionhead.astro";
 import Layout from "@layouts/Layout.astro";
-import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { getProgram } from "../../data/program";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../../i18n/utils";
 import { getLocaleStaticPaths } from "../../i18n/locales";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
 }
 
-/*
- * To publish the sprint projects, replace the <ComingSoon /> panel in the
- * template with:
- *
- *   <div class="grid md:grid-cols-1 gap-10 mx-auto max-w-5xl mt-10">
- *     {sprintsData.map((sprint) => ( ...project card... ))}
- *   </div>
- *
- * The card markup is in git history for this file.
- */
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-const { align = "center" } = Astro.props;
+const translatePath = useTranslatedPath(lang);
 
 /*
- * Sprint projects are parked until the line-up for this edition is confirmed.
- * The list below is last edition's and is kept so it can be edited in place —
- * it lives in the frontmatter, so nothing here reaches the built page while the
- * grid is not rendered. To publish: swap the <ComingSoon /> panel below back for
- * the project grid (see the comment there).
+ * The sprint projects, with an explanation of what a sprint is. This is also
+ * the sprints' entry in the schedule's links by kind of session
+ * (components/program/schedulefilter.astro), so it links back to the full
+ * schedule. The projects are a list of cards rather than a schedule grid, so
+ * the page does not widen as projects are added. The sprints are sessions of
+ * kind Sprint on the portal, so they are added and edited there, like the
+ * rest of the program, and not in this repository. Each sprint's own page
+ * (/session/<slug>) has its description and links.
  */
-const sprintsData = [
-// {
-//  name: "Project ",
-//  project_url: "https://github.com/myossp/project1"
-//  project_doc_url: "https://docs.myossproject.com",
-//  description: "This is an example project that will help you contribute to an OSS initiative!",
-// level: "Beginner friendly, Some math knowledge",
-// languages: "Python, Rust",
-// maintainers_discord: ["username1", "username2"]
-// maintainers_emails: ["email1", "email2"]
-//  },
-];
-
+const sessions = (await getProgram()).sessions;
+const hasSprints = sessions.some((session) => session.kind.code === "SPRINT");
 ---
 
-<Layout title="Sprints">
+<Layout title={t("Sprints")}>
   <Container>
     <Sectionhead>
       <Fragment slot="subtitle">{t("Share, learn and contribute!")}</Fragment>
-      <Fragment slot="title">Sprints</Fragment>
+      <Fragment slot="title">{t("Sprints")}</Fragment>
       <Fragment slot="description">
-      {t("Sprints are informal coding sessions, and knowledge sharing where people gather together to work on Open-Source projects, suggest changes in existing libraries solve problems. A Sprint is an opportunity for learning and self-development while contributing to Open Source projects.")}
-      <br/>
-      <span set:html={t("We encourage maintainers to submit their projects by checking out our <a href=\"https://conference.pyladies.com/docs/speakers/sprints_guide/\" class=\"text-accent\" target=\"_blank\">sprints guide</a>.")} />
-      <br/>
-      <span set:html={t("Sprints will run on Monday, December 7, from 15:00 to 23:00 UTC.")} />
+        {t("Sprints are informal coding sessions, and knowledge sharing where people gather together to work on Open-Source projects, suggest changes in existing libraries solve problems. A Sprint is an opportunity for learning and self-development while contributing to Open Source projects.")}
+        <br />
+        <span set:html={t("We encourage maintainers to submit their projects by checking out our <a href=\"https://conference.pyladies.com/docs/speakers/sprints_guide/\" class=\"text-accent\" target=\"_blank\">sprints guide</a>.")} />
+        <br />
+        <span set:html={t("Sprints will run on Monday, December 7, from 15:00 to 23:00 UTC.")} />
       </Fragment>
     </Sectionhead>
 
-    <ComingSoon
-      class="mt-10"
-      title={t("Sprint projects coming soon")}
-      message={t("We are still gathering the projects for this edition. If you maintain an open source project and would like to host a sprint, check out our sprints guide and get in touch!")}
-    />
+    {
+      hasSprints ? (
+        <Fragment>
+          <p class="mt-8 text-center text-ink-muted">
+            {t("Times are shown in this timezone:")} <strong data-program-timezone>UTC</strong>
+            <span> · </span>
+            <a href={translatePath("/schedule")} class="text-accent hover:underline">
+              {t("See the full schedule")}
+            </a>
+          </p>
+
+          <ScheduleFilter sessions={sessions} lang={lang} current="SPRINT" />
+          <SprintList sessions={sessions} lang={lang} heading={false} />
+        </Fragment>
+      ) : (
+        <ComingSoon
+          class="mt-10"
+          title={t("Sprint projects coming soon")}
+          message={t("We are still gathering the projects for this edition. If you maintain an open source project and would like to host a sprint, check out our sprints guide and get in touch!")}
+        />
+      )
+    }
+
+    <div class="flex justify-center py-16">
+      <Ornament name="moon-phases" class="h-8 w-auto" />
+    </div>
   </Container>
 </Layout>
