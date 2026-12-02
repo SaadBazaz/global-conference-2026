@@ -1,0 +1,99 @@
+---
+import Avatar from "@components/program/avatar.astro";
+import Prose from "@components/Prose.astro";
+import When from "@components/program/when.astro";
+import type { Session } from "../../data/program";
+import { useTranslatedPath, useTranslations } from "../../i18n/utils";
+
+/*
+ * Every sprint project, as cards that wrap into as many rows as needed, so the
+ * list grows downwards rather than sideways however many projects there are.
+ * The schedule grid shows the sprints as one card that links here (see
+ * `sprintsHref` in components/program/schedulegrid.astro).
+ *
+ * Sprints that share a start and an end are grouped under that time, which is
+ * printed once in the visitor's timezone; usually that is a single group.
+ */
+interface Props {
+  sessions: Session[];
+  lang: string;
+  id?: string;
+  /** False where the page's own title already says "Sprints". */
+  heading?: boolean;
+}
+
+const { sessions, lang, id = "sprints", heading = true } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const sprints = sessions
+  .filter((s) => s.kind.code === "SPRINT")
+  .sort((a, b) => a.slot.start.localeCompare(b.slot.start) || a.title.localeCompare(b.title));
+
+const groups: { start: string; end: string; sprints: Session[] }[] = [];
+for (const sprint of sprints) {
+  const { start, end } = sprint.slot;
+  let group = groups.find((g) => g.start === start && g.end === end);
+  if (!group) {
+    group = { start, end, sprints: [] };
+    groups.push(group);
+  }
+  group.sprints.push(sprint);
+}
+---
+
+{
+  sprints.length > 0 && (
+    <section id={id} class:list={[heading ? "mt-20" : "mt-8", "scroll-mt-24"]}>
+      {heading && <h2 class="text-2xl font-bold text-title">{t("Sprints")}</h2>}
+      {groups.map((group) => (
+        <div class="mt-6">
+          <p class="text-ink-muted">
+            <When start={group.start} end={group.end} lang={lang} show="datetime" />
+            <span> · {t("Sprint projects:")} {group.sprints.length}</span>
+          </p>
+          <ul class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {group.sprints.map((sprint) => (
+              <li class="flex flex-col rounded-xl border-2 border-hairline bg-surface p-4">
+                {sprint.slot.room && <p class="text-sm text-ink-muted">{sprint.slot.room.name}</p>}
+                <h3 class="mt-1 text-lg font-bold text-ink-strong">
+                  <a href={translatePath(`/session/${sprint.slug}`)} class="hover:underline">
+                    {sprint.title}
+                  </a>
+                </h3>
+                {sprint.presenters.length > 0 && (
+                  <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                    {sprint.presenters.map((presenter) => (
+                      <li class="flex items-center gap-2 text-sm text-ink">
+                        <Avatar name={presenter.name} src={presenter.headshot_url} size={32} class="text-xs" />
+                        {presenter.slug ? (
+                          <a href={translatePath(`/speaker/${presenter.slug}`)} class="hover:underline">
+                            {presenter.name}
+                          </a>
+                        ) : (
+                          <span>{presenter.name}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {sprint.summary_html && (
+                  <div class="mt-3 line-clamp-4 text-sm">
+                    <Prose>
+                      <Fragment set:html={sprint.summary_html} />
+                    </Prose>
+                  </div>
+                )}
+                <a
+                  href={translatePath(`/session/${sprint.slug}`)}
+                  class="mt-auto pt-3 text-sm font-semibold text-accent hover:underline">
+                  {t("Read more")} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}

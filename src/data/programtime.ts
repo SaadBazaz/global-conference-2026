@@ -9,12 +9,15 @@
  *   "time"     the time range alone
  *   "start"    the start time alone
  *   "date"     the date alone
+ *   "dates"    the date, or the first and last dates when the range crosses
+ *              midnight; the end is exclusive, so a range ending at midnight
+ *              stays on one date
  *
  * When a range ends on a later date than it starts, "full" and "datetime"
  * print the end date too, so an overnight session does not read as if it ended
  * before it began.
  */
-export type TimeShow = "full" | "datetime" | "time" | "start" | "date";
+export type TimeShow = "full" | "datetime" | "time" | "start" | "date" | "dates";
 
 export function formatTimeRange(
   start: string,
@@ -36,6 +39,11 @@ export function formatTimeRange(
 
   const startDate = dateFormat.format(new Date(start));
   if (show === "date") return startDate;
+  if (show === "dates") {
+    if (!end) return startDate;
+    const lastDate = dateFormat.format(new Date(new Date(end).getTime() - 1));
+    return lastDate === startDate ? startDate : `${startDate} – ${lastDate}`;
+  }
   const startTime = timeFormat.format(new Date(start));
   if (show === "start") return startTime;
   if (!end) return show === "time" ? startTime : `${startDate}, ${startTime}`;

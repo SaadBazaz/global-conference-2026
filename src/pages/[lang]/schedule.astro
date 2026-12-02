@@ -2,15 +2,14 @@
 import ComingSoon from "@components/brand/comingsoon.astro";
 import Container from "@components/container.astro";
 import Ornament from "@components/brand/ornament.astro";
-import Prose from "@components/Prose.astro";
 import AddToCalendar from "@components/program/addtocalendar.astro";
-import Avatar from "@components/program/avatar.astro";
-import When from "@components/program/when.astro";
+import ScheduleFilter from "@components/program/schedulefilter.astro";
+import ScheduleGrid from "@components/program/schedulegrid.astro";
+import SprintList from "@components/program/sprintlist.astro";
 import Sectionhead from "@components/sectionhead.astro";
 import Layout from "@layouts/Layout.astro";
-import { SCHEDULE_ICS, getProgram, type Session } from "../../data/program";
-import { formatTimeRange } from "../../data/programtime";
-import { getLangFromUrl, useTranslatedPath, useTranslations } from "../../i18n/utils";
+import { SCHEDULE_ICS, getProgram } from "../../data/program";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getLocaleStaticPaths } from "../../i18n/locales";
 
 export function getStaticPaths() {
@@ -19,119 +18,9 @@ export function getStaticPaths() {
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
 
-/*
- * The schedule, built from the portal API (data/program.ts) rather than the
- * portal's own schedule embed, for two reasons the embed cannot meet:
- *
- *   - A day only gets columns for the rooms used that day. The embed gives
- *     every room a column on every day, so the sprint rooms sat empty on the
- *     first two days.
- *   - The sprints share one column and one card. On the portal each sprint has
- *     a room of its own ("Sprints 1", "Sprints 2") plus a combined placeholder
- *     entry in a room called "Sprint", which made three columns.
- *
- * Each day is a grid: one row per distinct start time, one column per room. A
- * session spans the rows that start before it ends, so a long session runs
- * alongside the shorter ones next to it. Below the `md` breakpoint the grid
- * collapses to a single list in time order.
- *
- * Days are split on the UTC date, the conference timezone. The times shown are
- * converted to the visitor's timezone by components/program/when.astro, where
- * a session can fall on the day before or after its UTC date. Every card
- * therefore prints its own date next to its time.
- */
-
-const SPRINTS = "\u0000sprints"; // column key no real room name can equal
-
-/** A room whose name is "Sprint", "Sprints", "Sprints 1" and so on. */
-const isSprintRoom = (name: string) => /^sprints?(\s|$)/i.test(name);
-
-/** The column a session belongs to: its room, with every sprint room merged. */
-function columnOf(session: Session): string | null {
-  const name = session.slot.room?.name;
-  if (!name) return null;
-  return isSprintRoom(name) ? SPRINTS : name;
-}
-
-interface Cell {
-  column: string | null;
-  start: string;
-  end: string;
-  sessions: Session[];
-}
-
-function buildDay(sessions: Session[]) {
-  // Sessions that share a column and a start time share a cell, so they stack
-  // instead of landing on top of each other in the grid.
-  const cells: Cell[] = [];
-  for (const session of sessions) {
-    const column = columnOf(session);
-    let cell = cells.find((c) => c.column === column && c.start === session.slot.start);
-    if (!cell) {
-      cell = { column, start: session.slot.start, end: session.slot.end, sessions: [] };
-      cells.push(cell);
-    }
-    cell.sessions.push(session);
-    if (session.slot.end > cell.end) cell.end = session.slot.end;
-  }
-
-  // In the sprint column the individual sprints are what to show. The portal's
-  // combined placeholder (not of kind Sprint) only lends its title to the card.
-  for (const cell of cells) {
-    if (cell.column !== SPRINTS) continue;
-    const sprints = cell.sessions.filter((s) => s.kind.code === "SPRINT");
-    if (sprints.length > 0) cell.sessions = sprints;
-  }
-
-  const columns = [...new Set(cells.map((c) => c.column).filter((c): c is string => c !== null))].sort(
-    (a, b) => {
-      const rank = (name: string) => (name === SPRINTS ? 2 : name === "Main Stage" ? 0 : 1);
-      return rank(a) - rank(b) || a.localeCompare(b);
-    },
-  );
-  const starts = [...new Set(cells.map((c) => c.start))].sort();
-
-  cells.sort(
-    (a, b) =>
-      a.start.localeCompare(b.start) ||
-      columns.indexOf(a.column ?? "") - columns.indexOf(b.column ?? ""),
-  );
-
-  const placed = cells.map((cell) => {
-    const row = starts.indexOf(cell.start) + 2; // row 1 holds the room names
-    const span = Math.max(1, starts.filter((s) => s >= cell.start && s < cell.end).length);
-    const column = cell.column === null ? "2 / -1" : String(columns.indexOf(cell.column) + 2);
-    return { ...cell, style: `grid-row:${row} / span ${span};grid-column:${column}` };
-  });
-
-  return { columns, starts, cells: placed };
-}
-
-const { sessions } = await getProgram();
-
-const byDate = new Map<string, Session[]>();
-for (const session of sessions) {
-  const date = session.slot.start.slice(0, 10);
-  byDate.set(date, [...(byDate.get(date) ?? []), session]);
-}
-const days = [...byDate.keys()].sort().map((date, index) => ({
-  id: `day-${index + 1}`,
-  number: index + 1,
-  // The conference day, which stays in UTC: a day is one UTC date, so its
-  // label must not move with the visitor's timezone the way the times do.
-  date: formatTimeRange(byDate.get(date)![0].slot.start, undefined, {
-    locale: lang,
-    timeZone: "UTC",
-    show: "date",
-  }),
-  ...buildDay(byDate.get(date)!),
-}));
-
-const sprintTitle =
-  sessions.find((s) => columnOf(s) === SPRINTS && s.kind.code !== "SPRINT")?.title ?? t("Sprints");
-const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints") : column);
+/* The grid itself, and why it is built the way it is: components/program/schedulegrid.astro. */
+const sessions = (await getProgram()).sessions;
 ---
 
 <Layout title={t("Schedule")}>
@@ -143,7 +32,7 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
     </Sectionhead>
 
     {
-      days.length === 0 ? (
+      sessions.length === 0 ? (
         <ComingSoon
           class="mt-10"
           title={t("Programme coming soon")}
@@ -168,125 +57,9 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
             </p>
           </section>
 
-          <nav class="mt-8 flex flex-wrap justify-center gap-2" aria-label={t("Schedule")}>
-            {days.map((day) => (
-              <a
-                href={`#${day.id}`}
-                class="rounded-full border-2 border-hairline px-4 py-1.5 text-sm font-semibold text-ink hover:bg-accent/10">
-                {t("Day")} {day.number} · {day.date} (UTC)
-              </a>
-            ))}
-          </nav>
-
-          {days.map((day) => (
-            <section id={day.id} class="mt-14 scroll-mt-24">
-              <h2 class="text-2xl font-bold text-title">
-                {t("Day")} {day.number} · {day.date} (UTC)
-              </h2>
-
-              <div
-                class="mt-6 flex flex-col gap-3 md:grid md:gap-x-4"
-                style={`grid-template-columns:auto repeat(${Math.max(1, day.columns.length)}, minmax(0, 1fr))`}>
-                {day.columns.map((column, index) => (
-                  <div
-                    class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
-                    style={`grid-row:1;grid-column:${index + 2}`}>
-                    {columnLabel(column)}
-                  </div>
-                ))}
-
-                {day.starts.map((start, index) => (
-                  <div
-                    class="hidden border-t border-hairline/40 pt-2 pr-2 text-sm whitespace-nowrap text-ink-muted md:block"
-                    style={`grid-row:${index + 2};grid-column:1`}>
-                    <When start={start} lang={lang} show="start" />
-                  </div>
-                ))}
-
-                {day.cells.map((cell) =>
-                  cell.column === SPRINTS ? (
-                    <article class="rounded-xl border-2 border-hairline bg-surface p-5" style={cell.style}>
-                      <p class="text-sm text-ink-muted">
-                        <When start={cell.start} end={cell.end} lang={lang} show="datetime" />
-                      </p>
-                      <h3 class="mt-1 text-xl font-bold text-ink-strong">{sprintTitle}</h3>
-                      <div class="mt-4 space-y-6">
-                        {cell.sessions.map((session) => (
-                          <section class="border-t border-hairline/40 pt-4">
-                            <h4 class="text-lg font-bold text-ink-strong">
-                              <a href={translatePath(`/session/${session.slug}`)} class="hover:underline">
-                                {session.title}
-                              </a>
-                            </h4>
-                            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
-                              {session.presenters.map((presenter) => (
-                                <li class="flex items-center gap-2 text-sm text-ink">
-                                  <Avatar name={presenter.name} src={presenter.headshot_url} size={32} class="text-xs" />
-                                  {presenter.slug ? (
-                                    <a href={translatePath(`/speaker/${presenter.slug}`)} class="hover:underline">
-                                      {presenter.name}
-                                    </a>
-                                  ) : (
-                                    <span>{presenter.name}</span>
-                                  )}
-                                </li>
-                              ))}
-                            </ul>
-                            {session.summary_html && (
-                              <div class="mt-3 text-sm">
-                                <Prose>
-                                  <Fragment set:html={session.summary_html} />
-                                </Prose>
-                              </div>
-                            )}
-                          </section>
-                        ))}
-                      </div>
-                    </article>
-                  ) : (
-                    <div class="flex flex-col gap-3" style={cell.style}>
-                      {cell.sessions.map((session) => (
-                        <article
-                          class:list={[
-                            "grow rounded-xl p-4",
-                            session.is_content
-                              ? "border-2 border-hairline bg-surface"
-                              : "border-2 border-dashed border-hairline/60 bg-accent/10",
-                          ]}>
-                          <p class="text-sm text-ink-muted">
-                            <When start={session.slot.start} end={session.slot.end} lang={lang} show="datetime" />
-                            <span> · {session.kind.name}</span>
-                            {session.slot.room && <span class="md:hidden"> · {session.slot.room.name}</span>}
-                          </p>
-                          <h3 class="mt-1 text-lg font-bold text-ink-strong">
-                            <a href={translatePath(`/session/${session.slug}`)} class="hover:underline">
-                              {session.title}
-                            </a>
-                          </h3>
-                          {session.presenters.length > 0 && (
-                            <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-                              {session.presenters.map((presenter) => (
-                                <li class="flex items-center gap-2 text-sm text-ink">
-                                  <Avatar name={presenter.name} src={presenter.headshot_url} size={32} class="text-xs" />
-                                  {presenter.slug ? (
-                                    <a href={translatePath(`/speaker/${presenter.slug}`)} class="hover:underline">
-                                      {presenter.name}
-                                    </a>
-                                  ) : (
-                                    <span>{presenter.name}</span>
-                                  )}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </article>
-                      ))}
-                    </div>
-                  ),
-                )}
-              </div>
-            </section>
-          ))}
+          <ScheduleFilter sessions={sessions} lang={lang} />
+          <ScheduleGrid sessions={sessions} lang={lang} sprintsHref="#sprints" />
+          <SprintList sessions={sessions} lang={lang} />
         </Fragment>
       )
     }

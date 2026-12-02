@@ -1,5 +1,6 @@
 ---
 import LocaleRedirect from "../components/ui/localeredirect.astro";
+import { getProgram, scheduleKinds } from "../data/program";
 
 export async function getStaticPaths() {
   // Build a redirect page for every top-level page under src/pages/[lang]/, so
@@ -14,7 +15,11 @@ export async function getStaticPaths() {
     .filter((path) => path.startsWith("./[lang]/"))
     .map((path) => path.split("/").pop()!.replace(".astro", ""))
     .filter((name) => name !== "index" && !name.startsWith("_"));
-  return topLevel.map((p) => ({ params: { redirect: p } }));
+  // The schedule of each session kind, /schedule/<kind>, is one level deeper.
+  const kinds = scheduleKinds((await getProgram()).sessions)
+    .map((kind) => kind.path.slice(1))
+    .filter((path) => path.startsWith("schedule/"));
+  return [...topLevel, ...kinds].map((p) => ({ params: { redirect: p } }));
 }
 
 const { redirect } = Astro.params;

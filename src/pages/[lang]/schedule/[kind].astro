@@ -1,0 +1,57 @@
+---
+import Container from "@components/container.astro";
+import Ornament from "@components/brand/ornament.astro";
+import ScheduleFilter from "@components/program/schedulefilter.astro";
+import ScheduleGrid from "@components/program/schedulegrid.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import Layout from "@layouts/Layout.astro";
+import { getProgram, scheduleKinds } from "../../../data/program";
+import { getLocaleStaticPaths } from "../../../i18n/locales";
+import { useTranslatedPath, useTranslations } from "../../../i18n/utils";
+
+/*
+ * The schedule narrowed to one session kind, at /<lang>/schedule/<kind>, so
+ * that "just the workshops" has an address people can share. The sprints have
+ * their own page, /<lang>/sprints, and no page here.
+ */
+export async function getStaticPaths() {
+  const kinds = scheduleKinds((await getProgram()).sessions).filter((k) => k.code !== "SPRINT");
+  return getLocaleStaticPaths().flatMap(({ params }) =>
+    kinds.map((kind) => ({
+      params: { lang: params.lang, kind: kind.code.toLowerCase() },
+      props: { code: kind.code, name: kind.name },
+    })),
+  );
+}
+
+const { lang } = Astro.params;
+const { code, name } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const sessions = (await getProgram()).sessions;
+---
+
+<Layout title={`${name} · ${t("Schedule")}`}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="subtitle">{t("Schedule")}</Fragment>
+      <Fragment slot="title">{name}</Fragment>
+      <Fragment slot="description"> </Fragment>
+    </Sectionhead>
+
+    <p class="mt-8 text-center text-ink-muted">
+      {t("Times are shown in this timezone:")} <strong data-program-timezone>UTC</strong>
+      <span> · </span>
+      <a href={translatePath("/schedule")} class="text-accent hover:underline">
+        {t("See the full schedule")}
+      </a>
+    </p>
+
+    <ScheduleFilter sessions={sessions} lang={lang} current={code} />
+    <ScheduleGrid sessions={sessions} lang={lang} kind={code} />
+
+    <div class="flex justify-center py-16">
+      <Ornament name="moon-phases" class="h-8 w-auto" />
+    </div>
+  </Container>
+</Layout>

@@ -8,7 +8,9 @@ import { formatTimeRange, type TimeShow } from "../../data/programtime";
  * `show` picks the parts to print (see data/programtime.ts). Only "full" names
  * the timezone next to the time. A page that uses the other forms can say it
  * once with an element carrying `data-program-timezone`, which the script
- * fills with the visitor's timezone.
+ * fills with the visitor's timezone, or `data-program-timezone-short` for its
+ * short name ("PST", "GMT+7"). A short name depends on the date, PDT or PST,
+ * so that element gives the time it labels in a `data-at` attribute.
  */
 interface Props {
 	start: string;
@@ -41,6 +43,12 @@ const text = formatTimeRange(start, end, { locale: lang, timeZone: "UTC", show }
 		}
 		for (const el of document.querySelectorAll<HTMLElement>("[data-program-timezone]")) {
 			el.textContent = timeZone;
+		}
+		const shortName = new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: "short" });
+		for (const el of document.querySelectorAll<HTMLElement>("[data-program-timezone-short]")) {
+			const at = el.dataset.at ? new Date(el.dataset.at) : new Date();
+			el.textContent =
+				shortName.formatToParts(at).find((part) => part.type === "timeZoneName")?.value ?? timeZone;
 		}
 	}
 

@@ -92,6 +92,8 @@ tab, with a message such as
 | Page | Address | Portal data |
 |---|---|---|
 | Schedule | `/<lang>/schedule` | Every session, grouped by day and room |
+| Schedule of one kind | `/<lang>/schedule/<kind>` | The sessions of one kind, such as `workshop` or `panel` |
+| Sprints | `/<lang>/sprints` | The sprint projects |
 | Sessions | `/<lang>/sessions` | Content sessions, in the order they happen |
 | One session | `/<lang>/session/<slug>` | A session's details |
 | Speakers | `/<lang>/speakers` | Every presenter |
@@ -108,8 +110,26 @@ working after the next build.
 The program appears once the portal reports it as published. Until then the
 pages show a "coming soon" notice.
 
-On the schedule, every room whose name starts with "Sprint" or "Sprints" shares
-a single Sprints column, and a day only shows the rooms in use that day.
+On the schedule, a day only shows the rooms in use that day. All the sprints
+share one Sprints column, on the day they run, holding a single card that
+spans from the first sprint's start to the last one's end and links to a
+Sprints section further down the page. That section lists every sprint project
+as a card, so the schedule stays the same width however many projects there
+are. The portal's combined entry for all the sprints, in a room called
+"Sprint", lends its title to that card. Until the portal has any sprints, that
+entry shows as a card of its own instead, to hold their place.
+
+Above the schedule, a row of links leads to the schedule of each kind of
+session: `/<lang>/schedule/workshop`, `/<lang>/schedule/panel` and so on, one
+per kind of content session on the portal. Each is a page of its own, so it can
+be shared, and links back to the full schedule. A kind added on the portal gets
+its page at the next build.
+
+The sprints' link leads to the Sprints page, `/<lang>/sprints`, rather than to
+a schedule page: it has the same list of sprint projects, with an explanation
+of what a sprint is above it. To add or change a sprint, add or change a
+session of kind Sprint on the portal. The page shows a "coming soon" notice
+until the portal has one.
 
 ## Calendar subscription
 
