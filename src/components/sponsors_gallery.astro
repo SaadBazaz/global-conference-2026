@@ -11,6 +11,7 @@ import quansight from "../assets/sponsors/quansight.png";
 import jetbrains from "../assets/sponsors/jetbrains.png";
 import pretix from "../assets/sponsors/pretix.svg";
 import disjoint from "../assets/sponsors/disjoint.png";
+import grayhat from "../assets/sponsors/grayhat.png";
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -85,6 +86,7 @@ const tiers: {
       { name: "JetBrains", logo: jetbrains, url: "https://www.jetbrains.com" },
       { name: "pretix", logo: pretix, url: "https://pretix.eu" },
       { name: "Disjoint", logo: disjoint, url: "https://grayhat.studio/disjoint/" },
+      { name: "Grayhat Developers", logo: grayhat, url: "https://grayhat.studio/" },
     ] as Sponsor[],
   },
 ];
