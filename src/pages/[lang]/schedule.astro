@@ -9,7 +9,6 @@ import When from "@components/program/when.astro";
 import Sectionhead from "@components/sectionhead.astro";
 import Layout from "@layouts/Layout.astro";
 import { SCHEDULE_ICS, getProgram, type Session } from "../../data/program";
-import { formatTimeRange } from "../../data/programtime";
 import { getLangFromUrl, useTranslatedPath, useTranslations } from "../../i18n/utils";
 import { getLocaleStaticPaths } from "../../i18n/locales";
 
@@ -37,10 +36,11 @@ const translatePath = useTranslatedPath(lang);
  * alongside the shorter ones next to it. Below the `md` breakpoint the grid
  * collapses to a single list in time order.
  *
- * Days are split on the UTC date, the conference timezone. The times shown are
- * converted to the visitor's timezone by components/program/when.astro, where
- * a session can fall on the day before or after its UTC date. Every card
- * therefore prints its own date next to its time.
+ * Days are split on the UTC date, the conference timezone, but everything the
+ * page prints, the day headings included, is converted to the visitor's
+ * timezone by components/program/when.astro, so the page never mixes two
+ * timezones. A day's heading gives the dates it covers where the visitor is,
+ * which can be two dates, and every card prints its own date next to its time.
  */
 
 const SPRINTS = "\u0000sprints"; // column key no real room name can equal
@@ -119,13 +119,10 @@ for (const session of sessions) {
 const days = [...byDate.keys()].sort().map((date, index) => ({
   id: `day-${index + 1}`,
   number: index + 1,
-  // The conference day, which stays in UTC: a day is one UTC date, so its
-  // label must not move with the visitor's timezone the way the times do.
-  date: formatTimeRange(byDate.get(date)![0].slot.start, undefined, {
-    locale: lang,
-    timeZone: "UTC",
-    show: "date",
-  }),
+  // The span of the day, from its first start to its last end, which
+  // when.astro prints as the dates it covers in the visitor's timezone.
+  start: byDate.get(date)!.map((s) => s.slot.start).sort()[0],
+  end: byDate.get(date)!.map((s) => s.slot.end).sort().at(-1),
   ...buildDay(byDate.get(date)!),
 }));
 
@@ -173,7 +170,7 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
               <a
                 href={`#${day.id}`}
                 class="rounded-full border-2 border-hairline px-4 py-1.5 text-sm font-semibold text-ink hover:bg-accent/10">
-                {t("Day")} {day.number} · {day.date} (UTC)
+                {t("Day")} {day.number} · <When start={day.start} end={day.end} lang={lang} show="dates" />
               </a>
             ))}
           </nav>
@@ -181,12 +178,19 @@ const columnLabel = (column: string | null) => (column === SPRINTS ? t("Sprints"
           {days.map((day) => (
             <section id={day.id} class="mt-14 scroll-mt-24">
               <h2 class="text-2xl font-bold text-title">
-                {t("Day")} {day.number} · {day.date} (UTC)
+                {t("Day")} {day.number} · <When start={day.start} end={day.end} lang={lang} show="dates" />
               </h2>
 
               <div
                 class="mt-6 flex flex-col gap-3 md:grid md:gap-x-4"
                 style={`grid-template-columns:auto repeat(${Math.max(1, day.columns.length)}, minmax(0, 1fr))`}>
+                <div
+                  class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
+                  style="grid-row:1;grid-column:1"
+                  data-program-timezone-short
+                  data-at={day.start}>
+                  UTC
+                </div>
                 {day.columns.map((column, index) => (
                   <div
                     class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
