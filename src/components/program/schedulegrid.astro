@@ -67,7 +67,7 @@ const translatePath = useTranslatedPath(lang);
  * A room whose name is "Sprint" or "Sprints", alone or followed by a space or
  * punctuation: "Sprints 1", "Sprints-General", "Sprints: General".
  */
-const isSprintRoom = (name: string) => /^sprints?(\W|$)/i.test(name);
+const isSprintRoom = (name: string) => /^sprints?([^\p{L}\p{N}_]|$)/iu.test(name);
 
 /**
  * The portal's combined entry for all the sprints, dropped once there are
@@ -87,15 +87,15 @@ const WORKSHOPS = "\u0000workshops";
 /**
  * The column a session belongs to: its room, or every column when it has
  * none. Every workshop shares the one workshops column, with anything else
- * held in a room of the same name, and, with
- * `sprintsHref`, every sprint shares the one sprints column.
+ * held in a room of the same name, and, with `sprintsHref`, every sprint
+ * shares the one sprints column.
  */
 const columnOf = (session: Session): string | null => {
   if (session.kind.code === "WORKSHOP") return WORKSHOPS;
+  if (sprintsHref && session.kind.code === "SPRINT") return SPRINTS;
   // A room called what the workshops column is would be a second column
   // under the same heading, so whatever else is held there joins it.
   if (workshopsLabel && session.slot.room?.name === workshopsLabel) return WORKSHOPS;
-  if (sprintsHref && session.kind.code === "SPRINT") return SPRINTS;
   return session.slot.room?.name ?? null;
 };
 

@@ -114,7 +114,9 @@ On the schedule, a day only shows the rooms in use that day. All the
 workshops share one column, headed by the name the portal gives the Workshop
 kind, whatever room each is in on the portal, so giving every workshop a room
 and a Discord channel of its own does not widen the schedule. Each workshop's
-card names its room, unless the room is called what the column is. Workshops
+card names its room, unless the room is called what the column is. A session
+of another kind held in a room with the column's name joins the column too,
+so the heading never appears twice. Workshops
 that run at the same time sit side by side within that column. All the sprints
 share one Sprints column, on the day they run, holding a single card that
 spans from the first sprint's start to the last one's end and links to a
