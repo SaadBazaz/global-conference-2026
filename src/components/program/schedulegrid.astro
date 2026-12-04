@@ -12,9 +12,10 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  *     every room a column on every day, so the sprint rooms sat empty on the
  *     first two days.
  *   - The portal's combined sprint placeholder is left out once there are
- *     sprints. Each sprint has a room of its own ("Sprints 1", "Sprints 2"),
- *     plus the portal lists one entry for all of them, not of kind Sprint, in
- *     a room called "Sprint", which would repeat them. Until there are
+ *     sprints. Each sprint has a room of its own ("Sprint-Django",
+ *     "Sprints 2"), plus the portal lists one entry for all of them, not of
+ *     kind Sprint, in a room such as "Sprint" or "Sprints-General", which
+ *     would repeat them. Until there are
  *     sprints, that entry stays, as a card of its own, to hold their place.
  *     Since the sprints only run on the last day, their column only appears
  *     on that day.
@@ -28,7 +29,9 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  * The workshops share one column too, whatever room each is in. On the portal
  * every workshop has a room of its own, with its own Discord channel, and a
  * column per room would hold a single card each. Their cards stay as they
- * are, one per workshop.
+ * are, one per workshop. Workshops in different rooms can run at the same
+ * time, so those whose times overlap share a cell and stack, like sessions
+ * that start together.
  *
  * `sessions` is the whole program. `kind`, a session kind code such as
  * "WORKSHOP", limits the grid to that kind; the days keep the numbers they
@@ -95,7 +98,14 @@ function buildDay(sessions: Session[]) {
   for (const session of sessions) {
     const column = columnOf(session);
     // The sprints column has a single cell, however the sprints' times differ.
-    let cell = cells.find((c) => c.column === column && (column === SPRINTS || c.start === session.slot.start));
+    // In the workshops column, workshops whose times overlap share a cell.
+    let cell = cells.find(
+      (c) =>
+        c.column === column &&
+        (column === SPRINTS ||
+          c.start === session.slot.start ||
+          (column === WORKSHOPS && session.slot.start < c.end && session.slot.end > c.start)),
+    );
     if (!cell) {
       cell = { column, start: session.slot.start, end: session.slot.end, sessions: [] };
       cells.push(cell);
@@ -132,7 +142,7 @@ function buildDay(sessions: Session[]) {
 
 const sprintsTitle = program.find(isSprintPlaceholder)?.title ?? t("Sprints");
 // The workshops column is headed by the name the portal gives the kind.
-const workshopsLabel = program.find((s) => s.kind.code === "WORKSHOP")?.kind.name ?? "Workshop";
+const workshopsLabel = program.find((s) => s.kind.code === "WORKSHOP")?.kind.name ?? "";
 const columnLabel = (column: string) =>
   column === SPRINTS ? t("Sprints") : column === WORKSHOPS ? workshopsLabel : column;
 

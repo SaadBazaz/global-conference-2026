@@ -113,7 +113,8 @@ pages show a "coming soon" notice.
 On the schedule, a day only shows the rooms in use that day. All the
 workshops share one Workshop column, whatever room each is in on the portal,
 so giving every workshop a room and a Discord channel of its own does not
-widen the schedule. All the sprints
+widen the schedule. Workshops that run at the same time are stacked in that
+column. All the sprints
 share one Sprints column, on the day they run, holding a single card that
 spans from the first sprint's start to the last one's end and links to a
 Sprints section further down the page. That section lists every sprint project
