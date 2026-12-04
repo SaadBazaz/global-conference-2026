@@ -114,16 +114,19 @@ On the schedule, a day only shows the rooms in use that day. All the
 workshops share one column, headed by the name the portal gives the Workshop
 kind, whatever room each is in on the portal, so giving every workshop a room
 and a Discord channel of its own does not widen the schedule. Each workshop's
-card names its room. Workshops that run at the same time sit side by side
-within that column. All the sprints
+card names its room, unless the room is called what the column is. Workshops
+that run at the same time sit side by side within that column. All the sprints
 share one Sprints column, on the day they run, holding a single card that
 spans from the first sprint's start to the last one's end and links to a
 Sprints section further down the page. That section lists every sprint project
 as a card, so the schedule stays the same width however many projects there
-are. The portal's combined entry for all the sprints, in a room whose name
-starts with "Sprint" or "Sprints" (such as "Sprints-General"), lends its title
-to that card. Until the portal has any sprints, that
-entry shows as a card of its own instead, to hold their place.
+are. The portal's combined entry for all the sprints lends its title to that
+card and is not shown itself. It is recognised as a program item (not a
+sprint, and not a content session such as a talk or a workshop) in a room
+whose name starts with "Sprint" or "Sprints", such as "Sprints-General". Any
+other program item put in such a room, a break for example, is left out the
+same way. Until the portal has any sprints, the combined entry shows as a card
+of its own instead, to hold their place.
 
 Above the schedule, a row of links leads to the schedule of each kind of
 session: `/<lang>/schedule/workshop`, `/<lang>/schedule/panel` and so on, one

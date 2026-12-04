@@ -39,7 +39,9 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  * "WORKSHOP", limits the grid to that kind; the days keep the numbers they
  * have in the whole program, so a kind's days still read as Day 2, Day 3.
  *
- * Each day is a grid: one row per distinct start time, one column per room. A
+ * Each day is a grid: one row per distinct start time, one column per room,
+ * plus the workshops column and the sprints column. Every column is `lanes`
+ * grid tracks wide, so the workshops column can be split into lanes. A
  * session spans the rows that start before it ends, so a long session runs
  * alongside the shorter ones next to it. Below the `md` breakpoint the grid
  * collapses to a single list in time order.
@@ -64,19 +66,16 @@ const translatePath = useTranslatedPath(lang);
 /** A room whose name is "Sprint", "Sprints", "Sprints 1", "Sprints-General" and so on. */
 const isSprintRoom = (name: string) => /^sprints?(\s|-|$)/i.test(name);
 
-const sprintRooms = new Set(
-  program.filter((s) => s.kind.code === "SPRINT").map((s) => s.slot.room?.name),
-);
-
 /**
  * The portal's combined entry for all the sprints, dropped once there are
- * sprints: a session that is not a sprint, in a sprint room no sprint uses.
- * A session held in one sprint's own room is a real one, and stays.
+ * sprints: a program item, not a content session and not a sprint, in a
+ * sprint room, whether or not a sprint shares that room. A talk or a
+ * workshop held in a sprint room is a real session, and stays.
  */
 const isSprintPlaceholder = (session: Session) =>
   session.kind.code !== "SPRINT" &&
-  isSprintRoom(session.slot.room?.name ?? "") &&
-  !sprintRooms.has(session.slot.room?.name);
+  !session.is_content &&
+  isSprintRoom(session.slot.room?.name ?? "");
 
 // Column keys no real room name can equal.
 const SPRINTS = "\u0000sprints";
