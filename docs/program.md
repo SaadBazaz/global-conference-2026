@@ -91,7 +91,7 @@ tab, with a message such as
 
 | Page | Address | Portal data |
 |---|---|---|
-| Schedule | `/<lang>/schedule` | Every session, grouped by day and room |
+| Schedule | `/<lang>/schedule` | Every session, by day, with a column per room (the workshops and the sprints each share one) |
 | Schedule of one kind | `/<lang>/schedule/<kind>` | The sessions of one kind, such as `workshop` or `panel` |
 | Sprints | `/<lang>/sprints` | The sprint projects |
 | Sessions | `/<lang>/sessions` | Content sessions, in the order they happen |
@@ -111,10 +111,11 @@ The program appears once the portal reports it as published. Until then the
 pages show a "coming soon" notice.
 
 On the schedule, a day only shows the rooms in use that day. All the
-workshops share one Workshop column, whatever room each is in on the portal,
-so giving every workshop a room and a Discord channel of its own does not
-widen the schedule. Workshops that run at the same time are stacked in that
-column. All the sprints
+workshops share one column, headed by the name the portal gives the Workshop
+kind, whatever room each is in on the portal, so giving every workshop a room
+and a Discord channel of its own does not widen the schedule. Each workshop's
+card names its room. Workshops that run at the same time sit side by side
+within that column. All the sprints
 share one Sprints column, on the day they run, holding a single card that
 spans from the first sprint's start to the last one's end and links to a
 Sprints section further down the page. That section lists every sprint project

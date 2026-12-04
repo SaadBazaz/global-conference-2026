@@ -29,11 +29,11 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  * The workshops share one column too, whatever room each is in. On the portal
  * every workshop has a room of its own, with its own Discord channel, and a
  * column per room would hold a single card each. Their cards stay as they
- * are, one per workshop. Workshops in different rooms can run at the same
- * time, so those whose times overlap share a cell and stack, like sessions
- * that start together. A stack sits at its earliest start, in the grid and
- * in the list below `md`, so a workshop that starts later in the stack is
- * listed with it, ahead of sessions elsewhere that start in between.
+ * are, one per workshop, each at its own start time and naming its room,
+ * since the column's heading no longer does. Workshops in different rooms
+ * can run at the same time, so the column is split into as many lanes as
+ * workshops run at once that day, without growing wider: a workshop that
+ * overlaps another takes one lane, and one that overlaps none takes them all.
  *
  * `sessions` is the whole program. `kind`, a session kind code such as
  * "WORKSHOP", limits the grid to that kind; the days keep the numbers they
@@ -64,9 +64,19 @@ const translatePath = useTranslatedPath(lang);
 /** A room whose name is "Sprint", "Sprints", "Sprints 1", "Sprints-General" and so on. */
 const isSprintRoom = (name: string) => /^sprints?(\s|-|$)/i.test(name);
 
-/** The portal's combined entry for all the sprints, dropped once there are sprints. */
+const sprintRooms = new Set(
+  program.filter((s) => s.kind.code === "SPRINT").map((s) => s.slot.room?.name),
+);
+
+/**
+ * The portal's combined entry for all the sprints, dropped once there are
+ * sprints: a session that is not a sprint, in a sprint room no sprint uses.
+ * A session held in one sprint's own room is a real one, and stays.
+ */
 const isSprintPlaceholder = (session: Session) =>
-  isSprintRoom(session.slot.room?.name ?? "") && session.kind.code !== "SPRINT";
+  session.kind.code !== "SPRINT" &&
+  isSprintRoom(session.slot.room?.name ?? "") &&
+  !sprintRooms.has(session.slot.room?.name);
 
 // Column keys no real room name can equal.
 const SPRINTS = "\u0000sprints";
@@ -91,38 +101,52 @@ interface Cell {
   start: string;
   end: string;
   sessions: Session[];
+  /** In the workshops column: the lane the cell is in, or null for all of them. */
+  lane: number | null;
 }
 
 function buildDay(sessions: Session[]) {
-  // Sessions that share a column and a start time share a cell, so they stack
-  // instead of landing on top of each other in the grid.
+  // Sessions that share a room and a start time share a cell, so they stack
+  // instead of landing on top of each other in the grid. Each workshop has a
+  // cell of its own, in a lane of the workshops column.
   const cells: Cell[] = [];
-  // In start order, so a workshop only ever joins the cell before it and two
-  // cells of the workshops column never overlap.
-  for (const session of [...sessions].sort((a, b) => a.slot.start.localeCompare(b.slot.start))) {
+  // In start order, so each workshop takes the first lane that is free again.
+  const sorted = [...sessions].sort((a, b) => a.slot.start.localeCompare(b.slot.start));
+  const workshops = sorted.filter((s) => columnOf(s) === WORKSHOPS);
+  // When each lane of the workshops column is free again.
+  const laneEnds: string[] = [];
+  for (const session of sorted) {
     const column = columnOf(session);
+    if (column === WORKSHOPS) {
+      const { start, end } = session.slot;
+      let lane = laneEnds.findIndex((free) => free <= start);
+      if (lane === -1) lane = laneEnds.length;
+      laneEnds[lane] = end;
+      const alone = !workshops.some(
+        (other) => other !== session && other.slot.start < end && other.slot.end > start,
+      );
+      cells.push({ column, start, end, sessions: [session], lane: alone ? null : lane });
+      continue;
+    }
     // The sprints column has a single cell, however the sprints' times differ.
-    // In the workshops column, workshops whose times overlap share a cell.
     let cell = cells.find(
-      (c) =>
-        c.column === column &&
-        (column === SPRINTS ||
-          c.start === session.slot.start ||
-          (column === WORKSHOPS && session.slot.start < c.end && session.slot.end > c.start)),
+      (c) => c.column === column && (column === SPRINTS || c.start === session.slot.start),
     );
     if (!cell) {
-      cell = { column, start: session.slot.start, end: session.slot.end, sessions: [] };
+      cell = { column, start: session.slot.start, end: session.slot.end, sessions: [], lane: null };
       cells.push(cell);
     }
     cell.sessions.push(session);
-    if (session.slot.start < cell.start) cell.start = session.slot.start;
     if (session.slot.end > cell.end) cell.end = session.slot.end;
   }
+  const lanes = Math.max(1, laneEnds.length);
 
   const columns = [...new Set(cells.map((c) => c.column).filter((c): c is string => c !== null))].sort(
     (a, b) => {
-      // Main Stage first, the sprints last, numbered rooms in number order.
-      const rank = (name: string) => (name === "Main Stage" ? 0 : isSprints(name) ? 2 : 1);
+      // Main Stage first, then the rooms, numbered ones in number order, then
+      // the workshops, and the sprints last.
+      const rank = (name: string) =>
+        name === "Main Stage" ? 0 : isSprints(name) ? 3 : name === WORKSHOPS ? 2 : 1;
       return rank(a) - rank(b) || a.localeCompare(b, undefined, { numeric: true });
     },
   );
@@ -131,17 +155,33 @@ function buildDay(sessions: Session[]) {
   cells.sort(
     (a, b) =>
       a.start.localeCompare(b.start) ||
-      columns.indexOf(a.column ?? "") - columns.indexOf(b.column ?? ""),
+      columns.indexOf(a.column ?? "") - columns.indexOf(b.column ?? "") ||
+      (a.lane ?? 0) - (b.lane ?? 0),
   );
+
+  // The grid has `lanes` tracks per column, so the workshops column can be
+  // split into lanes while every column stays the same width.
+  const track = (name: string) => columns.indexOf(name) * lanes + 2;
+  const tracks = Math.max(1, columns.length) * lanes;
 
   const placed = cells.map((cell) => {
     const row = starts.indexOf(cell.start) + 2; // row 1 holds the room names
     const span = Math.max(1, starts.filter((s) => s >= cell.start && s < cell.end).length);
-    const column = cell.column === null ? "2 / -1" : String(columns.indexOf(cell.column) + 2);
+    const column =
+      cell.column === null
+        ? "2 / -1"
+        : cell.lane === null
+          ? `${track(cell.column)} / span ${lanes}`
+          : String(track(cell.column) + cell.lane);
     return { ...cell, style: `grid-row:${row} / span ${span};grid-column:${column}` };
   });
 
-  return { columns, starts, cells: placed };
+  const headings = columns.map((name) => ({
+    name,
+    style: `grid-row:1;grid-column:${track(name)} / span ${lanes}`,
+  }));
+
+  return { columns, headings, tracks, starts, cells: placed };
 }
 
 const sprintsTitle = program.find(isSprintPlaceholder)?.title ?? t("Sprints");
@@ -149,6 +189,13 @@ const sprintsTitle = program.find(isSprintPlaceholder)?.title ?? t("Sprints");
 const workshopsLabel = program.find((s) => s.kind.code === "WORKSHOP")?.kind.name ?? "";
 const columnLabel = (column: string) =>
   column === SPRINTS ? t("Sprints") : column === WORKSHOPS ? workshopsLabel : column;
+
+/**
+ * A workshop's card names its room at every width, since its column is not
+ * headed by the room, unless the room is called what the column is.
+ */
+const namesItsRoom = (session: Session) =>
+  columnOf(session) === WORKSHOPS && session.slot.room?.name !== workshopsLabel;
 
 const dateOf = (session: Session) => session.slot.start.slice(0, 10);
 const allDates = [...new Set(program.map(dateOf))].sort();
@@ -199,7 +246,7 @@ const days = [...byDate.keys()].sort().map((date) => {
 
       <div
         class="mt-6 flex flex-col gap-3 md:grid md:gap-x-4"
-        style={`grid-template-columns:auto repeat(${Math.max(1, day.columns.length)}, minmax(0, 1fr))`}>
+        style={`grid-template-columns:auto repeat(${day.tracks}, minmax(0, 1fr))`}>
         <div
           class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
           style="grid-row:1;grid-column:1"
@@ -207,11 +254,9 @@ const days = [...byDate.keys()].sort().map((date) => {
           data-at={day.start}>
           UTC
         </div>
-        {day.columns.map((column, index) => (
-          <div
-            class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
-            style={`grid-row:1;grid-column:${index + 2}`}>
-            {columnLabel(column)}
+        {day.headings.map((heading) => (
+          <div class="hidden pb-1 text-sm font-semibold text-ink-muted md:block" style={heading.style}>
+            {columnLabel(heading.name)}
           </div>
         ))}
 
@@ -251,7 +296,12 @@ const days = [...byDate.keys()].sort().map((date) => {
                 <p class="text-sm text-ink-muted">
                   <When start={session.slot.start} end={session.slot.end} lang={lang} show="datetime" />
                   <span> · {session.kind.name}</span>
-                  {session.slot.room && <span class="md:hidden"> · {session.slot.room.name}</span>}
+                  {session.slot.room && (
+                    <span class:list={[!namesItsRoom(session) && "md:hidden"]}>
+                      {" "}
+                      · {session.slot.room.name}
+                    </span>
+                  )}
                 </p>
                 <h3 class="mt-1 text-lg font-bold text-ink-strong">
                   <a href={translatePath(`/session/${session.slug}`)} class="hover:underline">
