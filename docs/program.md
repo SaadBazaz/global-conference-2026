@@ -123,7 +123,8 @@ as a card, so the schedule stays the same width however many projects there
 are. The portal's combined entry for all the sprints lends its title to that
 card and is not shown itself. It is recognised as a program item (not a
 sprint, and not a content session such as a talk or a workshop) in a room
-whose name starts with "Sprint" or "Sprints", such as "Sprints-General". Any
+named "Sprint" or "Sprints", alone or followed by a space or punctuation,
+such as "Sprints-General" (but not "Sprinting" or "Sprint_General"). Any
 other program item put in such a room, a break for example, is left out the
 same way. Until the portal has any sprints, the combined entry shows as a card
 of its own instead, to hold their place.

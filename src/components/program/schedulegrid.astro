@@ -63,8 +63,11 @@ const { sessions: program, lang, kind, sprintsHref } = Astro.props;
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-/** A room whose name is "Sprint", "Sprints", "Sprints 1", "Sprints-General" and so on. */
-const isSprintRoom = (name: string) => /^sprints?(\s|-|$)/i.test(name);
+/**
+ * A room whose name is "Sprint" or "Sprints", alone or followed by a space or
+ * punctuation: "Sprints 1", "Sprints-General", "Sprints: General".
+ */
+const isSprintRoom = (name: string) => /^sprints?(\W|$)/i.test(name);
 
 /**
  * The portal's combined entry for all the sprints, dropped once there are
@@ -83,11 +86,15 @@ const WORKSHOPS = "\u0000workshops";
 
 /**
  * The column a session belongs to: its room, or every column when it has
- * none. Every workshop shares the one workshops column and, with
+ * none. Every workshop shares the one workshops column, with anything else
+ * held in a room of the same name, and, with
  * `sprintsHref`, every sprint shares the one sprints column.
  */
 const columnOf = (session: Session): string | null => {
   if (session.kind.code === "WORKSHOP") return WORKSHOPS;
+  // A room called what the workshops column is would be a second column
+  // under the same heading, so whatever else is held there joins it.
+  if (workshopsLabel && session.slot.room?.name === workshopsLabel) return WORKSHOPS;
   if (sprintsHref && session.kind.code === "SPRINT") return SPRINTS;
   return session.slot.room?.name ?? null;
 };
@@ -183,7 +190,11 @@ function buildDay(sessions: Session[]) {
   return { columns, headings, tracks, starts, cells: placed };
 }
 
-const sprintsTitle = program.find(isSprintPlaceholder)?.title ?? t("Sprints");
+// The combined entry runs for as long as the sprints do, so of the items that
+// look like it, the longest one is it, not a break held in a sprint room.
+const length = (session: Session) => Date.parse(session.slot.end) - Date.parse(session.slot.start);
+const sprintsTitle =
+  program.filter(isSprintPlaceholder).sort((a, b) => length(b) - length(a))[0]?.title ?? t("Sprints");
 // The workshops column is headed by the name the portal gives the kind.
 const workshopsLabel = program.find((s) => s.kind.code === "WORKSHOP")?.kind.name ?? "";
 const columnLabel = (column: string) =>
