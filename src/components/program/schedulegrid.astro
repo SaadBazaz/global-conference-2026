@@ -25,6 +25,11 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  * they are listed in full (components/program/sprintlist.astro). That keeps
  * the grid the same width however many sprint projects there are.
  *
+ * The workshops share one column too, whatever room each is in. On the portal
+ * every workshop has a room of its own, with its own Discord channel, and a
+ * column per room would hold a single card each. Their cards stay as they
+ * are, one per workshop.
+ *
  * `sessions` is the whole program. `kind`, a session kind code such as
  * "WORKSHOP", limits the grid to that kind; the days keep the numbers they
  * have in the whole program, so a kind's days still read as Day 2, Day 3.
@@ -51,21 +56,27 @@ const { sessions: program, lang, kind, sprintsHref } = Astro.props;
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-/** A room whose name is "Sprint", "Sprints", "Sprints 1" and so on. */
-const isSprintRoom = (name: string) => /^sprints?(\s|$)/i.test(name);
+/** A room whose name is "Sprint", "Sprints", "Sprints 1", "Sprints-General" and so on. */
+const isSprintRoom = (name: string) => /^sprints?(\s|-|$)/i.test(name);
 
 /** The portal's combined entry for all the sprints, dropped once there are sprints. */
 const isSprintPlaceholder = (session: Session) =>
   isSprintRoom(session.slot.room?.name ?? "") && session.kind.code !== "SPRINT";
 
-const SPRINTS = "\u0000sprints"; // column key no real room name can equal
+// Column keys no real room name can equal.
+const SPRINTS = "\u0000sprints";
+const WORKSHOPS = "\u0000workshops";
 
 /**
  * The column a session belongs to: its room, or every column when it has
- * none. With `sprintsHref`, every sprint shares the one sprints column.
+ * none. Every workshop shares the one workshops column and, with
+ * `sprintsHref`, every sprint shares the one sprints column.
  */
-const columnOf = (session: Session): string | null =>
-  sprintsHref && session.kind.code === "SPRINT" ? SPRINTS : (session.slot.room?.name ?? null);
+const columnOf = (session: Session): string | null => {
+  if (session.kind.code === "WORKSHOP") return WORKSHOPS;
+  if (sprintsHref && session.kind.code === "SPRINT") return SPRINTS;
+  return session.slot.room?.name ?? null;
+};
 
 /** The sprints column, or a column of one sprint room. */
 const isSprints = (name: string) => name === SPRINTS || isSprintRoom(name);
@@ -120,7 +131,10 @@ function buildDay(sessions: Session[]) {
 }
 
 const sprintsTitle = program.find(isSprintPlaceholder)?.title ?? t("Sprints");
-const columnLabel = (column: string) => (column === SPRINTS ? t("Sprints") : column);
+// The workshops column is headed by the name the portal gives the kind.
+const workshopsLabel = program.find((s) => s.kind.code === "WORKSHOP")?.kind.name ?? "Workshop";
+const columnLabel = (column: string) =>
+  column === SPRINTS ? t("Sprints") : column === WORKSHOPS ? workshopsLabel : column;
 
 const dateOf = (session: Session) => session.slot.start.slice(0, 10);
 const allDates = [...new Set(program.map(dateOf))].sort();
