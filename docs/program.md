@@ -91,7 +91,7 @@ tab, with a message such as
 
 | Page | Address | Portal data |
 |---|---|---|
-| Schedule | `/<lang>/schedule` | Every session, grouped by day and room |
+| Schedule | `/<lang>/schedule` | Every session, by day, with a column per room (the workshops and the sprints each share one) |
 | Schedule of one kind | `/<lang>/schedule/<kind>` | The sessions of one kind, such as `workshop` or `panel` |
 | Sprints | `/<lang>/sprints` | The sprint projects |
 | Sessions | `/<lang>/sessions` | Content sessions, in the order they happen |
@@ -110,14 +110,26 @@ working after the next build.
 The program appears once the portal reports it as published. Until then the
 pages show a "coming soon" notice.
 
-On the schedule, a day only shows the rooms in use that day. All the sprints
+On the schedule, a day only shows the rooms in use that day. All the
+workshops share one column, headed by the name the portal gives the Workshop
+kind, whatever room each is in on the portal, so giving every workshop a room
+and a Discord channel of its own does not widen the schedule. Each workshop's
+card names its room, unless the room is called what the column is. A session
+of another kind held in a room with the column's name joins the column too,
+so the heading never appears twice. Workshops
+that run at the same time sit side by side within that column. All the sprints
 share one Sprints column, on the day they run, holding a single card that
 spans from the first sprint's start to the last one's end and links to a
 Sprints section further down the page. That section lists every sprint project
 as a card, so the schedule stays the same width however many projects there
-are. The portal's combined entry for all the sprints, in a room called
-"Sprint", lends its title to that card. Until the portal has any sprints, that
-entry shows as a card of its own instead, to hold their place.
+are. The portal's combined entry for all the sprints lends its title to that
+card and is not shown itself. It is recognised as a program item (not a
+sprint, and not a content session such as a talk or a workshop) in a room
+named "Sprint" or "Sprints", alone or followed by a space or punctuation,
+such as "Sprints-General" (but not "Sprinting" or "Sprint_General"). Any
+other program item put in such a room, a break for example, is left out the
+same way. Until the portal has any sprints, the combined entry shows as a card
+of its own instead, to hold their place.
 
 Above the schedule, a row of links leads to the schedule of each kind of
 session: `/<lang>/schedule/workshop`, `/<lang>/schedule/panel` and so on, one

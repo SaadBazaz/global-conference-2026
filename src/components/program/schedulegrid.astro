@@ -12,9 +12,10 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  *     every room a column on every day, so the sprint rooms sat empty on the
  *     first two days.
  *   - The portal's combined sprint placeholder is left out once there are
- *     sprints. Each sprint has a room of its own ("Sprints 1", "Sprints 2"),
- *     plus the portal lists one entry for all of them, not of kind Sprint, in
- *     a room called "Sprint", which would repeat them. Until there are
+ *     sprints. Each sprint has a room of its own ("Sprint-Django",
+ *     "Sprint-Skrub"), plus the portal lists one entry for all of them, not
+ *     of kind Sprint, in a room such as "Sprint" or "Sprints-General", which
+ *     would repeat them. Until there are
  *     sprints, that entry stays, as a card of its own, to hold their place.
  *     Since the sprints only run on the last day, their column only appears
  *     on that day.
@@ -25,11 +26,22 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  * they are listed in full (components/program/sprintlist.astro). That keeps
  * the grid the same width however many sprint projects there are.
  *
+ * The workshops share one column too, whatever room each is in. On the portal
+ * every workshop has a room of its own, with its own Discord channel, and a
+ * column per room would hold a single card each. Their cards stay as they
+ * are, one per workshop, each at its own start time and naming its room,
+ * since the column's heading no longer does. Workshops in different rooms
+ * can run at the same time, so the column is split into as many lanes as
+ * workshops run at once that day, without growing wider: a workshop that
+ * overlaps another takes one lane, and one that overlaps none takes them all.
+ *
  * `sessions` is the whole program. `kind`, a session kind code such as
  * "WORKSHOP", limits the grid to that kind; the days keep the numbers they
  * have in the whole program, so a kind's days still read as Day 2, Day 3.
  *
- * Each day is a grid: one row per distinct start time, one column per room. A
+ * Each day is a grid: one row per distinct start time, one column per room,
+ * plus the workshops column and the sprints column. Every column is `lanes`
+ * grid tracks wide, so the workshops column can be split into lanes. A
  * session spans the rows that start before it ends, so a long session runs
  * alongside the shorter ones next to it. Below the `md` breakpoint the grid
  * collapses to a single list in time order.
@@ -51,21 +63,41 @@ const { sessions: program, lang, kind, sprintsHref } = Astro.props;
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-/** A room whose name is "Sprint", "Sprints", "Sprints 1" and so on. */
-const isSprintRoom = (name: string) => /^sprints?(\s|$)/i.test(name);
+/**
+ * A room whose name is "Sprint" or "Sprints", alone or followed by a space or
+ * punctuation: "Sprints 1", "Sprints-General", "Sprints: General".
+ */
+const isSprintRoom = (name: string) => /^sprints?([^\p{L}\p{N}_]|$)/iu.test(name);
 
-/** The portal's combined entry for all the sprints, dropped once there are sprints. */
+/**
+ * The portal's combined entry for all the sprints, dropped once there are
+ * sprints: a program item, not a content session and not a sprint, in a
+ * sprint room, whether or not a sprint shares that room. A talk or a
+ * workshop held in a sprint room is a real session, and stays.
+ */
 const isSprintPlaceholder = (session: Session) =>
-  isSprintRoom(session.slot.room?.name ?? "") && session.kind.code !== "SPRINT";
+  session.kind.code !== "SPRINT" &&
+  !session.is_content &&
+  isSprintRoom(session.slot.room?.name ?? "");
 
-const SPRINTS = "\u0000sprints"; // column key no real room name can equal
+// Column keys no real room name can equal.
+const SPRINTS = "\u0000sprints";
+const WORKSHOPS = "\u0000workshops";
 
 /**
  * The column a session belongs to: its room, or every column when it has
- * none. With `sprintsHref`, every sprint shares the one sprints column.
+ * none. Every workshop shares the one workshops column, with anything else
+ * held in a room of the same name, and, with `sprintsHref`, every sprint
+ * shares the one sprints column.
  */
-const columnOf = (session: Session): string | null =>
-  sprintsHref && session.kind.code === "SPRINT" ? SPRINTS : (session.slot.room?.name ?? null);
+const columnOf = (session: Session): string | null => {
+  if (session.kind.code === "WORKSHOP") return WORKSHOPS;
+  if (sprintsHref && session.kind.code === "SPRINT") return SPRINTS;
+  // A room called what the workshops column is would be a second column
+  // under the same heading, so whatever else is held there joins it.
+  if (workshopsLabel && session.slot.room?.name === workshopsLabel) return WORKSHOPS;
+  return session.slot.room?.name ?? null;
+};
 
 /** The sprints column, or a column of one sprint room. */
 const isSprints = (name: string) => name === SPRINTS || isSprintRoom(name);
@@ -75,29 +107,52 @@ interface Cell {
   start: string;
   end: string;
   sessions: Session[];
+  /** In the workshops column: the lane the cell is in, or null for all of them. */
+  lane: number | null;
 }
 
 function buildDay(sessions: Session[]) {
-  // Sessions that share a column and a start time share a cell, so they stack
-  // instead of landing on top of each other in the grid.
+  // Sessions that share a room and a start time share a cell, so they stack
+  // instead of landing on top of each other in the grid. Each workshop has a
+  // cell of its own, in a lane of the workshops column.
   const cells: Cell[] = [];
-  for (const session of sessions) {
+  // In start order, so each workshop takes the first lane that is free again.
+  const sorted = [...sessions].sort((a, b) => a.slot.start.localeCompare(b.slot.start));
+  const workshops = sorted.filter((s) => columnOf(s) === WORKSHOPS);
+  // When each lane of the workshops column is free again.
+  const laneEnds: string[] = [];
+  for (const session of sorted) {
     const column = columnOf(session);
+    if (column === WORKSHOPS) {
+      const { start, end } = session.slot;
+      let lane = laneEnds.findIndex((free) => free <= start);
+      if (lane === -1) lane = laneEnds.length;
+      laneEnds[lane] = end;
+      const alone = !workshops.some(
+        (other) => other !== session && other.slot.start < end && other.slot.end > start,
+      );
+      cells.push({ column, start, end, sessions: [session], lane: alone ? null : lane });
+      continue;
+    }
     // The sprints column has a single cell, however the sprints' times differ.
-    let cell = cells.find((c) => c.column === column && (column === SPRINTS || c.start === session.slot.start));
+    let cell = cells.find(
+      (c) => c.column === column && (column === SPRINTS || c.start === session.slot.start),
+    );
     if (!cell) {
-      cell = { column, start: session.slot.start, end: session.slot.end, sessions: [] };
+      cell = { column, start: session.slot.start, end: session.slot.end, sessions: [], lane: null };
       cells.push(cell);
     }
     cell.sessions.push(session);
-    if (session.slot.start < cell.start) cell.start = session.slot.start;
     if (session.slot.end > cell.end) cell.end = session.slot.end;
   }
+  const lanes = Math.max(1, laneEnds.length);
 
   const columns = [...new Set(cells.map((c) => c.column).filter((c): c is string => c !== null))].sort(
     (a, b) => {
-      // Main Stage first, the sprints last, numbered rooms in number order.
-      const rank = (name: string) => (name === "Main Stage" ? 0 : isSprints(name) ? 2 : 1);
+      // Main Stage first, then the rooms, numbered ones in number order, then
+      // the workshops, and the sprints last.
+      const rank = (name: string) =>
+        name === "Main Stage" ? 0 : isSprints(name) ? 3 : name === WORKSHOPS ? 2 : 1;
       return rank(a) - rank(b) || a.localeCompare(b, undefined, { numeric: true });
     },
   );
@@ -106,21 +161,51 @@ function buildDay(sessions: Session[]) {
   cells.sort(
     (a, b) =>
       a.start.localeCompare(b.start) ||
-      columns.indexOf(a.column ?? "") - columns.indexOf(b.column ?? ""),
+      columns.indexOf(a.column ?? "") - columns.indexOf(b.column ?? "") ||
+      (a.lane ?? 0) - (b.lane ?? 0),
   );
+
+  // The grid has `lanes` tracks per column, so the workshops column can be
+  // split into lanes while every column stays the same width.
+  const track = (name: string) => columns.indexOf(name) * lanes + 2;
+  const tracks = Math.max(1, columns.length) * lanes;
 
   const placed = cells.map((cell) => {
     const row = starts.indexOf(cell.start) + 2; // row 1 holds the room names
     const span = Math.max(1, starts.filter((s) => s >= cell.start && s < cell.end).length);
-    const column = cell.column === null ? "2 / -1" : String(columns.indexOf(cell.column) + 2);
+    const column =
+      cell.column === null
+        ? "2 / -1"
+        : cell.lane === null
+          ? `${track(cell.column)} / span ${lanes}`
+          : String(track(cell.column) + cell.lane);
     return { ...cell, style: `grid-row:${row} / span ${span};grid-column:${column}` };
   });
 
-  return { columns, starts, cells: placed };
+  const headings = columns.map((name) => ({
+    name,
+    style: `grid-row:1;grid-column:${track(name)} / span ${lanes}`,
+  }));
+
+  return { columns, headings, tracks, starts, cells: placed };
 }
 
-const sprintsTitle = program.find(isSprintPlaceholder)?.title ?? t("Sprints");
-const columnLabel = (column: string) => (column === SPRINTS ? t("Sprints") : column);
+// The combined entry runs for as long as the sprints do, so of the items that
+// look like it, the longest one is it, not a break held in a sprint room.
+const length = (session: Session) => Date.parse(session.slot.end) - Date.parse(session.slot.start);
+const sprintsTitle =
+  program.filter(isSprintPlaceholder).sort((a, b) => length(b) - length(a))[0]?.title ?? t("Sprints");
+// The workshops column is headed by the name the portal gives the kind.
+const workshopsLabel = program.find((s) => s.kind.code === "WORKSHOP")?.kind.name ?? "";
+const columnLabel = (column: string) =>
+  column === SPRINTS ? t("Sprints") : column === WORKSHOPS ? workshopsLabel : column;
+
+/**
+ * A workshop's card names its room at every width, since its column is not
+ * headed by the room, unless the room is called what the column is.
+ */
+const namesItsRoom = (session: Session) =>
+  columnOf(session) === WORKSHOPS && session.slot.room?.name !== workshopsLabel;
 
 const dateOf = (session: Session) => session.slot.start.slice(0, 10);
 const allDates = [...new Set(program.map(dateOf))].sort();
@@ -171,7 +256,7 @@ const days = [...byDate.keys()].sort().map((date) => {
 
       <div
         class="mt-6 flex flex-col gap-3 md:grid md:gap-x-4"
-        style={`grid-template-columns:auto repeat(${Math.max(1, day.columns.length)}, minmax(0, 1fr))`}>
+        style={`grid-template-columns:auto repeat(${day.tracks}, minmax(0, 1fr))`}>
         <div
           class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
           style="grid-row:1;grid-column:1"
@@ -179,11 +264,9 @@ const days = [...byDate.keys()].sort().map((date) => {
           data-at={day.start}>
           UTC
         </div>
-        {day.columns.map((column, index) => (
-          <div
-            class="hidden pb-1 text-sm font-semibold text-ink-muted md:block"
-            style={`grid-row:1;grid-column:${index + 2}`}>
-            {columnLabel(column)}
+        {day.headings.map((heading) => (
+          <div class="hidden pb-1 text-sm font-semibold text-ink-muted md:block" style={heading.style}>
+            {columnLabel(heading.name)}
           </div>
         ))}
 
@@ -223,7 +306,12 @@ const days = [...byDate.keys()].sort().map((date) => {
                 <p class="text-sm text-ink-muted">
                   <When start={session.slot.start} end={session.slot.end} lang={lang} show="datetime" />
                   <span> · {session.kind.name}</span>
-                  {session.slot.room && <span class="md:hidden"> · {session.slot.room.name}</span>}
+                  {session.slot.room && (
+                    <span class:list={[!namesItsRoom(session) && "md:hidden"]}>
+                      {" "}
+                      · {session.slot.room.name}
+                    </span>
+                  )}
                 </p>
                 <h3 class="mt-1 text-lg font-bold text-ink-strong">
                   <a href={translatePath(`/session/${session.slug}`)} class="hover:underline">
