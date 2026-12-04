@@ -13,8 +13,8 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  *     first two days.
  *   - The portal's combined sprint placeholder is left out once there are
  *     sprints. Each sprint has a room of its own ("Sprint-Django",
- *     "Sprints 2"), plus the portal lists one entry for all of them, not of
- *     kind Sprint, in a room such as "Sprint" or "Sprints-General", which
+ *     "Sprint-Skrub"), plus the portal lists one entry for all of them, not
+ *     of kind Sprint, in a room such as "Sprint" or "Sprints-General", which
  *     would repeat them. Until there are
  *     sprints, that entry stays, as a card of its own, to hold their place.
  *     Since the sprints only run on the last day, their column only appears
@@ -31,7 +31,9 @@ import { useTranslatedPath, useTranslations } from "../../i18n/utils";
  * column per room would hold a single card each. Their cards stay as they
  * are, one per workshop. Workshops in different rooms can run at the same
  * time, so those whose times overlap share a cell and stack, like sessions
- * that start together.
+ * that start together. A stack sits at its earliest start, in the grid and
+ * in the list below `md`, so a workshop that starts later in the stack is
+ * listed with it, ahead of sessions elsewhere that start in between.
  *
  * `sessions` is the whole program. `kind`, a session kind code such as
  * "WORKSHOP", limits the grid to that kind; the days keep the numbers they
@@ -95,7 +97,9 @@ function buildDay(sessions: Session[]) {
   // Sessions that share a column and a start time share a cell, so they stack
   // instead of landing on top of each other in the grid.
   const cells: Cell[] = [];
-  for (const session of sessions) {
+  // In start order, so a workshop only ever joins the cell before it and two
+  // cells of the workshops column never overlap.
+  for (const session of [...sessions].sort((a, b) => a.slot.start.localeCompare(b.slot.start))) {
     const column = columnOf(session);
     // The sprints column has a single cell, however the sprints' times differ.
     // In the workshops column, workshops whose times overlap share a cell.
