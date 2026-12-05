@@ -38,10 +38,6 @@ const docs = [
   { title: t("PyJam Performer Guide"), url: `${docsUrl}speakers/pyjam_guide/` },
 ];
 
-// YouTube id of the Disjoint walkthrough video. While it is empty, the video
-// block is not shown. Fill it in once the video is published.
-const disjointVideoId = "";
-
 const card = "rounded-xl border-2 border-hairline bg-surface-raised p-6";
 const explainer = "rounded-lg border border-hairline/40 bg-accent/10 p-4 text-ink";
 ---
@@ -145,22 +141,18 @@ const explainer = "rounded-lg border border-hairline/40 bg-accent/10 p-4 text-in
             <Image class="mt-3 rounded-lg border border-hairline/40" src={disjointMainStage} alt={t("A character in the Disjoint lobby with an arrow pointing left, down the hall")} widths={[480, 800]} sizes="(min-width: 768px) 800px, 100vw" />
           </li>
         </ol>
-        {disjointVideoId && (
-          <>
-            <h3 class="mt-6 text-xl font-semibold">{t("Watch how it works")}</h3>
-            <p class="mt-3">{t("Watch the following video to learn how to use it.")}</p>
-            <div class="mt-4 aspect-video w-full overflow-hidden rounded-lg border border-hairline/40">
-              <iframe
-                class="h-full w-full"
-                src={`https://www.youtube-nocookie.com/embed/${disjointVideoId}`}
-                title={t("How to use Disjoint as a speaker")}
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-              ></iframe>
-            </div>
-          </>
-        )}
+          <h3 class="mt-6 text-xl font-semibold">{t("Watch how it works")}</h3>
+          <p class="mt-3">{t("Watch the following video to learn how to use it.")}</p>
+          <div class="mt-4 aspect-video w-full overflow-hidden rounded-lg border border-hairline/40">
+            <iframe
+              class="h-full w-full"
+              src="https://www.youtube-nocookie.com/embed/eSQWbYT2jvk"
+              title={t("How to use Disjoint as a speaker")}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
       </div>
     </div>
   </Container>
