@@ -1,8 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
 import Link from "@components/ui/link.astro";
 import Layout from "@layouts/Layout.astro";
+import disjointJoinVoice from "../../assets/speaker-guide/disjoint-1-join-voice.webp";
+import disjointActivities from "../../assets/speaker-guide/disjoint-2-activities.webp";
+import disjointSearch from "../../assets/speaker-guide/disjoint-3-search.webp";
+import disjointMainStage from "../../assets/speaker-guide/disjoint-4-main-stage.webp";
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import { getLocaleStaticPaths } from "../../i18n/locales";
 
@@ -125,19 +130,19 @@ const explainer = "rounded-lg border border-hairline/40 bg-accent/10 p-4 text-in
         <ol class="mt-3 list-decimal space-y-6 pl-6">
           <li>
             <p set:html={t("Join the <a class=\"underline\" href=\"https://discord.com/channels/1267549044163743867/1576743143951306833\" target=\"_blank\" rel=\"noopener noreferrer\">#main-stage-voice</a> voice channel.")} />
-            {/* TODO: screenshot of the #main-stage-voice channel */}
+            <Image class="mt-3 rounded-lg border border-hairline/40" src={disjointJoinVoice} alt={t("The Discord channel list with the main-stage-voice voice channel circled")} widths={[480, 800]} sizes="(min-width: 768px) 800px, 100vw" />
           </li>
           <li>
             <p>{t("Open the Activities panel (the icon with four squares).")}</p>
-            {/* TODO: screenshot of the Activities panel icon */}
+            <Image class="mt-3 rounded-lg border border-hairline/40" src={disjointActivities} alt={t("The Start An Activity button, the four-square icon, circled in the voice controls")} widths={[480, 800]} sizes="(min-width: 768px) 800px, 100vw" />
           </li>
           <li>
             <p>{t("Search for Disjoint, and launch it.")}</p>
-            {/* TODO: screenshot of Disjoint in the Activities list */}
+            <Image class="mt-3 rounded-lg border border-hairline/40" src={disjointSearch} alt={t("The Activities search with Disjoint typed in and the Disjoint activity shown")} widths={[480, 800]} sizes="(min-width: 768px) 800px, 100vw" />
           </li>
           <li>
             <p>{t("In Disjoint, choose your character, then head left down the hall to the Main Stage area. You can walk right up onto the stage, since you are a speaker.")}</p>
-            {/* TODO: screenshot of the Main Stage area */}
+            <Image class="mt-3 rounded-lg border border-hairline/40" src={disjointMainStage} alt={t("A character in the Disjoint lobby with an arrow pointing left, down the hall")} widths={[480, 800]} sizes="(min-width: 768px) 800px, 100vw" />
           </li>
         </ol>
         {disjointVideoId && (
